@@ -1,0 +1,5 @@
+provider: dsh-rescue-guard  version: 0.9.2  status: ok  at: /home/hongmomo/.dsh-lab/profiles/lab/node_modules/dsh-rescue-guard
+findings: 2
+ - warn | 命令名冲突 /fault-demo：dsh-fault-demo-a 与 dsh-fault-demo-b | 命令冲突会让启动停在 register 阶段
+ - warn | 构造期读缺失文件：dsh-fault-demo-a 读取 /tmp/dsh-fault-demo-definitely-missing.txt | /home/hongmomo/.dsh-lab/profiles/lab/node_modules/dsh-fault-demo-a/index.js:5
+collisions: 1  missingFiles: 1  routeShadows: 0  warnings: 0

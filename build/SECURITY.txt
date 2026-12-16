@@ -1,0 +1,32 @@
+﻿DSH 安全中心 · 安全与许可说明
+================================
+
+这是未签名（unsigned）构建。Windows SmartScreen 或第三方安全软件可能提示来源未知，
+这是未签名程序的正常现象，不代表程序一定会被放行或一定会被拦截。
+
+安装前请：
+1. 从可信发布页核对本文件的 SHA-256 与发布页的 SHA256SUMS.txt 一致；
+2. 用你信任的安全软件扫描安装包；
+3. 如果安全软件拦截，只对安装包 / 安装目录添加“受信任应用”或“排除项”，
+   不要关闭整个实时防护；
+4. 不确定来源时不要运行。
+
+程序行为：
+- 本地服务只监听 127.0.0.1 回环端口；
+- 体检调用只读命令；写操作（BOM 修复、rescue repair）需你在界面里显式确认；
+- 单击首页盾牌会启动本机已安装的 DSH 桌面版；
+- 日志、忽略列表和 BOM 备份写在本机用户目录；
+- 安全中心自身不会上传体检结果，也不会自动下载或安装插件；
+  第三方 provider 的行为以其文档为准。
+
+第三方组件（rescue-guard、plugin-health、doctor、Electron 等）的许可见
+安装目录中的 THIRD-PARTY-NOTICES.md 与各包内的 LICENSE 文件。
+本应用自身代码目前为 UNLICENSED；公开发布前请由发布者补充项目许可证。
+
+English summary:
+This is an unsigned build. Verify the SHA-256 on the release page, scan the installer
+with your own security software before running, and if it is blocked only add a narrow
+trusted-app/exclusion for this installer or app—never disable real-time protection.
+The local service binds to 127.0.0.1 only. It reads the local DSH home/profile, starts
+DSH only when you click the shield, writes logs under your local app data / DSH home,
+and does not upload scan results or auto-install plugins.

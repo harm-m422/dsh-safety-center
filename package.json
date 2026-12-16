@@ -1,0 +1,82 @@
+{
+  "name": "dsh-safety-center",
+  "version": "0.4.3",
+  "private": true,
+  "description": "DSH 安全中心：本地安全体检与恢复工具（非官方）",
+  "author": "DSH Safety Center Contributors",
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/harm-m422/dsh-safety-center",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/harm-m422/dsh-safety-center.git"
+  },
+  "bugs": {
+    "url": "https://github.com/harm-m422/dsh-safety-center/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@11.28.5",
+  "main": "app/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64",
+    "dist:nsis": "electron-builder --win nsis --x64",
+    "dist:portable": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.dsh.safetycenter",
+    "productName": "DSH 安全中心",
+    "copyright": "Copyright © 2026 DSH Safety Center Contributors",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "app/main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      { "from": "adapters", "to": "adapters" },
+      { "from": "preview/av", "to": "preview/av" },
+      { "from": "providers", "to": "providers" },
+      { "from": "VERSION", "to": "VERSION" },
+      { "from": "skills", "to": "skills" },
+      { "from": "node", "to": "node" },
+      { "from": "build/icon.ico", "to": "icon.ico" }
+    ],
+    "extraFiles": [
+      { "from": "README.md", "to": "README.md" },
+      { "from": "SECURITY.md", "to": "SECURITY.md" },
+      { "from": "THIRD-PARTY-NOTICES.md", "to": "THIRD-PARTY-NOTICES.md" }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "executableName": "DSH-Safety-Center",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DSH 安全中心",
+      "runAfterFinish": true,
+      "license": "build/SECURITY.txt",
+      "include": "build/installer.nsh",
+      "artifactName": "DSH-Safety-Center-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "DSH-Safety-Center-Portable-${version}.${ext}"
+    }
+  }
+}

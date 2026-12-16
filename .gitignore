@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+providers/*/node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+out/
+release/
+*.blockmap
+
+# Local runtime / environment files
+.npmrc
+node/node.exe
+tools/
+*.log
+pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

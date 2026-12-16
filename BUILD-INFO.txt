@@ -1,0 +1,13 @@
+DSH Safety Center 0.4.3
+Build: 2026-12-16
+Platform: Windows x64
+Electron: 45.7.0
+Node.js: 24.22.3
+electron-builder: 26.18.0
+Signing: unsigned (no Authenticode signature)
+Installer scope: per-machine (UAC administrator required)
+Application exe execution level: asInvoker
+Installer: DSH-Safety-Center-Setup-0.4.3.exe
+Portable: DSH-Safety-Center-Portable-0.4.3.exe
+
+Verify with: Get-FileHash -Algorithm SHA256 <file>

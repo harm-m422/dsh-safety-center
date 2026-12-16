@@ -1,0 +1,5 @@
+扫描根: /home/hongmomo/.dsh/skills, /home/hongmomo/.agents/skills
+skills: 2  findings: 2  (bad 0 / warn 0 / info 2)
+[info] dsh-agent-workflow  manifest.none — 没有 .manifest.json：安装后是否被改过无法校验
+[info] sd-image  manifest.none — 没有 .manifest.json：安装后是否被改过无法校验
+提示：这是启发式静态扫描，命中值得核查；没命中不代表安全。

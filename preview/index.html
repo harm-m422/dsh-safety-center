@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSH 安全中心 · 预览</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><span class="brand-mark">DSH</span><span class="brand-name">设置</span></div>
+    <nav class="side-nav">
+      <div class="side-item">General</div>
+      <div class="side-item">Models</div>
+      <div class="side-item">Built-in plugins</div>
+      <div class="side-item">Agent presets</div>
+      <div class="side-item">看你看的东西</div>
+      <div class="side-item">记忆</div>
+      <div class="side-item">guard · Backups</div>
+      <div class="side-item active" data-i18n="nav.safety">安全中心</div>
+    </nav>
+    <div class="side-foot" data-i18n="nav.foot">预览页面 · 不接后端</div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div class="title-wrap">
+        <h1 data-i18n="title">DSH 安全中心</h1>
+        <span class="ver">preview 0.3</span>
+        <div class="sub" id="subtitle"></div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-theme" data-tip="tool.theme" aria-label="theme">◐</button>
+        <button class="icon-btn" id="btn-lang" data-tip="tool.lang" aria-label="language">文</button>
+        <button class="btn" id="btn-recheck" data-i18n="btn.recheck">重新体检</button>
+      </div>
+    </header>
+
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+    <section class="content" id="content"></section>
+  </main>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="modal-mask" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title"></h2>
+      <button class="icon-btn" id="modal-x" aria-label="close">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

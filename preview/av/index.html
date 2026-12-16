@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSH 安全中心 · 独立版预览</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="window">
+  <header class="chrome">
+    <div class="brand">
+      <svg class="brand-shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l7.6 2.9v5.7c0 4.8-3.3 8.6-7.6 10.5-4.3-1.9-7.6-5.7-7.6-10.5V5.1z"/></svg>
+      <div>
+        <div class="bname" data-i18n="app">DSH 安全中心</div>
+        <div class="bsub" data-i18n="app.sub">独立版 · 进程外救援 · 不依赖 DSH 启动</div>
+      </div>
+    </div>
+    <div class="chrome-right">
+      <span class="pill" id="dsh-pill" tabindex="0"><span class="dot"></span><span id="dsh-pill-text"></span></span>
+      <button class="icon-btn" id="btn-theme" aria-label="theme">◐</button>
+      <button class="icon-btn" id="btn-lang" aria-label="language">EN</button>
+    </div>
+  </header>
+
+  <nav class="mainnav" id="nav" role="tablist"></nav>
+
+  <main class="view" id="view"></main>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="modal-mask" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title"></h2>
+      <button class="icon-btn" id="modal-x" aria-label="close">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
