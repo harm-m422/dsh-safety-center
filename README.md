@@ -18,7 +18,7 @@
 - 独立 Electron 窗口，DSH 没启动也能打开；界面当前为全出血布局，无底部状态栏；
 - 本地服务只监听 `127.0.0.1`，写接口需要回环 Host、同源和 `confirm=1`。
 
-**当前真实写路径**只有：内置 BOM 修复、rescue-guard repair、忽略/恢复、启动 DSH 桌面版。
+**当前真实写路径**只有：内置 BOM 修复、rescue-guard repair、忽略/恢复；另外还接入了启动本机 DSH 桌面版的按钮动作。
 防护页开关等未接入的控件仍属原型。技能投毒扫描目前是独立 CLI 原型，尚未接入界面。
 
 ## 下载
@@ -34,7 +34,7 @@
 | `DSH-Safety-Center-Setup-0.4.3.exe` | NSIS 安装版；默认请求 UAC 管理员权限，按所有用户安装到 `C:\Program Files\DSH-Safety-Center` |
 | `DSH-Safety-Center-Portable-0.4.3.exe` | 便携版；不写安装目录，不要求管理员 |
 | `SHA256SUMS.txt` | 发布文件校验和 |
-| `README.md` / `SECURITY.md` | 说明与安全提示 |
+| `README.md` / `SECURITY.md` / `THIRD-PARTY-NOTICES.md` / `BUILD-INFO.txt` | 说明与安全提示 |
 
 更完整的说明见仓库内的 [README-完整版.md](README-完整版.md)。
 
