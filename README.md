@@ -34,7 +34,9 @@
 | `DSH-Safety-Center-Setup-0.4.3.exe` | NSIS 安装版；默认请求 UAC 管理员权限，按所有用户安装到 `C:\Program Files\DSH-Safety-Center` |
 | `DSH-Safety-Center-Portable-0.4.3.exe` | 便携版；不写安装目录，不要求管理员 |
 | `SHA256SUMS.txt` | 发布文件校验和 |
-| `README.md` / `README-完整版.md` / `SECURITY.md` | 说明与安全提示 |
+| `README.md` / `SECURITY.md` | 说明与安全提示 |
+
+更完整的说明见仓库内的 [README-完整版.md](README-完整版.md)。
 
 安装前请用发布页的 `SHA256SUMS.txt` 核对哈希。**这是未签名构建**：
 
