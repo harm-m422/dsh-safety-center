@@ -22,8 +22,8 @@ UAC 可能显示“未知发布者”，因为安装包没有代码签名。
 Windows 校验示例：
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\DSH-Safety-Center-Setup-0.4.3.exe
-certutil -hashfile .\DSH-Safety-Center-Setup-0.4.3.exe SHA256
+Get-FileHash -Algorithm SHA256 .\DSH-Safety-Center-Setup-0.5.0-beta.1.exe
+certutil -hashfile .\DSH-Safety-Center-Setup-0.5.0-beta.1.exe SHA256
 ```
 
 ## 被安全软件拦截时
@@ -41,7 +41,9 @@ certutil -hashfile .\DSH-Safety-Center-Setup-0.4.3.exe SHA256
 - 只有你在界面中显式确认后，才执行工作区 BOM 修复或 rescue-guard repair；
 - 仅当你单击首页盾牌时，才启动本机已安装的 DSH 桌面版；
 - 在 `%LOCALAPPDATA%\dsh-safety-center\app-logs\` 和 `$DSH_HOME\safety\` 写入日志 / 忽略列表 / BOM 备份；
-- 安全中心自身不会上传体检结果，也不会自动下载或安装插件。第三方 provider 自己的行为以其文档为准。
+- 自动更新只从 GitHub Releases 下载并校验 `SHA256SUMS.txt`；Windows 上会启动 Setup 并请求 UAC，不做静默安装；
+- 自动保存工作模式只写 `$DSH_HOME\safety\autosave\` 下的快照，不修改工作区文件，磁盘余量不足时会跳过；
+- 安全中心自身不会上传体检结果，也不会自动下载或安装 DSH 插件。自动更新只更新安全中心自身，第三方 provider 自己的行为以其文档为准。
 
 ## 分发给公众时
 
@@ -50,9 +52,12 @@ certutil -hashfile .\DSH-Safety-Center-Setup-0.4.3.exe SHA256
 
 ---
 
-## Linux（0.5.0-beta.1 测试版）
+## 0.5.0-beta.1 测试版（Windows / Linux）
 
-- 本次 Linux 构建为**未签名**的 AppImage / deb；不提供签名校验。
+- Windows Setup 是**未签名**构建，安装/升级/卸载需要 UAC 管理员权限；应用本体以当前用户权限运行。
+- Windows 自动更新：从 GitHub Releases 下载 Setup，核对发布附件 `SHA256SUMS.txt` 的 SHA-256 后启动安装器；
+  不校验 Authenticode，不做静默安装，UAC 和安装目录仍由用户确认。
+- Linux AppImage / deb 同样是**未签名**构建；不提供签名校验。
 - AppImage 可直接运行；deb 通过 `sudo dpkg -i` 安装。安装/卸载 deb 需要 root（由你主动执行）。
 - 自动更新：只从 GitHub Releases 下载 AppImage 并校验发布附件 `SHA256SUMS.txt` 的 SHA-256；
   不校验签名。没有对应校验和时会拒绝下载。`deb` 不自动替换，需要手动从发布页更新。

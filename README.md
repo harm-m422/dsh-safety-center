@@ -4,8 +4,8 @@
 
 > 非官方工具，不是 DeepSeek 官方产品。
 >
-> 当前 **0.5.0-beta.1 测试版** 新增：Linux 安装包（AppImage / deb）、**自动更新**、**自动保存工作模式**。
-> 仍为未签名构建。Windows 正式版 0.4.3 继续可用；本次测试包只提供 Linux 安装包。
+> 当前 **0.5.0-beta.1 测试版** 同时提供 Windows 与 Linux 安装包，新增 **自动更新**、**自动保存工作模式**。
+> 仍为未签名构建。Windows 0.4.3 正式版保留在 [v0.4.3 发布页](https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.4.3)，作为稳定回退。
 
 ![DSH 安全中心界面](docs/images/home-full-bleed.png)
 
@@ -15,37 +15,37 @@
 - 内置 **workspace BOM** 检测与安全修复：先备份、JSON 校验、原子写；
 - 接入 `dsh-rescue-guard` 的 repair plan/apply；
 - 给每条 finding 提供中文处理建议；支持逐条忽略/恢复；
-- **自动更新**：从 GitHub Releases 检查新版本，校验 SHA-256；Linux AppImage 可下载后自动替换并重启；
+- **自动更新**：从 GitHub Releases 检查新版本，校验 SHA-256；Windows 下载 Setup 并交给安装器，Linux AppImage 可在退出时自动替换并重启；
 - **自动保存工作模式**：定时把工作区文件 + 工作区/profile 配置存成增量硬链接快照，防止 DSH 更新/清理安装目录丢工作；
 - 首页盾牌可启动本机 DSH 桌面版；独立 Electron 窗口，DSH 没启动也能打开；全出血布局；
 - 本地服务只监听 `127.0.0.1`，写接口需要回环 Host、同源和 `confirm=1`。
 
-**当前真实写路径**：内置 BOM 修复、rescue-guard repair、忽略/恢复、启动本机 DSH、自动更新下载/安装、自动保存快照。
+**当前真实接入的操作**：内置 BOM 修复、rescue-guard repair、忽略/恢复、启动本机 DSH、自动更新下载/安装、自动保存快照。
 防护页其余开关仍是原型。技能投毒扫描目前是独立 CLI 原型，尚未接入界面。
 
 ## 下载
 
-发布页：
+当前 `v0.5.0-beta.1`（Windows + Linux 测试版，预发布）：
 
-**[https://github.com/harm-m422/dsh-safety-center/releases/latest](https://github.com/harm-m422/dsh-safety-center/releases/latest)**
+**[https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.5.0-beta.1](https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.5.0-beta.1)**
 
-当前 `v0.4.3`（Windows 正式版）提供：
+Windows：
 
 | 文件 | 说明 |
 |---|---|
-| `DSH-Safety-Center-Setup-0.4.3.exe` | NSIS 安装版；按所有用户安装到 `C:\Program Files\DSH-Safety-Center` |
-| `DSH-Safety-Center-Portable-0.4.3.exe` | 便携版；不写安装目录，不要求管理员 |
-| `SHA256SUMS.txt` | 发布文件校验和 |
-| `README.md` / `SECURITY.md` / `THIRD-PARTY-NOTICES.md` / `BUILD-INFO.txt` | 说明与安全提示 |
+| `DSH-Safety-Center-Setup-0.5.0-beta.1.exe` | NSIS 安装版；按所有用户安装到 `C:\Program Files\DSH-Safety-Center`，需要 UAC 管理员权限 |
+| `DSH-Safety-Center-Portable-0.5.0-beta.1.exe` | 便携版；不写安装目录，不要求管理员 |
 
-`v0.5.0-beta.1`（Linux 测试版，预发布）：
+Linux：
 
 | 文件 | 说明 |
 |---|---|
 | `DSH-Safety-Center-0.5.0-beta.1-x86_64.AppImage` | AppImage；`chmod +x` 后直接运行；可自动更新 |
 | `DSH-Safety-Center-0.5.0-beta.1-amd64.deb` | Debian/Ubuntu 安装包；`sudo dpkg -i …`（缺依赖时 `sudo apt install -f`） |
-| `SHA256SUMS.txt` | 发布文件校验和 |
-| `BUILD-INFO.txt` / `README.md` / `SECURITY.md` / `THIRD-PARTY-NOTICES.md` / `RELEASE-NOTES.md` | 说明与发布信息 |
+
+发布附件还包含 `SHA256SUMS.txt`、`README.md`、`SECURITY.md`、`THIRD-PARTY-NOTICES.md`、`BUILD-INFO.txt` 和 `RELEASE-NOTES.md`。
+
+Windows 0.4.3 正式版仍可从 [v0.4.3 发布页](https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.4.3) 下载；0.4.3 没有自动更新和自动保存工作模式。
 
 安装前请用发布页的 `SHA256SUMS.txt` 核对哈希。**这是未签名构建**：
 
@@ -54,11 +54,21 @@
 - 安装、升级、卸载 Windows 版需要管理员权限；应用本体以当前用户权限运行；
 - 被拦截时只对安装包/程序目录添加窄范围受信任应用或排除项，**不要长期关闭整个实时防护**。
 
+## Windows 安装
+
+1. 下载 `DSH-Safety-Center-Setup-0.5.0-beta.1.exe`，先用发布页的 `SHA256SUMS.txt` 核对 SHA-256；
+2. SmartScreen 提示“Windows 已保护你的电脑”时，确认来源和哈希后走“更多信息 → 仍要运行”；
+3. 安装器会请求 UAC 管理员权限，默认按所有用户安装到 `C:\Program Files\DSH-Safety-Center`；
+4. 应用本体以当前用户权限（`asInvoker`）运行，安装、升级、卸载才需要管理员权限；
+5. 不想安装时可直接运行 `DSH-Safety-Center-Portable-0.5.0-beta.1.exe`。
+
+Windows 上自动更新（设置 → 自动更新）会下载并校验 Setup，然后启动安装器；之后由 NSIS 接管升级，UAC/安装目录选择仍需要你确认。
+
 ## 运行要求
 
-- Windows x64（0.4.3 版）或 Linux x64（0.5.0-beta.1 版）；
+- Windows x64 或 Linux x64（0.5.0-beta.1 测试版）；
 - 真实扫描需要本机已安装 DSH（Windows 桌面版 / 本仓库验证的 Linux CLI/桌面环境）；
-- 发布版自带 Node.js 运行时兜底（Linux 上使用 Electron 自带的 Node 模式；也可设 `DSH_SAFETY_SERVER_NODE`）；
+- Windows 发布版自带 `node.exe` 兜底；Linux 使用 Electron 自带的 Node 模式（也可设 `DSH_SAFETY_SERVER_NODE`）；
 - 自动更新与 Windows 版一样需要能访问 GitHub（或通过 `SAFETY_UPDATE_FEED` 指到镜像/测试 feed，仅测试用）。
 
 ## Linux 安装
@@ -86,7 +96,7 @@ deb 包不能自替换——有更新时请从发布页手动下载新 deb。
 - “自动下载更新”开关：默认关闭；开启后发现更新会自动下载并校验，仍需手动确认安装；
 - 下载必须有 `SHA256SUMS.txt` 且 SHA-256 匹配，否则拒绝安装；没有对应平台安装包的 release 会被跳过；
 - Linux AppImage：下载 → 确认安装 → 自动保存工作（若开启）→ 等待应用退出后替换并重启；
-- Windows：下载 Setup 并按平台启动安装器（NSIS 会接管升级）；
+- Windows：下载 Setup 后启动安装器（NSIS 会接管升级，可能弹 UAC）；不是静默升级；
 - 不能自动安装时（开发态/非 AppImage/无匹配资产）会返回明确错误，并保留发布页地址供手动下载；
 - 未签名，更新包同样未签名；自动更新不做签名校验，只做 SHA-256 与 HTTPS。
 
@@ -127,7 +137,7 @@ npm run dist        # electron-builder --win --x64
 ```
 
 说明：仓库不提交 `node_modules`、`dist`、`node.exe`、`node/` 下的运行时和安装包；Linux 构建使用 Electron 内置 Node；
-Windows 可放 `node/node.exe` 作为兜底。`providers/*/node_modules` 需先安装或由发布包内置。
+Windows 发布构建应放置 `node/node.exe` 作为兜底（当前发布包已内置）；`providers/*/node_modules` 需先安装或由发布包内置。
 
 ## 数据与日志
 
@@ -155,7 +165,7 @@ Windows 可放 `node/node.exe` 作为兜底。`providers/*/node_modules` 需先�
 - 技能投毒扫描尚未接入 UI/服务，只能独立 CLI 运行；
 - 仅 BOM、rescue-guard repair、忽略/恢复、自动更新、自动保存工作为真实写路径；其他 provider 只读；
 - 没有登录/多用户、托盘/开机自启、首次配置页、窗口位置记忆、preload/IPC；
-- 自动更新：只有 Linux AppImage 能自替换；deb 与 Windows 需安装器；开发态/非 AppImage 会退回手动；
+- 自动更新：只有 Linux AppImage 能自替换；deb 只能手动下载；Windows 通过 Setup 升级并需要用户确认 UAC；开发态/非 AppImage 会退回手动；
 - 自动保存：只保存工作区文件与配置，不含会话日志；无还原 UI；
 - 应用自身代码当前为 `UNLICENSED`（见下）。
 
