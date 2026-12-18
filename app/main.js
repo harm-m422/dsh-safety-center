@@ -9,7 +9,7 @@
  * 环境变量：
  *   DSH_HOME / DSH_PROFILE   要体检的 DSH
  *   SAFETY_PORT              首选本地端口（默认 8787；占用时自动换）
- *   SAFETY_DATA_DIR          日志目录（默认 %LOCALAPPDATA%\dsh-safety-center）
+ *   SAFETY_DATA_DIR          日志目录（默认 %LOCALAPPDATA%\dsh-safety-center；Linux 为 ~/.dsh/safety/center）
  *   SAFETY_CAPTURE           无头自动截图后退出（验证用）
  */
 const { app, BrowserWindow, dialog, Menu } = require('electron')
@@ -34,21 +34,24 @@ const LOG_DIR = path.join(DATA_DIR, 'app-logs')
 
 function findDshNode() {
   const candidates = []
+  const nodeBinary = process.platform === 'win32' ? 'node.exe' : 'node'
   if (process.env.DSH_SAFETY_SERVER_NODE) candidates.push(process.env.DSH_SAFETY_SERVER_NODE)
   const roots = []
   if (process.env.DSH_DESKTOP_DIR) roots.push(process.env.DSH_DESKTOP_DIR)
   if (process.env.DSH_INSTALL_DIR) roots.push(process.env.DSH_INSTALL_DIR)
-  if (process.env.LOCALAPPDATA) roots.push(path.join(process.env.LOCALAPPDATA, 'Programs', 'DeepSeek Harness'))
-  if (process.env.ProgramFiles) roots.push(path.join(process.env.ProgramFiles, 'DeepSeek Harness'))
-  const pf86 = process.env['ProgramFiles(x86)']
-  if (pf86) roots.push(path.join(pf86, 'DeepSeek Harness'))
+  if (process.platform === 'win32') {
+    if (process.env.LOCALAPPDATA) roots.push(path.join(process.env.LOCALAPPDATA, 'Programs', 'DeepSeek Harness'))
+    if (process.env.ProgramFiles) roots.push(path.join(process.env.ProgramFiles, 'DeepSeek Harness'))
+    const pf86 = process.env['ProgramFiles(x86)']
+    if (pf86) roots.push(path.join(pf86, 'DeepSeek Harness'))
+  }
   for (const root of roots) {
     for (const base of [root, path.join(root, 'resources')]) {
       const runtimeRoot = path.join(base, 'runtime')
       try {
         for (const entry of fs.readdirSync(runtimeRoot, { withFileTypes: true })) {
           if (!entry.isDirectory()) continue
-          candidates.push(path.join(runtimeRoot, entry.name, 'dependencies', 'node', 'bin', 'node.exe'))
+          candidates.push(path.join(runtimeRoot, entry.name, 'dependencies', 'node', 'bin', nodeBinary))
         }
       } catch { /* not a DSH runtime dir */ }
     }
@@ -59,7 +62,7 @@ function findDshNode() {
 const NODE_RUNTIME = (() => {
   const dshNode = findDshNode()
   if (dshNode) return dshNode
-  const bundled = path.join(RESOURCES_ROOT, 'node', 'node.exe')
+  const bundled = path.join(RESOURCES_ROOT, 'node', process.platform === 'win32' ? 'node.exe' : 'node')
   return fs.existsSync(bundled) ? bundled : process.execPath
 })()
 
@@ -197,9 +200,10 @@ function fail(message) {
 }
 
 function iconPath() {
+  const iconName = process.platform === 'win32' ? 'icon.ico' : 'icon.png'
   return app.isPackaged
-    ? path.join(process.resourcesPath, 'icon.ico')
-    : path.join(__dirname, '..', 'build', 'icon.ico')
+    ? path.join(process.resourcesPath, iconName)
+    : path.join(__dirname, '..', 'build', iconName)
 }
 
 async function createWindow() {

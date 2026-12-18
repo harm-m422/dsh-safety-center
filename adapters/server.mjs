@@ -16,7 +16,7 @@
  */
 import http from 'node:http'
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
 import { readFile, readdir, stat, writeFile, mkdir, rename, unlink } from 'node:fs/promises'
 import { join, dirname, extname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -25,11 +25,14 @@ import { run as rescueRun, repairPlan, locate } from './rescue-guard.mjs'
 import { scanAll } from './providers/index.mjs'
 import { detectProfile, detectHostInfo, detectDshLauncher } from './lib/runtime.mjs'
 import { runProcess, launchDetached } from './lib/cli.mjs'
+import { loadSettings, saveSettings } from './lib/settings.mjs'
+import { runAutosave, listSnapshots, getAutosaveStatus, createScheduler } from './lib/autosave.mjs'
+import * as updater from './lib/updates.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const STATIC = resolve(here, '..', 'preview', 'av')
 const VERSION = (() => {
-  try { return readFileSync(resolve(here, '..', 'VERSION'), 'utf8').trim() || '0.4.3' } catch { return '0.4.3' }
+  try { return readFileSync(resolve(here, '..', 'VERSION'), 'utf8').trim() || '0.5.0-beta.1' } catch { return '0.5.0-beta.1' }
 })()
 
 const argv = process.argv.slice(2)
@@ -104,6 +107,130 @@ const WORKSPACE_FILE = join(HOME, 'storages', 'workspace.json')
 const IGNORED_FILE = process.env.SAFETY_IGNORED_FILE
   ? resolve(expandHome(process.env.SAFETY_IGNORED_FILE))
   : join(HOME, 'safety', 'ignored.json')
+
+/* ── 自动更新 / 自动保存工作（v0.5.0-beta.1） ───────────── */
+const UPDATE_DIR = join(HOME, 'safety', 'updates')
+const UPDATE_CHECK_FILE = join(UPDATE_DIR, 'check.json')
+const UPDATE_DOWNLOADED_FILE = join(UPDATE_DIR, 'downloaded.json')
+const UPDATE_FEED_DEFAULT = process.env.SAFETY_UPDATE_FEED || 'https://api.github.com/repos/harm-m422/dsh-safety-center/releases?per_page=20'
+
+async function readJsonFile (file, dflt = null) {
+  try { return JSON.parse(await readFile(file, 'utf8')) } catch { return dflt }
+}
+
+async function writeJsonFile (file, data) {
+  await mkdir(dirname(file), { recursive: true })
+  const tmp = file + '.tmp-' + process.pid + '-' + Date.now()
+  await writeFile(tmp, JSON.stringify(data, null, 2) + '\n', 'utf8')
+  await rename(tmp, file)
+}
+
+const updateAllowPrerelease = (settings) => settings?.updates?.allowPrerelease === true || /-/.test(VERSION)
+
+async function updateStatus () {
+  const settings = await loadSettings(HOME)
+  const cache = await readJsonFile(UPDATE_CHECK_FILE, null)
+  const result = cache && cache.result ? cache.result : null
+  let downloaded = await readJsonFile(UPDATE_DOWNLOADED_FILE, null)
+  if (downloaded && (!downloaded.path || !existsSync(downloaded.path))) downloaded = null
+  return {
+    ok: true,
+    current: VERSION,
+    platform: process.platform,
+    arch: process.arch,
+    appImage: process.env.APPIMAGE || null,
+    packaged: !!process.env.APPIMAGE,
+    settings: settings.updates,
+    result,
+    downloaded,
+  }
+}
+
+async function runUpdateCheck () {
+  const settings = await loadSettings(HOME)
+  const result = await updater.checkForUpdate({
+    current: VERSION,
+    feedUrl: UPDATE_FEED_DEFAULT,
+    platform: process.platform,
+    arch: process.arch,
+    allowPrerelease: updateAllowPrerelease(settings),
+  })
+  await writeJsonFile(UPDATE_CHECK_FILE, { result, at: new Date().toISOString() })
+  return result
+}
+
+async function runUpdateDownload () {
+  let cache = await readJsonFile(UPDATE_CHECK_FILE, null)
+  let result = cache && cache.result ? cache.result : null
+  if (!result || result.ok !== true) result = await runUpdateCheck()
+  if (!result || result.ok !== true) return { ok: false, error: (result && result.error) || '检查更新失败' }
+  if (result.hasUpdate !== true || !result.latest) return { ok: false, error: '没有可下载的新版本' }
+  if (!result.latest.asset) return { ok: false, error: '当前平台没有可用的安装包' }
+  const destDir = join(UPDATE_DIR, result.latest.version)
+  const dl = await updater.downloadUpdate({
+    asset: result.latest.asset,
+    checksumUrl: result.latest.checksumUrl,
+    version: result.latest.version,
+    destDir,
+  })
+  if (!dl || dl.ok !== true) return { ok: false, error: (dl && dl.error) || '下载失败' }
+  const meta = { version: result.latest.version, name: dl.name, path: dl.path, sha256: dl.sha256, at: new Date().toISOString() }
+  await writeJsonFile(UPDATE_DOWNLOADED_FILE, meta)
+  const st = await updateStatus()
+  return { ...st, downloaded: meta }
+}
+
+async function runUpdateInstall () {
+  const settings = await loadSettings(HOME)
+  const dl = await readJsonFile(UPDATE_DOWNLOADED_FILE, null)
+  if (!dl || !dl.path || !existsSync(dl.path)) return { ok: false, error: '还没有下载好的更新包' }
+  let autosave = null
+  if (settings?.autosave?.enabled) {
+    try {
+      autosave = await runAutosave({ home: HOME, profile: PROFILE, reason: 'before-update', version: VERSION, settings })
+    } catch (error) {
+      autosave = { ok: false, error: String(error?.message ?? error) }
+    }
+  }
+  const r = await updater.applyUpdate({
+    file: dl.path,
+    assetName: dl.name,
+    platform: process.platform,
+    env: process.env,
+    parentPid: process.ppid,
+  })
+  if (!r || r.ok !== true) return { ok: false, error: (r && r.error) || '安装失败' }
+  if (process.platform === 'linux' && process.env.APPIMAGE) {
+    // 由 server 的子进程（本进程）通知 Electron 主进程退出；helper 等父进程退出后替换并重启
+    setTimeout(() => { try { process.kill(process.ppid, 'SIGTERM') } catch { /* ignore */ } }, 900)
+  }
+  return { ok: true, scheduled: true, autosave }
+}
+
+async function autosaveStatus (result) {
+  const settings = await loadSettings(HOME)
+  const status = await getAutosaveStatus({ home: HOME, settings })
+  const snapshots = await listSnapshots(HOME)
+  return { ok: true, settings: settings.autosave, status, snapshots, ...(result !== undefined ? { result } : {}) }
+}
+
+let autosaveScheduler = null
+function startAutosaveScheduler () {
+  try {
+    autosaveScheduler = createScheduler({
+      home: HOME,
+      getSettings: () => loadSettings(HOME),
+      log: (message) => console.log('[autosave] ' + message),
+      run: async () => {
+        const settings = await loadSettings(HOME)
+        return runAutosave({ home: HOME, profile: PROFILE, reason: 'auto', version: VERSION, settings })
+      },
+    })
+    autosaveScheduler.start()
+  } catch (error) {
+    console.error('[autosave] scheduler failed: ' + String(error?.message ?? error))
+  }
+}
 
 function hasBom (buf) {
   return buf.length >= 3 && buf[0] === 0xEF && buf[1] === 0xBB && buf[2] === 0xBF
@@ -439,6 +566,51 @@ const server = http.createServer(async (req, res) => {
       }
       return send(res, 200, { ok: true, ignored: next.length })
     }
+    if (url.pathname === '/api/update' && method === 'GET') {
+      return send(res, 200, await updateStatus())
+    }
+    if (url.pathname === '/api/update/check' && method === 'POST') {
+      const result = await runUpdateCheck()
+      const st = await updateStatus()
+      return send(res, 200, { ...st, result })
+    }
+    if (url.pathname === '/api/update/settings' && method === 'POST') {
+      if (url.searchParams.get('confirm') !== '1') return send(res, 400, { ok: false, error: '需要 &confirm=1' })
+      const body = await readJsonBody(req)
+      const patch = {}
+      if (typeof body?.autoCheck === 'boolean') patch.autoCheck = body.autoCheck
+      if (typeof body?.allowPrerelease === 'boolean') patch.allowPrerelease = body.allowPrerelease
+      if (typeof body?.autoDownload === 'boolean') patch.autoDownload = body.autoDownload
+      await saveSettings(HOME, { updates: patch })
+      return send(res, 200, await updateStatus())
+    }
+    if (url.pathname === '/api/update/download' && method === 'POST') {
+      if (url.searchParams.get('confirm') !== '1') return send(res, 400, { ok: false, error: '需要 &confirm=1' })
+      return send(res, 200, await runUpdateDownload())
+    }
+    if (url.pathname === '/api/update/install' && method === 'POST') {
+      if (url.searchParams.get('confirm') !== '1') return send(res, 400, { ok: false, error: '需要 &confirm=1' })
+      return send(res, 200, await runUpdateInstall())
+    }
+    if (url.pathname === '/api/autosave' && method === 'GET') {
+      return send(res, 200, await autosaveStatus())
+    }
+    if (url.pathname === '/api/autosave/settings' && method === 'POST') {
+      if (url.searchParams.get('confirm') !== '1') return send(res, 400, { ok: false, error: '需要 &confirm=1' })
+      const body = await readJsonBody(req)
+      const patch = {}
+      for (const key of ['enabled', 'includeWorkspaceFiles']) if (typeof body?.[key] === 'boolean') patch[key] = body[key]
+      for (const key of ['intervalMinutes', 'keep', 'maxBytesPerSnapshot', 'maxFileBytes', 'minFreeBytes', 'maxFiles']) if (Number.isFinite(body?.[key])) patch[key] = body[key]
+      await saveSettings(HOME, { autosave: patch })
+      if (autosaveScheduler) { try { autosaveScheduler.reschedule() } catch { /* ignore */ } }
+      return send(res, 200, await autosaveStatus())
+    }
+    if (url.pathname === '/api/autosave/run' && method === 'POST') {
+      if (url.searchParams.get('confirm') !== '1') return send(res, 400, { ok: false, error: '需要 &confirm=1' })
+      const settings = await loadSettings(HOME)
+      const result = await runAutosave({ home: HOME, profile: PROFILE, reason: 'manual', version: VERSION, settings })
+      return send(res, 200, await autosaveStatus(result))
+    }
     if (url.pathname === '/api/repair/plan' && method === 'POST') {
       const r = await rescueRun({ home: HOME, profile: PROFILE, args: ['repair'] })
       if (!r.ok) return send(res, 200, { ok: false, error: r.error })
@@ -475,6 +647,7 @@ server.on('error', (error) => {
 })
 
 server.listen(PORT, '127.0.0.1', () => {
+  startAutosaveScheduler()
   const addr = server.address()
   const actual = typeof addr === 'object' && addr ? addr.port : PORT
   console.log(`[safety-center] ${VERSION} listening on http://127.0.0.1:${actual}/  (home=${HOME} profile=${PROFILE} node=${process.version})`)

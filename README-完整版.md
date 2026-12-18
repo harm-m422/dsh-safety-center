@@ -1,5 +1,10 @@
 # DSH 安全中心 0.4.3 · 完整说明（README 整合版）
 
+> **0.5.0-beta.1（2026-12-18）测试版增量**：新增 Linux AppImage/deb、自动更新（GitHub Releases + SHA-256，
+> AppImage 自替换）、自动保存工作模式（增量硬链接快照 + 磁盘保护）。本文件其余部分为 0.4.3 Windows 版说明；
+> 新版行为以根目录 `README.md` 与 `docs/RELEASE-0.5.0-beta.1.md` 为准。
+
+
 > 整合日期：2026-12-16  
 > 适用版本：0.4.3（Windows x64 打包版）  
 > 本文件整合了项目内所有自有 README：根目录 `README.md`、`adapters/README.md`、

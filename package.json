@@ -1,6 +1,6 @@
 {
   "name": "dsh-safety-center",
-  "version": "0.4.3",
+  "version": "0.5.0-beta.1",
   "private": true,
   "description": "DSH 安全中心：本地安全体检与恢复工具（非官方）",
   "author": "DSH Safety Center Contributors",
@@ -18,11 +18,16 @@
   },
   "packageManager": "pnpm@11.28.5",
   "main": "app/main.js",
+  "desktopName": "dsh-safety-center.desktop",
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win --x64",
     "dist:nsis": "electron-builder --win nsis --x64",
-    "dist:portable": "electron-builder --win portable --x64"
+    "dist:portable": "electron-builder --win portable --x64",
+    "dist:linux": "electron-builder --linux --x64",
+    "dist:linux:appimage": "electron-builder --linux AppImage --x64",
+    "dist:linux:deb": "electron-builder --linux deb --x64",
+    "dist:linux:dir": "electron-builder --linux dir --x64"
   },
   "devDependencies": {
     "electron": "45.7.0",
@@ -33,6 +38,7 @@
     "productName": "DSH 安全中心",
     "copyright": "Copyright © 2026 DSH Safety Center Contributors",
     "directories": {
+      "app": ".",
       "output": "dist",
       "buildResources": "build"
     },
@@ -41,25 +47,93 @@
       "package.json"
     ],
     "extraResources": [
-      { "from": "adapters", "to": "adapters" },
-      { "from": "preview/av", "to": "preview/av" },
-      { "from": "providers", "to": "providers" },
-      { "from": "VERSION", "to": "VERSION" },
-      { "from": "skills", "to": "skills" },
-      { "from": "node", "to": "node" },
-      { "from": "build/icon.ico", "to": "icon.ico" }
+      {
+        "from": "adapters",
+        "to": "adapters"
+      },
+      {
+        "from": "preview/av",
+        "to": "preview/av"
+      },
+      {
+        "from": "providers",
+        "to": "providers"
+      },
+      {
+        "from": "VERSION",
+        "to": "VERSION"
+      },
+      {
+        "from": "skills",
+        "to": "skills"
+      },
+      {
+        "from": "node",
+        "to": "node"
+      },
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      },
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
     ],
     "extraFiles": [
-      { "from": "README.md", "to": "README.md" },
-      { "from": "SECURITY.md", "to": "SECURITY.md" },
-      { "from": "THIRD-PARTY-NOTICES.md", "to": "THIRD-PARTY-NOTICES.md" }
+      {
+        "from": "README.md",
+        "to": "README.md"
+      },
+      {
+        "from": "SECURITY.md",
+        "to": "SECURITY.md"
+      },
+      {
+        "from": "THIRD-PARTY-NOTICES.md",
+        "to": "THIRD-PARTY-NOTICES.md"
+      }
     ],
     "win": {
       "icon": "build/icon.ico",
       "executableName": "DSH-Safety-Center",
       "target": [
-        { "target": "nsis", "arch": ["x64"] },
-        { "target": "portable", "arch": ["x64"] }
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "maintainer": "DSH Safety Center Contributors <harm-m422@users.noreply.github.com>",
+      "synopsis": "DSH 安全中心 — 本地安全体检与恢复工具（非官方）/ Local security inspection and recovery tool",
+      "description": "DSH 安全中心：本地安全体检与恢复工具（非官方） / DSH Safety Center: local security inspection and recovery tool for DSH (unofficial)",
+      "executableName": "dsh-safety-center",
+      "syncDesktopName": true,
+      "artifactName": "DSH-Safety-Center-${version}-${arch}.${ext}",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
       ]
     },
     "nsis": {

@@ -47,3 +47,14 @@ certutil -hashfile .\DSH-Safety-Center-Setup-0.4.3.exe SHA256
 
 长期方案仍是为安装包和主程序配置可信代码签名（Authenticode / SmartScreen 声誉）。
 在签名之前，请保留 `SHA256SUMS.txt`、本说明和安装器中的安全提示页，让用户能自行验证和决定是否信任。
+
+---
+
+## Linux（0.5.0-beta.1 测试版）
+
+- 本次 Linux 构建为**未签名**的 AppImage / deb；不提供签名校验。
+- AppImage 可直接运行；deb 通过 `sudo dpkg -i` 安装。安装/卸载 deb 需要 root（由你主动执行）。
+- 自动更新：只从 GitHub Releases 下载 AppImage 并校验发布附件 `SHA256SUMS.txt` 的 SHA-256；
+  不校验签名。没有对应校验和时会拒绝下载。`deb` 不自动替换，需要手动从发布页更新。
+- 自动保存工作模式：只写 `$DSH_HOME/safety/autosave/`；不修改工作区文件；磁盘余量低于下限会跳过。
+- 数据位置见 README「数据与日志」。

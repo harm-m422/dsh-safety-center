@@ -236,13 +236,77 @@ const I18N = {
     'set.keep': '备份保留',
     'set.keep.v': '7 份（超出移进 trash）',
     'set.version': '版本',
-    'set.version.v': '0.4.3 · 打开 DSH + 建议 / 忽略',
+    'set.version.v': '{v} · 打开 DSH + 建议 / 忽略',
     'set.lang': '语言',
     'set.theme': '主题',
     'set.lang.v': '跟随系统 / 中文 / English',
     'set.theme.v': '跟随系统 / 浅色 / 深色',
     'set.copy': '复制路径',
     'set.copied': '已复制：{path}',
+
+    'up.title': '自动更新',
+    'up.sub': '从 GitHub Releases 检查新版本；下载后校验 SHA-256，再替换程序。',
+    'up.current': '当前版本',
+    'up.autoCheck': '自动检查更新',
+    'up.autoCheck.d': '启动时检查（每天最多一次）',
+    'up.allowPre': '接收测试版',
+    'up.allowPre.d': '包含预发布（pre-release）版本',
+    'up.autoDownload': '自动下载更新',
+    'up.autoDownload.d': '发现更新后自动下载（仍需确认安装）',
+    'up.check': '检查更新',
+    'up.checking': '检查中…',
+    'up.download': '下载更新',
+    'up.downloading': '下载中…',
+    'up.install': '安装并重启',
+    'up.installing': '安装中…',
+    'up.new': '发现新版本',
+    'up.upToDate': '已是最新版本',
+    'up.never': '尚未检查',
+    'up.lastCheck': '上次检查：{time}',
+    'up.notes': '更新说明',
+    'up.downloaded': '已下载并校验：{name}',
+    'up.verified': 'SHA-256 已校验',
+    'up.installTitle': '安装更新并重启？',
+    'up.installConfirm': '将先自动保存工作（如果已开启自动保存工作模式），然后替换程序并重启。',
+    'up.installCheck': '我已确认安装更新并重启',
+    'up.scheduled': '更新已安排，应用即将重启',
+    'up.release': '打开发布页',
+    'up.releaseCopied': '已复制发布页地址：{url}',
+    'up.manual': '当前不是 AppImage 运行，无法自动替换。请从发布页下载新的 AppImage / deb。',
+    'up.error': '更新失败：{error}',
+    'up.asset': '安装包：{name}（{size} MB）',
+    'up.tip': '检查 GitHub Releases 最新版本。Linux AppImage 可以下载并自动替换重启；Windows 会启动 Setup 安装器。',
+    'up.uptodate': '已是最新版本',
+    'up.busy': '正在处理…',
+
+    'as.title': '自动保存工作模式',
+    'as.sub': '按间隔把工作区文件 + 工作区/profile 配置存成增量硬链接快照，防止 DSH 更新或清理安装目录时丢工作。',
+    'as.enabled': '自动保存工作模式',
+    'as.enabled.d': '后台定时保存；每次保存前检查磁盘余量',
+    'as.include': '包含工作区文件',
+    'as.include.d': '关闭后只保存 workspace.json 和 profile 配置',
+    'as.interval': '保存间隔',
+    'as.keep': '保留快照',
+    'as.keep.v': '{n} 份',
+    'as.min': '{n} 分钟',
+    'as.run': '立即保存',
+    'as.running': '保存中…',
+    'as.last': '上次保存：{time}',
+    'as.none': '还没有快照',
+    'as.count': '已有 {n} 份快照',
+    'as.saved': '已保存 {files} 个文件（{mb} MB）',
+    'as.partial': '部分完成（达到单次上限）',
+    'as.error': '保存失败：{error}',
+    'as.off': '已关闭',
+    'as.on': '已开启',
+    'as.enabledToast': '自动保存工作模式已开启',
+    'as.disabledToast': '自动保存工作模式已关闭',
+    'as.manual': '手动保存（关闭时也可用）',
+    'as.dir': '快照目录',
+    'as.copyDir': '复制路径',
+    'as.tip': '排除 node_modules/.git/dist/build 等；跳过符号链接和超大文件；保留最近 N 份，超出自动清理旧快照。',
+    'as.never': '从未保存',
+    'as.started': '自动保存完成',
 
     'toast.recheck': '体检完成 · 未改动任何文件',
     'toast.scanDone': '体检完成 · 没有改动任何文件',
@@ -481,13 +545,77 @@ const I18N = {
     'set.keep': 'Backup retention',
     'set.keep.v': '7 snapshots (older ones move to trash)',
     'set.version': 'Version',
-    'set.version.v': '0.4.3 · open DSH + hints / ignore',
+    'set.version.v': '{v} · open DSH + hints / ignore',
     'set.lang': 'Language',
     'set.theme': 'Theme',
     'set.lang.v': 'follow system / 中文 / English',
     'set.theme.v': 'follow system / light / dark',
     'set.copy': 'Copy path',
     'set.copied': 'Copied: {path}',
+
+    'up.title': 'Auto update',
+    'up.sub': 'Check GitHub Releases for a newer build; verify SHA-256 before replacing the app.',
+    'up.current': 'Current version',
+    'up.autoCheck': 'Auto-check for updates',
+    'up.autoCheck.d': 'Check at startup (at most once a day)',
+    'up.allowPre': 'Include prereleases',
+    'up.allowPre.d': 'Also accept pre-release versions',
+    'up.autoDownload': 'Auto-download updates',
+    'up.autoDownload.d': 'Download when found (install still needs confirm)',
+    'up.check': 'Check now',
+    'up.checking': 'Checking…',
+    'up.download': 'Download update',
+    'up.downloading': 'Downloading…',
+    'up.install': 'Install and restart',
+    'up.installing': 'Installing…',
+    'up.new': 'New version available',
+    'up.upToDate': 'Up to date',
+    'up.never': 'Not checked yet',
+    'up.lastCheck': 'Last check: {time}',
+    'up.notes': 'Release notes',
+    'up.downloaded': 'Downloaded and verified: {name}',
+    'up.verified': 'SHA-256 verified',
+    'up.installTitle': 'Install update and restart?',
+    'up.installConfirm': 'This saves your work first (if auto-save work mode is on), then replaces the app and restarts.',
+    'up.installCheck': 'I confirm installing the update and restarting',
+    'up.scheduled': 'Update scheduled; the app will restart',
+    'up.release': 'Open release page',
+    'up.releaseCopied': 'Release page copied: {url}',
+    'up.manual': 'Not running as an AppImage, so it cannot self-replace. Download the new AppImage / deb from the release page.',
+    'up.error': 'Update failed: {error}',
+    'up.asset': 'Asset: {name} ({size} MB)',
+    'up.tip': 'Checks GitHub Releases. Linux AppImage can download and self-replace; Windows launches the Setup installer.',
+    'up.uptodate': 'Up to date',
+    'up.busy': 'Working…',
+
+    'as.title': 'Auto-save work mode',
+    'as.sub': 'Periodically saves workspace files + workspace/profile config as incremental hardlink snapshots, so a DSH update or install-dir cleanup cannot destroy your work.',
+    'as.enabled': 'Auto-save work mode',
+    'as.enabled.d': 'Saves in the background on a timer; checks free disk first',
+    'as.include': 'Include workspace files',
+    'as.include.d': 'Off = only workspace.json and profile config',
+    'as.interval': 'Interval',
+    'as.keep': 'Keep snapshots',
+    'as.keep.v': '{n}',
+    'as.min': '{n} min',
+    'as.run': 'Save now',
+    'as.running': 'Saving…',
+    'as.last': 'Last save: {time}',
+    'as.none': 'No snapshots yet',
+    'as.count': '{n} snapshot(s)',
+    'as.saved': 'Saved {files} files ({mb} MB)',
+    'as.partial': 'Partial (hit per-snapshot limit)',
+    'as.error': 'Save failed: {error}',
+    'as.off': 'Off',
+    'as.on': 'On',
+    'as.enabledToast': 'Auto-save work mode enabled',
+    'as.disabledToast': 'Auto-save work mode disabled',
+    'as.manual': 'Manual save (works even when off)',
+    'as.dir': 'Snapshot directory',
+    'as.copyDir': 'Copy path',
+    'as.tip': 'Skips node_modules/.git/dist/build etc., symlinks and huge files. Keeps the newest N snapshots and prunes older ones.',
+    'as.never': 'Never saved',
+    'as.started': 'Auto-save finished',
 
     'toast.recheck': 'Scan finished · nothing changed',
     'toast.scanDone': 'Scan finished · nothing changed',
@@ -532,6 +660,11 @@ const state = {
     { id: 'secrets', sev: 'warn', source: 'builtin', fixable: false },
   ],
   ignored: [],
+  update: null,
+  updateChecking: false,
+  updateDownloading: false,
+  autosave: null,
+  autosaveBusy: false,
   plans: {
     wsbom: { id: 'plan-7c3e-ws', fileKey: 'plan.file', path: '~/.dsh/storages/workspace.json' },
     profbom: { id: 'plan-b2a1-profile', fileKey: 'plan.file2', path: '~/.dsh/profiles/web/package.json' },
@@ -701,6 +834,8 @@ function renderHome() {
       </div>
     </section>
 
+    ${updateBannerHtml()}
+
     <div class="tiles">
       <button class="tile" data-tab-jump="scan">
         <span class="tile-ico">${ICONS.scan}</span>
@@ -868,6 +1003,7 @@ function renderProtect() {
           <button class="switch ${p.on ? 'on' : ''}" role="switch" aria-checked="${p.on}" data-toggle="${p.id}" ${p.locked ? 'disabled' : ''} data-tip="${esc(t('prot.' + p.id + '.tip'))}" aria-label="${esc(t('prot.' + p.id))}"><span class="knob"></span></button>
         </div>`).join('')}
     </div>
+    ${autosaveCardHtml()}
     <div class="card">
       <div class="card-head"><div class="card-title">${esc(t('prot.dsh'))} <span class="badge dim" data-tip="${esc(t('prot.dsh.tip'))}">?</span></div></div>
       <div class="row">
@@ -955,19 +1091,122 @@ function renderToolbox() {
     </div>`
 }
 
+/* ── 自动更新 / 自动保存工作（live 才显示） ───────────── */
+function updateCardHtml() {
+  if (!state.live) return ''
+  const u = state.update
+  if (!u) return `<div class="card"><div class="card-head"><div class="card-title">${esc(t('up.title'))}</div></div><div class="hint">${esc(t('up.busy'))}</div></div>`
+  const cfg = u.settings || {}
+  const result = u.result || null
+  const latest = result && result.latest
+  const hasUpdate = result && result.hasUpdate === true && latest
+  const downloaded = u.downloaded
+  const busy = state.updateChecking
+  const downloading = state.updateDownloading
+  const sizeMb = latest && latest.asset && latest.asset.size ? (latest.asset.size / 1048576).toFixed(1) : '?'
+  const status = !result
+    ? t('up.never')
+    : result.error
+      ? t('up.error', { error: result.error })
+      : hasUpdate
+        ? t('up.new') + ' v' + latest.version
+        : t('up.upToDate')
+  const checkedAt = result && result.checkedAt ? ' · ' + t('up.lastCheck', { time: fmtTime(result.checkedAt) }) : ''
+  return `
+    <div class="card" id="update-card">
+      <div class="card-head">
+        <div class="card-title">${esc(t('up.title'))} <span class="badge dim" data-tip="${esc(t('up.tip'))}">?</span></div>
+        <span class="badge ${hasUpdate ? 'warn' : 'ok'}">v${esc(u.current || '')}</span>
+      </div>
+      <div class="hint" style="margin-bottom:8px">${esc(t('up.sub'))}</div>
+      <div class="switch-row">
+        <div class="sr-main"><div class="sr-t">${esc(t('up.autoCheck'))}</div><div class="sr-d">${esc(t('up.autoCheck.d'))}</div></div>
+        <button class="switch ${cfg.autoCheck ? 'on' : ''}" role="switch" aria-checked="${!!cfg.autoCheck}" data-act="up-toggle-auto" data-tip="${esc(t('up.autoCheck.d'))}"><span class="knob"></span></button>
+      </div>
+      <div class="switch-row">
+        <div class="sr-main"><div class="sr-t">${esc(t('up.allowPre'))}</div><div class="sr-d">${esc(t('up.allowPre.d'))}</div></div>
+        <button class="switch ${cfg.allowPrerelease ? 'on' : ''}" role="switch" aria-checked="${!!cfg.allowPrerelease}" data-act="up-toggle-pre"><span class="knob"></span></button>
+      </div>
+      <div class="switch-row">
+        <div class="sr-main"><div class="sr-t">${esc(t('up.autoDownload'))}</div><div class="sr-d">${esc(t('up.autoDownload.d'))}</div></div>
+        <button class="switch ${cfg.autoDownload ? 'on' : ''}" role="switch" aria-checked="${!!cfg.autoDownload}" data-act="up-toggle-download"><span class="knob"></span></button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn small" data-act="up-check" ${busy ? 'disabled' : ''}>${esc(busy ? t('up.checking') : t('up.check'))}</button>
+        ${hasUpdate && !downloaded ? `<button class="btn small primary" data-act="up-download" ${downloading ? 'disabled' : ''}>${esc(downloading ? t('up.downloading') : t('up.download'))}</button>` : ''}
+        ${downloaded ? `<button class="btn small primary" data-act="up-install">${esc(t('up.install'))}</button>` : ''}
+        <button class="btn small ghost" data-act="up-release">${esc(t('up.release'))}</button>
+      </div>
+      <div class="hint" style="margin-top:8px">${esc(status)}${esc(checkedAt)}</div>
+      ${hasUpdate ? `<div class="hint">${esc(t('up.asset', { name: (latest.asset && latest.asset.name) || '?', size: sizeMb }))}</div>` : ''}
+      ${downloaded ? `<div class="hint">${esc(t('up.downloaded', { name: downloaded.name }))} · ${esc(t('up.verified'))}</div>` : ''}
+      ${hasUpdate && latest && latest.notes ? `<div class="diff" style="margin-top:10px"><div class="drow"><span class="muted" style="white-space:pre-wrap">${esc(String(latest.notes).slice(0, 900))}</span></div></div>` : ''}
+    </div>`
+}
+
+function autosaveCardHtml() {
+  if (!state.live) return ''
+  const a = state.autosave
+  if (!a) return `<div class="card"><div class="card-head"><div class="card-title">${esc(t('as.title'))}</div></div><div class="hint">${esc(t('as.never'))}</div></div>`
+  const cfg = a.settings || {}
+  const snapshots = a.snapshots || []
+  const last = (a.status && a.status.last) || snapshots[0] || null
+  const busy = state.autosaveBusy
+  const res = a.result
+  const lastLine = last
+    ? t('as.last', { time: fmtTime(last.at) }) + ' · ' + t('as.count', { n: snapshots.length })
+    : t('as.none')
+  const resultLine = res
+    ? (res.ok === false
+      ? t('as.error', { error: res.error || res.reason || 'skipped' })
+      : t('as.saved', { files: res.files || 0, mb: ((res.bytesCopied || 0) / 1048576).toFixed(1) }) + (res.partial ? ' · ' + t('as.partial') : ''))
+    : ''
+  return `
+    <div class="card" id="autosave-card">
+      <div class="card-head">
+        <div class="card-title">${esc(t('as.title'))} <span class="badge dim" data-tip="${esc(t('as.tip'))}">?</span></div>
+        <span class="badge ${cfg.enabled ? 'ok' : 'dim'}">${esc(cfg.enabled ? t('as.on') : t('as.off'))}</span>
+      </div>
+      <div class="hint" style="margin-bottom:8px">${esc(t('as.sub'))}</div>
+      <div class="switch-row">
+        <div class="sr-main"><div class="sr-t">${esc(t('as.enabled'))}</div><div class="sr-d">${esc(t('as.enabled.d'))}</div></div>
+        <button class="switch ${cfg.enabled ? 'on' : ''}" role="switch" aria-checked="${!!cfg.enabled}" data-act="as-toggle"><span class="knob"></span></button>
+      </div>
+      <div class="switch-row">
+        <div class="sr-main"><div class="sr-t">${esc(t('as.include'))}</div><div class="sr-d">${esc(t('as.include.d'))}</div></div>
+        <button class="switch ${cfg.includeWorkspaceFiles ? 'on' : ''}" role="switch" aria-checked="${!!cfg.includeWorkspaceFiles}" data-act="as-include"><span class="knob"></span></button>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn small" data-act="as-interval">${esc(t('as.interval'))}: ${esc(t('as.min', { n: cfg.intervalMinutes || 10 }))}</button>
+        <button class="btn small" data-act="as-keep">${esc(t('as.keep'))}: ${esc(t('as.keep.v', { n: cfg.keep || 3 }))}</button>
+        <button class="btn small primary" data-act="as-run" ${busy ? 'disabled' : ''}>${esc(busy ? t('as.running') : t('as.run'))}</button>
+      </div>
+      <div class="hint" style="margin-top:8px">${esc(lastLine)}</div>
+      ${resultLine ? `<div class="hint">${esc(resultLine)}</div>` : ''}
+    </div>`
+}
+
+function updateBannerHtml() {
+  if (!state.live) return ''
+  const latest = state.update && state.update.result && state.update.result.hasUpdate && state.update.result.latest
+  if (!latest) return ''
+  return `<div class="card" style="border-color:var(--accent);background:var(--info-bg);margin-bottom:12px"><div class="row"><span class="badge info">${esc(t('up.new'))} v${esc(latest.version)}</span><span class="hint">${esc(t('up.title'))}</span><button class="btn small right" data-tab-jump="settings">${esc(t('nav.settings'))} →</button></div></div>`
+}
+
 /* ── 设置 ───────────────────────────────────────────── */
 function renderSettings() {
   return `
     <div class="card">
       <div class="card-head"><div class="card-title">${esc(t('set.title'))}</div></div>
       <div class="hint" style="margin-bottom:8px">${esc(t('set.sub'))}</div>
-      <div class="kv"><b>${esc(t('set.dataDir'))}</b><span class="mono">~/.dsh/guard/</span><button class="btn small right" data-act="copy-path" data-path="~/.dsh/guard/">${esc(t('set.copy'))}</button></div>
+      <div class="kv"><b>${esc(t('set.dataDir'))}</b><span class="mono">~/.dsh/safety/</span><button class="btn small right" data-act="copy-path" data-path="~/.dsh/safety/">${esc(t('set.copy'))}</button></div>
       <div class="kv"><b>${esc(t('set.backupDir'))}</b><span class="mono">~/.dsh/guard/backups/</span><button class="btn small right" data-act="copy-path" data-path="~/.dsh/guard/backups/">${esc(t('set.copy'))}</button></div>
       <div class="kv"><b>${esc(t('set.keep'))}</b><span>${esc(t('set.keep.v'))}</span></div>
-      <div class="kv"><b>${esc(t('set.version'))}</b><span>${esc(t('set.version.v'))}</span></div>
+      <div class="kv"><b>${esc(t('set.version'))}</b><span>${esc(t('set.version.v', { v: (state.update && state.update.current) || '0.5.0-beta.1' }))}</span></div>
       <div class="kv"><b>${esc(t('set.lang'))}</b><span>${esc(t('set.lang.v'))}</span><button class="btn small right" data-act="lang">${state.lang === 'zh' ? 'EN' : '中文'}</button></div>
       <div class="kv"><b>${esc(t('set.theme'))}</b><span>${esc(t('set.theme.v'))}</span><button class="btn small right" data-act="theme">${state.theme === 'light' ? (state.lang === 'zh' ? '深色' : 'dark') : (state.lang === 'zh' ? '浅色' : 'light')}</button></div>
-    </div>`
+    </div>
+    ${updateCardHtml()}`
 }
 
 const VIEWS = { home: renderHome, scan: renderScan, fix: renderFix, protect: renderProtect, recover: renderRecover, toolbox: renderToolbox, settings: renderSettings }
@@ -1389,11 +1628,157 @@ async function liveFixAll() {
   })
 }
 
+/* ── 更新 / 自动保存 的交互 ─────────────────────────── */
+async function fetchUpdate({ check = false } = {}) {
+  try {
+    const res = await fetch(check ? '/api/update/check' : '/api/update', {
+      method: check ? 'POST' : 'GET',
+      credentials: 'same-origin',
+    })
+    const data = await res.json()
+    if (data && data.ok) state.update = data
+    return data || { ok: false, error: 'empty response' }
+  } catch (error) { return { ok: false, error: String(error && error.message ? error.message : error) } }
+}
+
+async function fetchAutosave() {
+  try {
+    const res = await fetch('/api/autosave', { credentials: 'same-origin' })
+    const data = await res.json()
+    if (data && data.ok) state.autosave = data
+    return data || { ok: false, error: 'empty response' }
+  } catch (error) { return { ok: false, error: String(error && error.message ? error.message : error) } }
+}
+
+async function postJson(url, body) {
+  try {
+    const res = await fetch(url, {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {}),
+    })
+    return await res.json()
+  } catch (error) { return { ok: false, error: String(error && error.message ? error.message : error) } }
+}
+
+async function refreshFeatures() {
+  const [u, a] = await Promise.all([fetchUpdate(), fetchAutosave()])
+  render()
+  if (u && u.ok && u.settings && u.settings.autoCheck) {
+    const checkedAt = u.result && u.result.checkedAt ? new Date(u.result.checkedAt).getTime() : 0
+    const stale = !checkedAt || Date.now() - checkedAt > 24 * 3600 * 1000
+    if (stale) {
+      state.updateChecking = true; render()
+      const r = await fetchUpdate({ check: true })
+      state.updateChecking = false
+      if (r && r.ok && r.result && r.result.hasUpdate) toast('info', t('up.new') + ' v' + r.result.latest.version)
+      render()
+      if (r && r.ok && r.result && r.result.hasUpdate && r.settings && r.settings.autoDownload && !r.downloaded) downloadUpdate()
+    } else if (u.result && u.result.hasUpdate) {
+      toast('info', t('up.new') + ' v' + u.result.latest.version)
+    }
+  }
+  if (a && a.ok && a.settings && a.settings.enabled) {
+    // 状态由服务端调度；这里只确保界面上有最近一次结果
+    state.autosave = a
+  }
+}
+
+async function checkUpdateNow() {
+  if (state.updateChecking) return
+  state.updateChecking = true; render()
+  const r = await fetchUpdate({ check: true })
+  state.updateChecking = false
+  if (r.ok && r.result) {
+    if (r.result.hasUpdate) toast('info', t('up.new') + ' v' + r.result.latest.version)
+    else if (r.result.ok !== false) toast('ok', t('up.upToDate'))
+    if (r.result.ok === false) toast('bad', t('up.error', { error: r.result.error || 'check failed' }))
+    if (r.result.hasUpdate && r.settings && r.settings.autoDownload && !r.downloaded) {
+      downloadUpdate()
+      return
+    }
+  } else {
+    toast('bad', t('up.error', { error: (r && r.error) || 'check failed' }))
+  }
+  render()
+}
+
+async function saveUpdateSetting(patch) {
+  const r = await postJson('/api/update/settings?confirm=1', patch)
+  if (r && r.ok) state.update = r
+  else toast('bad', t('up.error', { error: (r && r.error) || 'settings failed' }))
+  render()
+}
+
+async function downloadUpdate() {
+  if (state.updateDownloading) return
+  state.updateDownloading = true; render()
+  const r = await postJson('/api/update/download?confirm=1', {})
+  state.updateDownloading = false
+  if (r && r.ok) { state.update = r; toast('ok', t('up.downloaded', { name: r.downloaded && r.downloaded.name })) }
+  else toast('bad', t('up.error', { error: (r && r.error) || 'download failed' }))
+  render()
+}
+
+async function installUpdate() {
+  const r = await postJson('/api/update/install?confirm=1', {})
+  if (r && r.ok) { toast('info', t('up.scheduled')); if (!r.scheduled) toast('info', (r && r.message) || '') }
+  else toast('bad', t('up.error', { error: (r && r.error) || 'install failed' }))
+}
+
+function openUpdateInstall() {
+  const title = t('up.installTitle')
+  const body = `<p style="margin:4px 0 0">${esc(t('up.installConfirm'))}</p>
+    <div class="risk-note">${esc(t('up.manual'))}</div>
+    <label class="confirm-line"><input type="checkbox" id="up-check"><span>${esc(t('up.installCheck'))}</span></label>`
+  const foot = `<button class="btn" id="up-cancel">${esc(t('plan.cancel'))}</button><button class="btn primary" id="up-ok" disabled>${esc(t('up.install'))}</button>`
+  openModal(title, body, foot)
+  const check = $('#up-check'), ok = $('#up-ok')
+  check.addEventListener('change', () => { ok.disabled = !check.checked })
+  $('#up-cancel').addEventListener('click', () => { closeModal() })
+  ok.addEventListener('click', () => { closeModal(); installUpdate() })
+}
+
+function copyReleasePage() {
+  const url = (state.update && state.update.result && state.update.result.latest && state.update.result.latest.htmlUrl) || 'https://github.com/harm-m422/dsh-safety-center/releases'
+  try { navigator.clipboard.writeText(url).then(() => toast('ok', t('up.releaseCopied', { url })), () => toast('warn', t('tool.copyFail'))) } catch { toast('warn', t('tool.copyFail')) }
+}
+
+async function saveAutosave(patch) {
+  const r = await postJson('/api/autosave/settings?confirm=1', patch)
+  if (r && r.ok) { state.autosave = r; render() }
+  else toast('bad', t('as.error', { error: (r && r.error) || 'settings failed' }))
+}
+
+async function runAutosaveNow() {
+  if (state.autosaveBusy) return
+  state.autosaveBusy = true; render()
+  const r = await postJson('/api/autosave/run?confirm=1', {})
+  state.autosaveBusy = false
+  if (r && r.ok && r.result) {
+    state.autosave = r
+    if (r.result.ok === false) toast('bad', t('as.error', { error: r.result.error || r.result.reason || 'failed' }))
+    else toast('ok', t('as.saved', { files: r.result.files || 0, mb: ((r.result.bytesCopied || 0) / 1048576).toFixed(1) }) + (r.result.partial ? ' · ' + t('as.partial') : ''))
+  } else {
+    toast('bad', t('as.error', { error: (r && r.error) || 'failed' }))
+  }
+  render()
+}
+
+function cycleAutosave(field, values) {
+  const cfg = (state.autosave && state.autosave.settings) || {}
+  const cur = cfg[field]
+  const idx = values.indexOf(cur)
+  const next = values[(idx + 1) % values.length]
+  saveAutosave({ [field]: next })
+}
+
 async function initLive() {
   const ok = await refreshLive()
   if (ok) {
     toast('ok', state.lang === 'zh' ? '已连接 live：数据来自本机 DSH' : 'live connected: local DSH data')
     if (!runtimePoll) runtimePoll = setInterval(() => { refreshRuntime() }, 3000)
+    refreshFeatures()
   }
 }
 
@@ -1441,6 +1826,18 @@ function bind() {
     if (a === 'toggle-dsh') { state.dshRunning = !state.dshRunning; render(); return }
     if (a === 'lang') { state.lang = state.lang === 'zh' ? 'en' : 'zh'; localStorage.setItem('safety-lang', state.lang); render(); return }
     if (a === 'theme') { state.theme = state.theme === 'light' ? 'dark' : 'light'; localStorage.setItem('safety-theme', state.theme); render(); return }
+    if (a === 'up-check') return checkUpdateNow()
+    if (a === 'up-toggle-auto') return saveUpdateSetting({ autoCheck: !(state.update && state.update.settings && state.update.settings.autoCheck) })
+    if (a === 'up-toggle-pre') return saveUpdateSetting({ allowPrerelease: !(state.update && state.update.settings && state.update.settings.allowPrerelease) })
+    if (a === 'up-toggle-download') return saveUpdateSetting({ autoDownload: !(state.update && state.update.settings && state.update.settings.autoDownload) })
+    if (a === 'up-download') return downloadUpdate()
+    if (a === 'up-install') return openUpdateInstall()
+    if (a === 'up-release') return copyReleasePage()
+    if (a === 'as-toggle') return saveAutosave({ enabled: !(state.autosave && state.autosave.settings && state.autosave.settings.enabled) })
+    if (a === 'as-include') return saveAutosave({ includeWorkspaceFiles: !(state.autosave && state.autosave.settings && state.autosave.settings.includeWorkspaceFiles) })
+    if (a === 'as-interval') return cycleAutosave('intervalMinutes', [5, 10, 30, 60])
+    if (a === 'as-keep') return cycleAutosave('keep', [2, 3, 5, 10])
+    if (a === 'as-run') return runAutosaveNow()
     if (a === 'copy-cmd') {
       const cmd = act.dataset.cmd
       try { navigator.clipboard.writeText(cmd).then(() => toast('ok', t('tool.copied', { cmd })), () => toast('warn', t('tool.copyFail'))) } catch { toast('warn', t('tool.copyFail')) }
