@@ -1,7 +1,7 @@
 # DSH 安全中心 0.5.0-beta.1（Windows + Linux 测试版）
 
 > 预发布 / 测试版。非 DeepSeek 官方项目；未签名。提供 Windows 与 Linux 安装包；
-> Windows 0.4.3 正式版保留为稳定回退。
+> 旧版 Windows 0.4.3 正式版已下架，当前仅提供测试版。
 
 ## 新增
 
@@ -46,7 +46,7 @@ sudo dpkg -i DSH-Safety-Center-0.5.0-beta.1-amd64.deb
 sudo apt install -f   # 如缺依赖
 ```
 
-Windows 0.4.3 正式版：仍从 [v0.4.3 发布页](https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.4.3) 下载。
+旧版 Windows 0.4.3 正式版已下架，不再提供下载；Windows 请使用本版本 Setup 或便携版测试包。
 
 ## 校验
 

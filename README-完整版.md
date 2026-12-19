@@ -4,6 +4,8 @@
 > Linux AppImage/deb、自动更新（GitHub Releases + SHA-256，Windows 交给 Setup，AppImage 自替换）、
 > 自动保存工作模式（增量硬链接快照 + 磁盘保护）。本文件其余部分为 0.4.3 Windows 版说明；
 > 新版行为以根目录 `README.md` 与 `docs/RELEASE-0.5.0-beta.1.md` 为准。
+>
+> **旧版 0.4.3 已下架**（2026-12-19）：本文中 0.4.3 的下载与安装说明仅作历史参考，请以根目录 `README.md` 的 v0.5.0-beta.1 发布页为准。
 
 
 > 整合日期：2026-12-16  

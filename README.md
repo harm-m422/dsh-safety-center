@@ -5,7 +5,7 @@
 > 非官方工具，不是 DeepSeek 官方产品。
 >
 > 当前 **0.5.0-beta.1 测试版** 同时提供 Windows 与 Linux 安装包，新增 **自动更新**、**自动保存工作模式**。
-> 仍为未签名构建。Windows 0.4.3 正式版保留在 [v0.4.3 发布页](https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.4.3)，作为稳定回退。
+> 仍为未签名构建。旧版 0.4.3 正式版已下架，当前仅提供测试版。
 
 ![DSH 安全中心界面](docs/images/home-full-bleed.png)
 
@@ -45,7 +45,7 @@ Linux：
 
 发布附件还包含 `SHA256SUMS.txt`、`README.md`、`SECURITY.md`、`THIRD-PARTY-NOTICES.md`、`BUILD-INFO.txt` 和 `RELEASE-NOTES.md`。
 
-Windows 0.4.3 正式版仍可从 [v0.4.3 发布页](https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.4.3) 下载；0.4.3 没有自动更新和自动保存工作模式。
+旧版 Windows 0.4.3 正式版已下架，不再提供下载；Windows 请使用上面的 0.5.0-beta.1 Setup 或便携版测试包。
 
 安装前请用发布页的 `SHA256SUMS.txt` 核对哈希。**这是未签名构建**：
 
