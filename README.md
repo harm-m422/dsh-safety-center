@@ -43,7 +43,7 @@ Linux：
 | `DSH-Safety-Center-0.5.0-beta.1-x86_64.AppImage` | AppImage；`chmod +x` 后直接运行；可自动更新 |
 | `DSH-Safety-Center-0.5.0-beta.1-amd64.deb` | Debian/Ubuntu 安装包；`sudo dpkg -i …`（缺依赖时 `sudo apt install -f`） |
 
-发布附件还包含 `SHA256SUMS.txt`、`README.md`、`SECURITY.md`、`THIRD-PARTY-NOTICES.md`、`BUILD-INFO.txt` 和 `RELEASE-NOTES.md`。
+发布附件包含 `SHA256SUMS.txt` 校验文件；说明文档见本仓库 `README.md`、`SECURITY.md`、`THIRD-PARTY-NOTICES.md` 与 `docs/RELEASE-0.5.0-beta.1.md`。
 
 旧版 Windows 0.4.3 正式版已下架，不再提供下载；Windows 请使用上面的 0.5.0-beta.1 Setup 或便携版测试包。
 
