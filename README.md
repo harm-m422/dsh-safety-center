@@ -36,6 +36,14 @@
 
 **[https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.6.0-beta.10](https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.6.0-beta.10)**
 
+没有梯子或 GitHub 下载慢时，可直接使用官网直链：
+
+- [介绍与下载页](https://hongmomo.us.ci/dsh-safety-center-intro.html)
+- Windows：<https://hongmomo.us.ci/downloads/DSH-Safety-Center-Setup-0.6.0.1-beta.exe>
+- Linux AppImage：<https://hongmomo.us.ci/downloads/DSH-Safety-Center-0.6.0-beta.10-x86_64.AppImage>
+- Linux deb：<https://hongmomo.us.ci/downloads/DSH-Safety-Center-0.6.0-beta.10-amd64.deb>
+- [SHA256SUMS.txt](https://hongmomo.us.ci/downloads/SHA256SUMS.txt)
+
 Windows：
 
 | 文件 | 说明 |

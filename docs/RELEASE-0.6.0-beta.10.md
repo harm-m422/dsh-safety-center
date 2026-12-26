@@ -4,6 +4,16 @@
 > 基于 0.6.0-beta.9；本版相对 beta.9 只做按钮 tooltip 清理。Windows 0.6.0-beta.10 是 0.6 系列首个 Windows 测试包，包含自 0.5.0-beta.1 以来的用户插件 SDK/市场、双界面、Liquid Glass、首页主按钮自适应、零状态文案等改动。
 > Windows 安装包文件名为 `DSH-Safety-Center-Setup-0.6.0.1-beta.exe`（展示版本 0.6.0.1-beta）；应用内部版本、自动更新与 Linux 包仍为 `0.6.0-beta.10`。Windows 只提供安装版，不再构建 Portable。
 
+## 官网直链（无梯子 / GitHub 慢）
+
+- 介绍与下载页：<https://hongmomo.us.ci/dsh-safety-center-intro.html>
+- Windows：<https://hongmomo.us.ci/downloads/DSH-Safety-Center-Setup-0.6.0.1-beta.exe>
+- Linux AppImage：<https://hongmomo.us.ci/downloads/DSH-Safety-Center-0.6.0-beta.10-x86_64.AppImage>
+- Linux deb：<https://hongmomo.us.ci/downloads/DSH-Safety-Center-0.6.0-beta.10-amd64.deb>
+- SHA：<https://hongmomo.us.ci/downloads/SHA256SUMS.txt>
+
+官网直链支持 HTTP Range / 断点续传；下载慢时可以用 IDM、NDM、aria2 等多线程下载器。仍请核对 SHA-256。
+
 ## 变更
 
 - 新版 UI：
