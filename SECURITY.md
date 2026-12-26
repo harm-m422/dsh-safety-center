@@ -2,7 +2,7 @@
 
 ## 未签名构建
 
-本安装包 / 便携程序是**未签名（unsigned）**构建。没有可信代码签名，就无法让 Windows SmartScreen
+本安装包是**未签名（unsigned）**构建。没有可信代码签名，就无法让 Windows SmartScreen
 或所有第三方安全软件自动放行；首次运行出现提示是预期现象。
 
 ## 管理员权限
@@ -22,8 +22,8 @@ UAC 可能显示“未知发布者”，因为安装包没有代码签名。
 Windows 校验示例：
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\DSH-Safety-Center-Setup-0.6.0-beta.10.exe
-certutil -hashfile .\DSH-Safety-Center-Setup-0.6.0-beta.10.exe SHA256
+Get-FileHash -Algorithm SHA256 .\DSH-Safety-Center-Setup-0.6.0.1-beta.exe
+certutil -hashfile .\DSH-Safety-Center-Setup-0.6.0.1-beta.exe SHA256
 ```
 
 ## 被安全软件拦截时

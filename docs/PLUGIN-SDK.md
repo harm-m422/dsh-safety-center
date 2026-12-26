@@ -2,13 +2,15 @@
 
 > 适用版本：DSH 安全中心 0.6.x 用户插件系统。
 > 用户插件是**只读扫描源**，不是 DSH 自己的插件；本版本不向用户插件开放写入/修复能力。
+>
+> 本指南随 Windows 安装版复制到安装目录（`PLUGIN-SDK.md`）。示例插件、插件市场文档和最新新闻见 GitHub 仓库：<https://github.com/harm-m422/dsh-safety-center>。
 
 安全中心有两种扫描来源：
 
 - **内置 provider**：随安全中心分发的适配器，代码与版本校验都在 `adapters/providers/`，资料是另一套数据库（界面里的**工具箱**）；
 - **用户插件**：你自己写、放进 `$DSH_HOME/safety/plugins/` 的扫描源，不需要改仓库或重新打包。
 
-安装后在界面的 **插件** 页管理（启用 / 禁用 / 卸载 / 重新加载），并作为 provider 出现在体检结果和 **工具箱** 的 provider 列表里。每条 finding 的 `source` 就是插件 id，界面据此区分来源；被停用的插件不参与扫描。内置 provider 与用户插件互不影响，市场安装也只是把插件放进同一个用户插件目录（见 [PLUGIN-MARKET.md](PLUGIN-MARKET.md)）。
+安装后在界面的 **插件** 页管理（启用 / 禁用 / 卸载 / 重新加载），并作为 provider 出现在体检结果和 **工具箱** 的 provider 列表里。每条 finding 的 `source` 就是插件 id，界面据此区分来源；被停用的插件不参与扫描。内置 provider 与用户插件互不影响，市场安装也只是把插件放进同一个用户插件目录（见 [PLUGIN-MARKET.md](https://github.com/harm-m422/dsh-safety-center/blob/main/docs/PLUGIN-MARKET.md)）。
 
 ## 1. 安装位置与状态
 
@@ -52,7 +54,7 @@ $DSH_HOME/safety/
 | `fields` | object | 结果项字段映射，见下文；`cli` 主要用它，`js` 返回的结果也会走同一套归一化 |
 | `severityMap` | object | 自定义严重度映射，见下文 |
 
-`id`、`name`、`version`、`type` 必填；`cli` 还必须提供 `command`。其余字段按需要补充，建议至少填上 `description`、`author`、`license`、`homepage`、`caps`、`risk`。`args`（若提供）必须是字符串数组。完整可复制的清单见 `examples/plugins/`。
+`id`、`name`、`version`、`type` 必填；`cli` 还必须提供 `command`。其余字段按需要补充，建议至少填上 `description`、`author`、`license`、`homepage`、`caps`、`risk`。`args`（若提供）必须是字符串数组。完整可复制的清单见 [examples/plugins/](https://github.com/harm-m422/dsh-safety-center/tree/main/examples/plugins)。
 
 ## 3. `type:"js"`：在安全中心进程里运行的模块
 
@@ -77,7 +79,7 @@ export async function scan({ home, profile, resourcesRoot, pluginDir, manifest }
 }
 ```
 
-完整示例：[js-example/index.mjs](../examples/plugins/js-example/index.mjs)。
+完整示例：[js-example/index.mjs](https://github.com/harm-m422/dsh-safety-center/blob/main/examples/plugins/js-example/index.mjs)。
 
 ## 4. `type:"cli"`：以子进程运行的扫描命令
 
@@ -127,7 +129,7 @@ export async function scan({ home, profile, resourcesRoot, pluginDir, manifest }
 - **来源标记**：插件产出的 finding 一律带 `source=<plugin id>`，界面能看出是哪条插件报的，也可按插件停用。
 - **同等权限**：第三方插件的 JS 代码或 CLI 进程都以当前用户权限运行，能读写本机文件、访问网络。CLI 的“不走 shell”只避免命令注入，不代表程序本身安全。
 - **JS 在进程内**：JS 插件与安全中心服务同进程，异常未捕获会影响扫描结果；恶意代码能接触服务内存与凭据。**不要安装不信任的插件。**
-- **市场校验**：从市场安装远程插件时，每个文件都要核对 `sha256`；详情与限制见 [PLUGIN-MARKET.md](PLUGIN-MARKET.md)。
+- **市场校验**：从市场安装远程插件时，每个文件都要核对 `sha256`；详情与限制见 [PLUGIN-MARKET.md](https://github.com/harm-m422/dsh-safety-center/blob/main/docs/PLUGIN-MARKET.md)。
 
 ## 6. 做一个本地插件
 
@@ -137,7 +139,7 @@ export async function scan({ home, profile, resourcesRoot, pluginDir, manifest }
 2. 写入 `plugin.json`（按 §2，`type` 选 `js` 或 `cli`）。
 3. `js` 插件再放一个 `index.mjs`（或 `entry` 指向的文件）；`cli` 插件把要跑的命令准备好（可以是随包的 CLI、系统命令，或自己写的脚本）。
 4. 在界面的 **插件** 页点**重新加载**，或重启应用。成功后插件出现在“已安装插件”列表里，下次扫描就会执行。
-5. 想改示例：复制 `examples/plugins/` 下的目录到插件位置，按需改 `id`、`name`、`version` 等，并保持目录名与 id 一致。
+5. 想改示例：复制 [examples/plugins/](https://github.com/harm-m422/dsh-safety-center/tree/main/examples/plugins) 下的目录到插件位置，按需改 `id`、`name`、`version` 等，并保持目录名与 id 一致。
 
 也可以从界面 **插件 → 插件市场 → 安装**：市场安装最终也落到同一个插件目录，区别只是远程条目会核对 sha256，且安装前有确认弹窗。手动放入不做这些校验，来源由你自己负责。
 
@@ -174,4 +176,4 @@ node skills/scan-skills.mjs --json
 - **内置 provider 的数据库（工具箱）是独立的一套**；用户插件只来自 `$DSH_HOME/safety/plugins/`，不会写进内置 provider 目录，也不影响内置 provider 的版本校验。
 - 用户插件在 **插件** 页安装和管理，并在 **工具箱** 的 provider 列表中与内置 provider 并列；finding 的 `source` 是插件 id，扫描结果与内置 provider 一起汇总，沿用同一套 `bad` / `warn` / `info` 语义。
 - 市场只是用户插件的分发方式：内置示例来自随包的 `marketplace/plugins/<id>`，远程条目来自索引里的文件清单。安装、卸载、停用与本书写的本地插件完全一致。
-- 市场索引格式、远程条目、sha256 校验、两个随包示例（`skills-poison-scan`、`workspace-missing-paths`）和提交方法见 [PLUGIN-MARKET.md](PLUGIN-MARKET.md)。
+- 市场索引格式、远程条目、sha256 校验、两个随包示例（`skills-poison-scan`、`workspace-missing-paths`）和提交方法见 [PLUGIN-MARKET.md](https://github.com/harm-m422/dsh-safety-center/blob/main/docs/PLUGIN-MARKET.md)。

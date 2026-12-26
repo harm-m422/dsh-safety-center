@@ -6,6 +6,8 @@
 >
 > 当前公开测试版 **`0.6.0-beta.10`** 同时提供 Windows 与 Linux 安装包：用户插件 SDK 与插件市场、默认新版 Liquid Glass UI（实时数据 / 插件页）、首页主按钮自适应、零发现“无需操作”、按钮 tooltip 清零；并保留自动更新与自动保存工作模式。
 > 仍为未签名构建。
+>
+> Windows 安装版的展示文件名/Release 标题使用 **`0.6.0.1-beta`**；应用内部版本、自动更新与 Linux 包仍使用 `0.6.0-beta.10`。Windows 只提供安装版（NSIS），不再构建 Portable。
 
 ![DSH 安全中心界面](docs/images/home-full-bleed.png)
 
@@ -30,7 +32,7 @@
 
 ## 下载
 
-当前 `v0.6.0-beta.10`（Windows + Linux 测试版，预发布）：
+当前 `v0.6.0-beta.10`（Windows 安装版展示 `0.6.0.1-beta` / Linux `0.6.0-beta.10` 测试版，预发布）：
 
 **[https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.6.0-beta.10](https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.6.0-beta.10)**
 
@@ -38,8 +40,7 @@ Windows：
 
 | 文件 | 说明 |
 |---|---|
-| `DSH-Safety-Center-Setup-0.6.0-beta.10.exe` | NSIS 安装版；按所有用户安装到 `C:\Program Files\DSH-Safety-Center`，需要 UAC 管理员权限 |
-| `DSH-Safety-Center-Portable-0.6.0-beta.10.exe` | 便携版；不写安装目录，不要求管理员 |
+| `DSH-Safety-Center-Setup-0.6.0.1-beta.exe` | NSIS 安装版（展示版本 0.6.0.1-beta；内部版本 0.6.0-beta.10）；按所有用户安装到 `C:\Program Files\DSH-Safety-Center`，需要 UAC 管理员权限 |
 
 Linux：
 
@@ -48,7 +49,7 @@ Linux：
 | `DSH-Safety-Center-0.6.0-beta.10-x86_64.AppImage` | AppImage；`chmod +x` 后直接运行；可自动更新 |
 | `DSH-Safety-Center-0.6.0-beta.10-amd64.deb` | Debian/Ubuntu 安装包；`sudo dpkg -i …`（缺依赖时 `sudo apt install -f`） |
 
-发布附件只包含上述 4 个安装包和 `SHA256SUMS.txt`；说明文档见本仓库 `README.md`、`SECURITY.md`、`THIRD-PARTY-NOTICES.md` 与 `docs/RELEASE-0.6.0-beta.10.md`。
+发布附件只包含上述 3 个安装包和 `SHA256SUMS.txt`；说明文档见本仓库 `README.md`、`SECURITY.md`、`THIRD-PARTY-NOTICES.md` 与 `docs/RELEASE-0.6.0-beta.10.md`。
 
 旧测试版 `v0.5.0-beta.1` 仍保留在 [GitHub Releases](https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.5.0-beta.1)；`v0.4.3` 已下架，不再提供下载。
 
@@ -61,11 +62,11 @@ Linux：
 
 ## Windows 安装
 
-1. 下载 `DSH-Safety-Center-Setup-0.6.0-beta.10.exe`，先用发布页的 `SHA256SUMS.txt` 核对 SHA-256；
+1. 下载 `DSH-Safety-Center-Setup-0.6.0.1-beta.exe`，先用发布页的 `SHA256SUMS.txt` 核对 SHA-256；
 2. SmartScreen 提示“Windows 已保护你的电脑”时，确认来源和哈希后走“更多信息 → 仍要运行”；
 3. 安装器会请求 UAC 管理员权限，默认按所有用户安装到 `C:\Program Files\DSH-Safety-Center`；
 4. 应用本体以当前用户权限（`asInvoker`）运行，安装、升级、卸载才需要管理员权限；
-5. 不想安装时可直接运行 `DSH-Safety-Center-Portable-0.6.0-beta.10.exe`。
+5. 安装目录内会包含 `PLUGIN-SDK.md`，说明如何编写用户插件；完整示例和插件市场文档在仓库 `docs/` 与 `examples/plugins/`。
 
 Windows 上自动更新（设置 → 自动更新）会下载并校验 Setup，然后启动安装器；之后由 NSIS 接管升级，UAC/安装目录选择仍需要你确认。
 

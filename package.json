@@ -23,7 +23,6 @@
     "start": "electron .",
     "dist": "electron-builder --win --x64",
     "dist:nsis": "electron-builder --win nsis --x64",
-    "dist:portable": "electron-builder --win portable --x64",
     "dist:linux": "electron-builder --linux --x64",
     "dist:linux:appimage": "electron-builder --linux AppImage --x64",
     "dist:linux:deb": "electron-builder --linux deb --x64",
@@ -100,6 +99,10 @@
       {
         "from": "THIRD-PARTY-NOTICES.md",
         "to": "THIRD-PARTY-NOTICES.md"
+      },
+      {
+        "from": "docs/PLUGIN-SDK.md",
+        "to": "PLUGIN-SDK.md"
       }
     ],
     "win": {
@@ -108,12 +111,6 @@
       "target": [
         {
           "target": "nsis",
-          "arch": [
-            "x64"
-          ]
-        },
-        {
-          "target": "portable",
           "arch": [
             "x64"
           ]
@@ -156,9 +153,6 @@
       "license": "build/SECURITY.txt",
       "include": "build/installer.nsh",
       "artifactName": "DSH-Safety-Center-Setup-${version}.${ext}"
-    },
-    "portable": {
-      "artifactName": "DSH-Safety-Center-Portable-${version}.${ext}"
     }
   }
 }

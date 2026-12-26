@@ -1,6 +1,6 @@
 # DSH 安全中心 0.4.3 · 完整说明（README 整合版）
 > **0.6.0-beta.10（2026-12-26；Windows 资产 2026-12-27）测试版增量**：所有按钮 tooltip 清零（新版 12 个静态 + pill/manual 动态，经典版 3 个静态 + theme/lang/pill 动态）；
-> `?` 帮助、列表行 metadata、状态 badge 的非按钮 tooltip 保留。Windows 与 Linux 测试包均已发布。`docs/RELEASE-0.6.0-beta.10.md`。
+> `?` 帮助、列表行 metadata、状态 badge 的非按钮 tooltip 保留。Windows 安装版（展示 0.6.0.1-beta；内部 0.6.0-beta.10；安装目录含 `PLUGIN-SDK.md`）与 Linux 测试包均已发布；不再构建 Portable/绿色版。`docs/RELEASE-0.6.0-beta.10.md`。
 
 > **0.6.0-beta.9（2026-12-26）测试版增量**：防护页 6 个开关的长说明从 tooltip 移入技术手册；
 > 开关点击改为先做 DOM 乐观切换 + 300ms 延迟重绘，让开/关过渡动画完整播放。`docs/RELEASE-0.6.0-beta.9.md`。
