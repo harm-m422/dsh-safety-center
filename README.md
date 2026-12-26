@@ -4,8 +4,8 @@
 
 > 非官方工具，不是 DeepSeek 官方产品。
 >
-> 公开测试版 `0.5.0-beta.1` 同时提供 Windows 与 Linux 安装包（自动更新、自动保存工作模式）。
-> 仓库中新增 **`0.6.0-beta.10`（未发布）**：用户插件 SDK 与市场、新版 Liquid Glass UI 接实时数据并带插件页、默认新版/2px 液态玻璃、首页主按钮自适应、零发现“无需操作”、deb 英文元数据、开关过渡动画、**所有按钮 tooltip 清零**；仍为未签名构建。
+> 当前公开测试版 **`0.6.0-beta.10`** 同时提供 Windows 与 Linux 安装包：用户插件 SDK 与插件市场、默认新版 Liquid Glass UI（实时数据 / 插件页）、首页主按钮自适应、零发现“无需操作”、按钮 tooltip 清零；并保留自动更新与自动保存工作模式。
+> 仍为未签名构建。
 
 ![DSH 安全中心界面](docs/images/home-full-bleed.png)
 
@@ -30,30 +30,27 @@
 
 ## 下载
 
-当前 `v0.5.0-beta.1`（Windows + Linux 测试版，预发布）：
+当前 `v0.6.0-beta.10`（Windows + Linux 测试版，预发布）：
 
-**[https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.5.0-beta.1](https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.5.0-beta.1)**
+**[https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.6.0-beta.10](https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.6.0-beta.10)**
 
 Windows：
 
 | 文件 | 说明 |
 |---|---|
-| `DSH-Safety-Center-Setup-0.5.0-beta.1.exe` | NSIS 安装版；按所有用户安装到 `C:\Program Files\DSH-Safety-Center`，需要 UAC 管理员权限 |
-| `DSH-Safety-Center-Portable-0.5.0-beta.1.exe` | 便携版；不写安装目录，不要求管理员 |
+| `DSH-Safety-Center-Setup-0.6.0-beta.10.exe` | NSIS 安装版；按所有用户安装到 `C:\Program Files\DSH-Safety-Center`，需要 UAC 管理员权限 |
+| `DSH-Safety-Center-Portable-0.6.0-beta.10.exe` | 便携版；不写安装目录，不要求管理员 |
 
 Linux：
 
 | 文件 | 说明 |
 |---|---|
-| `DSH-Safety-Center-0.5.0-beta.1-x86_64.AppImage` | AppImage；`chmod +x` 后直接运行；可自动更新 |
-| `DSH-Safety-Center-0.5.0-beta.1-amd64.deb` | Debian/Ubuntu 安装包；`sudo dpkg -i …`（缺依赖时 `sudo apt install -f`） |
+| `DSH-Safety-Center-0.6.0-beta.10-x86_64.AppImage` | AppImage；`chmod +x` 后直接运行；可自动更新 |
+| `DSH-Safety-Center-0.6.0-beta.10-amd64.deb` | Debian/Ubuntu 安装包；`sudo dpkg -i …`（缺依赖时 `sudo apt install -f`） |
 
-发布附件包含 `SHA256SUMS.txt` 校验文件；说明文档见本仓库 `README.md`、`SECURITY.md`、`THIRD-PARTY-NOTICES.md` 与 `docs/RELEASE-0.5.0-beta.1.md`。
+发布附件只包含上述 4 个安装包和 `SHA256SUMS.txt`；说明文档见本仓库 `README.md`、`SECURITY.md`、`THIRD-PARTY-NOTICES.md` 与 `docs/RELEASE-0.6.0-beta.10.md`。
 
-旧版 Windows 0.4.3 正式版已下架，不再提供下载；Windows 请使用上面的 0.5.0-beta.1 Setup 或便携版测试包。
-
-> `0.6.0-beta.10`（… + 首页按钮自适应 + 零状态文案 + deb 英文元数据 + 开关过渡动画 + 按钮 tooltip 清零）尚未上传 Releases；本轮只构建了 Linux 测试包（AppImage / deb）
-> 与源码包，Windows 尚未重新打包。已发布的 0.5.0-beta.1 安装包继续可用。
+旧测试版 `v0.5.0-beta.1` 仍保留在 [GitHub Releases](https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.5.0-beta.1)；`v0.4.3` 已下架，不再提供下载。
 
 安装前请用发布页的 `SHA256SUMS.txt` 核对哈希。**这是未签名构建**：
 
@@ -64,17 +61,17 @@ Linux：
 
 ## Windows 安装
 
-1. 下载 `DSH-Safety-Center-Setup-0.5.0-beta.1.exe`，先用发布页的 `SHA256SUMS.txt` 核对 SHA-256；
+1. 下载 `DSH-Safety-Center-Setup-0.6.0-beta.10.exe`，先用发布页的 `SHA256SUMS.txt` 核对 SHA-256；
 2. SmartScreen 提示“Windows 已保护你的电脑”时，确认来源和哈希后走“更多信息 → 仍要运行”；
 3. 安装器会请求 UAC 管理员权限，默认按所有用户安装到 `C:\Program Files\DSH-Safety-Center`；
 4. 应用本体以当前用户权限（`asInvoker`）运行，安装、升级、卸载才需要管理员权限；
-5. 不想安装时可直接运行 `DSH-Safety-Center-Portable-0.5.0-beta.1.exe`。
+5. 不想安装时可直接运行 `DSH-Safety-Center-Portable-0.6.0-beta.10.exe`。
 
 Windows 上自动更新（设置 → 自动更新）会下载并校验 Setup，然后启动安装器；之后由 NSIS 接管升级，UAC/安装目录选择仍需要你确认。
 
 ## 运行要求
 
-- Windows x64 或 Linux x64（0.5.0-beta.1 / 0.6.0-beta.10 测试版）；
+- Windows x64 或 Linux x64（0.6.0-beta.10 测试版）；
 - 真实扫描需要本机已安装 DSH（Windows 桌面版 / 本仓库验证的 Linux CLI/桌面环境）；
 - Windows 发布版自带 `node.exe` 兜底；Linux 使用 Electron 自带的 Node 模式（也可设 `DSH_SAFETY_SERVER_NODE`）；
 - 自动更新与 Windows 版一样需要能访问 GitHub（或通过 `SAFETY_UPDATE_FEED` 指到镜像/测试 feed，仅测试用）。
@@ -83,11 +80,11 @@ Windows 上自动更新（设置 → 自动更新）会下载并校验 Setup，�
 
 ```bash
 # AppImage（推荐测试）
-chmod +x DSH-Safety-Center-0.5.0-beta.1-x86_64.AppImage
-./DSH-Safety-Center-0.5.0-beta.1-x86_64.AppImage
+chmod +x DSH-Safety-Center-0.6.0-beta.10-x86_64.AppImage
+./DSH-Safety-Center-0.6.0-beta.10-x86_64.AppImage
 
 # deb
-sudo dpkg -i DSH-Safety-Center-0.5.0-beta.1-amd64.deb
+sudo dpkg -i DSH-Safety-Center-0.6.0-beta.10-amd64.deb
 # 如缺依赖：
 sudo apt install -f
 ```

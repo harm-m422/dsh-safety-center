@@ -1,7 +1,7 @@
-# DSH 安全中心 0.6.0-beta.10（按钮 tooltip 清零 · 测试版）
+# DSH 安全中心 0.6.0-beta.10（按钮 tooltip 清零 · Windows + Linux 测试版）
 
-> 预发布 / 本地测试构建。非 DeepSeek 官方项目；未签名。**本轮只构建了 Linux 测试包**，Windows 尚未重新打包。
-> 基于 0.6.0-beta.9；本版只做按钮 tooltip 清理。
+> 预发布 / 本地测试构建。非 DeepSeek 官方项目；未签名。Windows 与 Linux 测试包均已提供。
+> 基于 0.6.0-beta.9；本版相对 beta.9 只做按钮 tooltip 清理。Windows 0.6.0-beta.10 是 0.6 系列首个 Windows 测试包，包含自 0.5.0-beta.1 以来的用户插件 SDK/市场、双界面、Liquid Glass、首页主按钮自适应、零状态文案等改动。
 
 ## 变更
 
@@ -21,9 +21,22 @@
 - 验证：
   - 新版 `preview/apple/app.js` 与经典 `preview/av/app.js`：`<button ... data-tip>` 计数 0；无 `dataset.tip` 动态赋值；无 button `title`；打包资源内同样计数 0。
   - 新版 mock 冒烟 58/58（防护页 8 个开关 tooltip 数为 0）；
-  - 单元测试 42/42。
+  - 单元测试 42/42（Linux 记录）。
 
-## 安装（Linux 测试包）
+## 安装
+
+Windows：
+
+1. 下载 `DSH-Safety-Center-Setup-0.6.0-beta.10.exe`，先用发布页的 `SHA256SUMS.txt` 核对 SHA-256；
+2. SmartScreen 提示时确认来源和哈希，再走“更多信息 → 仍要运行”；
+3. 安装器会请求 UAC 管理员权限，默认按所有用户安装到 `C:\Program Files\DSH-Safety-Center`；
+4. 应用本体以当前用户权限（`asInvoker`）运行；便携版不写安装目录，不要求管理员。
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\DSH-Safety-Center-Setup-0.6.0-beta.10.exe
+```
+
+Linux：
 
 ```bash
 chmod +x DSH-Safety-Center-0.6.0-beta.10-x86_64.AppImage
@@ -34,7 +47,10 @@ sudo dpkg -i DSH-Safety-Center-0.6.0-beta.10-amd64.deb
 sudo apt install -f   # 如缺依赖
 ```
 
+Windows 旧测试版 `v0.5.0-beta.1` 仍保留在 Releases；`v0.4.3` 已下架。
+
 ## 说明
 
 - 防护开关等仍是原型；开关过渡动画（300ms hold）保留。
-- 未签名；Windows 本轮未构建；应用自身代码许可仍为 `UNLICENSED`。
+- 未签名；不提供 Authenticode / GPG 签名；Windows 安装器/自动更新需要 UAC 确认。
+- 应用自身代码许可仍为 `UNLICENSED`。
