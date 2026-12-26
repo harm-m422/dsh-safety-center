@@ -1,6 +1,6 @@
 {
   "name": "dsh-safety-center",
-  "version": "0.5.0-beta.1",
+  "version": "0.6.0-beta.10",
   "private": true,
   "description": "DSH 安全中心：本地安全体检与恢复工具（非官方）",
   "author": "DSH Safety Center Contributors",
@@ -56,6 +56,10 @@
         "to": "preview/av"
       },
       {
+        "from": "preview/apple",
+        "to": "preview/apple"
+      },
+      {
         "from": "providers",
         "to": "providers"
       },
@@ -78,6 +82,10 @@
       {
         "from": "build/icon.png",
         "to": "icon.png"
+      },
+      {
+        "from": "marketplace",
+        "to": "marketplace"
       }
     ],
     "extraFiles": [
@@ -116,8 +124,8 @@
       "icon": "build/icon.png",
       "category": "Utility",
       "maintainer": "DSH Safety Center Contributors <harm-m422@users.noreply.github.com>",
-      "synopsis": "DSH 安全中心 — 本地安全体检与恢复工具（非官方）/ Local security inspection and recovery tool",
-      "description": "DSH 安全中心：本地安全体检与恢复工具（非官方） / DSH Safety Center: local security inspection and recovery tool for DSH (unofficial)",
+      "synopsis": "DSH Safety Center - local security inspection and recovery tool (unofficial)",
+      "description": "DSH Safety Center: local security inspection and recovery tool for DSH (unofficial).",
       "executableName": "dsh-safety-center",
       "syncDesktopName": true,
       "artifactName": "DSH-Safety-Center-${version}-${arch}.${ext}",

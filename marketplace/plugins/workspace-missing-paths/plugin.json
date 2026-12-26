@@ -1,0 +1,12 @@
+{
+  "id": "workspace-missing-paths",
+  "name": "工作区目录体检",
+  "version": "0.1.0",
+  "description": "读取 storages/workspace.json，检查 DSH 工作区目录是否可达，列出已删除、被移动或无权访问的路径。",
+  "author": "DSH Safety Center Contributors",
+  "license": "MIT",
+  "type": "js",
+  "entry": "index.mjs",
+  "caps": ["workspace-check"],
+  "risk": "low"
+}

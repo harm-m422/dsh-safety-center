@@ -1,17 +1,12 @@
-DSH Safety Center 0.5.0-beta.1 (Windows x64 + Linux x64 test build)
-Linux build: 2026-12-18
-Windows build: 2026-12-19
-Platforms: Windows x64 (NSIS + portable), Linux x64 (AppImage + deb)
+DSH Safety Center 0.6.0-beta.10 (Linux x64 test build)
+Build: 2026-12-26
+Platform: Linux x64 (AppImage + deb)
 Electron: 45.7.0
-Node.js:
-  Linux: 24.23.0 (Electron embedded)
-  Windows: 24.22.3 (bundled node.exe fallback; DSH runtime preferred)
+Node.js: 24.23.0 (Electron embedded)
 electron-builder: 26.18.0
 Signing: unsigned (no GPG/Authenticode signature)
-Windows installer: DSH-Safety-Center-Setup-0.5.0-beta.1.exe (NSIS, per-machine, requireAdministrator)
-Windows portable: DSH-Safety-Center-Portable-0.5.0-beta.1.exe
-Linux AppImage: DSH-Safety-Center-0.5.0-beta.1-x86_64.AppImage
-Linux deb: DSH-Safety-Center-0.5.0-beta.1-amd64.deb
-Auto-update: GitHub Releases + SHA256SUMS.txt verification (Windows Setup; Linux AppImage self-replace)
-Verify Linux: sha256sum -c SHA256SUMS.txt
-Verify Windows: Get-FileHash -Algorithm SHA256 .\DSH-Safety-Center-Setup-0.5.0-beta.1.exe
+Installer: DSH-Safety-Center-0.6.0-beta.10-x86_64.AppImage
+Debian package: DSH-Safety-Center-0.6.0-beta.10-amd64.deb
+New: user plugins (SDK + plugin tab) + plugin marketplace + classic/Liquid Glass UI switch, large background image fix, Liquid Glass UI live data + plugins page, default new UI, 2px glass, adaptive home action (fix/ignore/self-check), No action needed zero state + auto-update + auto-save work mode
+Auto-update: GitHub Releases + SHA256SUMS.txt verification (AppImage only)
+Verify with: sha256sum -c SHA256SUMS.txt

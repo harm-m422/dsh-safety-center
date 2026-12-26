@@ -4,8 +4,8 @@
 
 > 非官方工具，不是 DeepSeek 官方产品。
 >
-> 当前 **0.5.0-beta.1 测试版** 同时提供 Windows 与 Linux 安装包，新增 **自动更新**、**自动保存工作模式**。
-> 仍为未签名构建。旧版 0.4.3 正式版已下架，当前仅提供测试版。
+> 公开测试版 `0.5.0-beta.1` 同时提供 Windows 与 Linux 安装包（自动更新、自动保存工作模式）。
+> 仓库中新增 **`0.6.0-beta.10`（未发布）**：用户插件 SDK 与市场、新版 Liquid Glass UI 接实时数据并带插件页、默认新版/2px 液态玻璃、首页主按钮自适应、零发现“无需操作”、deb 英文元数据、开关过渡动画、**所有按钮 tooltip 清零**；仍为未签名构建。
 
 ![DSH 安全中心界面](docs/images/home-full-bleed.png)
 
@@ -17,11 +17,16 @@
 - 给每条 finding 提供中文处理建议；支持逐条忽略/恢复；
 - **自动更新**：从 GitHub Releases 检查新版本，校验 SHA-256；Windows 下载 Setup 并交给安装器，Linux AppImage 可在退出时自动替换并重启；
 - **自动保存工作模式**：定时把工作区文件 + 工作区/profile 配置存成增量硬链接快照，防止 DSH 更新/清理安装目录丢工作；
+- **用户插件**：把自带插件目录放到 `$DSH_HOME/safety/plugins/<id>/`，在「插件」页重新加载即可接入；支持 JS / CLI 两种类型，只读扫描（见下文与 `docs/PLUGIN-SDK.md`）；
+- **插件市场**：插件页内置市场（远程索引优先、离线回退随包索引），自带示例插件 `skills-poison-scan`、`workspace-missing-paths`；安装前确认 + 校验、卸载进回收站；
+- **双界面切换**：设置 → 界面版本 可在「经典版」与「新版 · Liquid Glass」之间切换；**默认新版**；新版在应用内接本机实时数据并带插件页，独立静态预览仍是示例数据；
+- **首页主按钮自适应**：有可修复项 → 一键修复（n）；只有需要关注、无可修复项 → 一键忽略；没有需要关注/可修复项 → 一键自检（经典版/新版一致）；
+- **零发现文案**：大号绿色的“当前状态良好”改为**无需操作 / No action needed** + 绿色对勾、正常文字色（参考 Windows Security / Google Security Checkup / 1Password Watchtower 的 no-action/all-set/calm 写法）；
 - 首页盾牌可启动本机 DSH 桌面版；独立 Electron 窗口，DSH 没启动也能打开；全出血布局；
 - 本地服务只监听 `127.0.0.1`，写接口需要回环 Host、同源和 `confirm=1`。
 
-**当前真实接入的操作**：内置 BOM 修复、rescue-guard repair、忽略/恢复、启动本机 DSH、自动更新下载/安装、自动保存快照。
-防护页其余开关仍是原型。技能投毒扫描目前是独立 CLI 原型，尚未接入界面。
+**当前真实接入的操作**：内置 BOM 修复、rescue-guard repair、忽略/恢复、启动本机 DSH、自动更新下载/安装、自动保存快照、用户插件安装/启停/卸载、界面版本切换。
+防护页其余开关仍是原型。技能投毒扫描可通过随包市场插件 `skills-poison-scan` 接入，独立 CLI `skills/scan-skills.mjs` 仍保留。
 
 ## 下载
 
@@ -47,6 +52,9 @@ Linux：
 
 旧版 Windows 0.4.3 正式版已下架，不再提供下载；Windows 请使用上面的 0.5.0-beta.1 Setup 或便携版测试包。
 
+> `0.6.0-beta.10`（… + 首页按钮自适应 + 零状态文案 + deb 英文元数据 + 开关过渡动画 + 按钮 tooltip 清零）尚未上传 Releases；本轮只构建了 Linux 测试包（AppImage / deb）
+> 与源码包，Windows 尚未重新打包。已发布的 0.5.0-beta.1 安装包继续可用。
+
 安装前请用发布页的 `SHA256SUMS.txt` 核对哈希。**这是未签名构建**：
 
 - Windows SmartScreen 会提示“Windows 已保护你的电脑”，确认来源后走“更多信息 → 仍要运行”；
@@ -66,7 +74,7 @@ Windows 上自动更新（设置 → 自动更新）会下载并校验 Setup，�
 
 ## 运行要求
 
-- Windows x64 或 Linux x64（0.5.0-beta.1 测试版）；
+- Windows x64 或 Linux x64（0.5.0-beta.1 / 0.6.0-beta.10 测试版）；
 - 真实扫描需要本机已安装 DSH（Windows 桌面版 / 本仓库验证的 Linux CLI/桌面环境）；
 - Windows 发布版自带 `node.exe` 兜底；Linux 使用 Electron 自带的 Node 模式（也可设 `DSH_SAFETY_SERVER_NODE`）；
 - 自动更新与 Windows 版一样需要能访问 GitHub（或通过 `SAFETY_UPDATE_FEED` 指到镜像/测试 feed，仅测试用）。
@@ -115,6 +123,32 @@ deb 包不能自替换——有更新时请从发布页手动下载新 deb。
 - 快照目录：`$DSH_HOME/safety/autosave/<时间戳>/`（`meta.json`、`config/`、`workspaces/`）；
 - 已知边界：不保存会话日志；不加密；未做“一键还原”UI（可在快照目录手动取回文件）；工作区根为符号链接时会跟随根，内部符号链接跳过。
 
+## 用户插件与插件市场
+
+- 插件目录：`$DSH_HOME/safety/plugins/<id>/`，含 `plugin.json`（必需）与 `index.mjs`（`type: "js"` 的入口，默认 `index.mjs`）。
+- 两种类型：
+  - `js`：导出 `async function scan({ home, profile, resourcesRoot, pluginDir, manifest })`，返回 `{ ok, findings }`；在服务进程内执行。
+  - `cli`：`command` + `args`（`execFile`，无 shell），要求 stdout JSON；支持 `findingsPath`（点路径 + `[]` 展平）、`fields`、`severityMap`、`timeoutMs`、环境变量/占位符；`command: "node"` 会使用应用内置 Node。
+- 禁用状态存 `$DSH_HOME/safety/plugins-state.json`；卸载移动到 `$DSH_HOME/safety/plugins-trash/`（不物理删除）。
+- 界面「插件」页：已安装插件的启用/禁用/卸载/重新加载 + 插件市场（安装/刷新）；用户插件同时作为 provider 出现在体检结果与「工具箱」里；**只读**，不开放修复写入。
+- 市场索引：远程 `https://raw.githubusercontent.com/harm-m422/dsh-safety-center/main/marketplace/index.json` 优先；不可达时回退到随包 `marketplace/index.json`；可用 `SAFETY_PLUGIN_MARKET_URL` 覆盖。远程条目必须提供 sha256，且只允许 https（本机测试允许 `http://127.0.0.1`）。
+- 随包示例：`skills-poison-scan`（技能投毒扫描）、`workspace-missing-paths`（工作区目录不可达检查）。
+- 文档：`docs/PLUGIN-SDK.md`（编写插件）、`docs/PLUGIN-MARKET.md`（市场索引与提交）、`examples/plugins/`（CLI / JS 示例）。
+
+## 界面版本（经典版 / 新版 Liquid Glass）
+
+- 设置 → 界面版本：**经典版**（真实数据界面）或 **新版 · Liquid Glass**。切换后刷新并记住选择；**应用默认新版**（`ui.json` 不存在时按 `apple` 处理），`?ui=classic` 可临时强制经典版。
+- 应用内：`/` 与 `/av/` 是经典版，`/apple/` 是新版；根路径按偏好 302 到对应界面；`/?ui=classic` 可临时强制经典版。
+- 偏好：`$DSH_HOME/safety/ui.json`（应用内为准）+ 浏览器 `localStorage`（静态预览用）。两套界面都带切换控件，并支持 `#settings` 等 hash 深链。
+- 新版来源：DSH 工作区 `/run/media/hongmomo/软件/dsh/redesign/safety-apple`，已收入本仓库 `preview/apple/`；`preview/av/` 与 `preview/apple/` 相邻，`safety-apple/` 下也放了旧版 `av/` 以便 8899 静态预览互相切换。
+- **新版已在应用内接 live**：通过本机服务读取 `/api/state`、`/api/health`，DSH 运行状态每 3 秒刷新；findings / providers / 备份 / 更新 / 自动保存都是真实数据，并接入了体检、忽略/恢复、BOM 修复、更新设置与自动保存操作。
+- 新版已带**插件页 / 插件市场**（安装、启停、卸载、刷新、复制目录）；防护页 6 个开关与恢复中心的“立即备份/删除”仍是原型（与经典版一致）。独立静态预览（8899，没有 `/api`）回退示例数据。
+- 新版默认玻璃：**液态玻璃 + 2px 模糊**（设置 → 玻璃效果可改；旧的已保存设置优先）。
+- 防护页 6 个开关的长说明已收进**技术手册**；开关点击后先保持约 300ms 播放开/关过渡，再整体重绘（避免状态瞬切、动画丢失）。
+- **所有按钮（含开关、图标按钮、动态下发的 pill/manual）不再带 tooltip**；`?` 帮助图标、列表行 metadata、状态 badge 的说明仍在（它们不是按钮）。
+
+> **0.6.0-beta.3 背景修复**：新版 `applyBg()` 改为把图片直接设到 `.wall` 的 inline `background-image`。Chromium/Electron 对 CSS 自定义属性有约 2M 字符上限，之前约 2.97M 字符的 PNG data URL 会让 `style.setProperty('--wall-image', …)` 被静默丢弃；页面只显示预设背景，但缩略图与 localStorage 里仍有图。网页版 Firefox 不受这个限制。
+
 ## 从源码运行
 
 ```bash
@@ -149,6 +183,9 @@ Windows 发布构建应放置 `node/node.exe` 作为兜底（当前发布包已�
 | 自动保存快照 | `$DSH_HOME/safety/autosave/` |
 | 更新缓存/下载 | `$DSH_HOME/safety/updates/`（`check.json`、`downloaded.json`、`<version>/`） |
 | 设置 | `$DSH_HOME/safety/config.json` |
+| 用户插件 | `$DSH_HOME/safety/plugins/<id>/` |
+| 插件禁用状态 / 回收站 | `$DSH_HOME/safety/plugins-state.json` / `$DSH_HOME/safety/plugins-trash/` |
+| 界面版本偏好 | `$DSH_HOME/safety/ui.json`（`classic` / `apple`） |
 | 打包版日志 | Windows：`%LOCALAPPDATA%\dsh-safety-center\app-logs\`；Linux：`~/.dsh/safety/center/app-logs/` |
 | Electron 用户数据 | Windows `%APPDATA%\dsh-safety-center`；Linux `~/.config/dsh-safety-center` |
 
@@ -162,11 +199,13 @@ Windows 发布构建应放置 `node/node.exe` 作为兜底（当前发布包已�
 - 未签名，SmartScreen/杀毒软拦截，无法保证“无警告”；
 - 防护页大部分开关为原型/展示状态，不写真实 DSH 策略（自动保存工作模式是真实功能）；
 - 恢复中心中未接入的按钮仍是原型；
-- 技能投毒扫描尚未接入 UI/服务，只能独立 CLI 运行；
-- 仅 BOM、rescue-guard repair、忽略/恢复、自动更新、自动保存工作为真实写路径；其他 provider 只读；
+- 技能投毒扫描已通过随包市场插件 `skills-poison-scan` 接入，独立 CLI 仍保留；
+- 仅 BOM、rescue-guard repair、忽略/恢复、自动更新、自动保存工作、用户插件安装/启停/卸载为真实写路径；用户插件与其它 provider 为只读扫描；
 - 没有登录/多用户、托盘/开机自启、首次配置页、窗口位置记忆、preload/IPC；
 - 自动更新：只有 Linux AppImage 能自替换；deb 只能手动下载；Windows 通过 Setup 升级并需要用户确认 UAC；开发态/非 AppImage 会退回手动；
 - 自动保存：只保存工作区文件与配置，不含会话日志；无还原 UI；
+- 用户插件：只读扫描（不开放修复）；JS 插件在服务进程内执行任意代码、CLI 插件运行外部命令，只安装可信来源；市场远程条目必须 sha256 固定；远程市场默认指向仓库 main，`marketplace/` 尚未上传时仅能使用随包市场；
+- 新版 UI 在应用内已接本机实时数据、插件页/市场与扫描/忽略/BOM 修复/更新/自动保存；防护开关与恢复中心的立即备份/删除仍是原型（与经典版一致）；独立静态预览仍是示例数据；
 - 应用自身代码当前为 `UNLICENSED`（见下）。
 
 ## 安全说明
@@ -174,7 +213,9 @@ Windows 发布构建应放置 `node/node.exe` 作为兜底（当前发布包已�
 - 本地服务只监听 `127.0.0.1`，写接口带回环/同源/`confirm=1` 校验；
 - 自动更新只接受 HTTPS（可配置 feed 的环境变量；正式路径为 GitHub API），且下载必须通过 SHA-256SUMS 校验；
 - 自动保存写操作只落在 `$DSH_HOME/safety/autosave`，不修改工作区文件；有磁盘余量保护；
+- 用户插件运行在本机且只读扫描；插件安装/卸载需 `confirm=1`；远程市场文件强制 sha256 + https（本机测试例外）；插件卸载只移到 `safety/plugins-trash/`；
 - 安装包未签名；详情、安装前核对流程、窄范围信任和日志/数据路径见 `SECURITY.md`；
+- **Snap Store / 应用中心里的 `?`**：Ubuntu Snap Store（packagekit.dart）在未设置 PackageKit locale 时会把 .deb `Description` 中的非 ASCII 字符显示成 `?`（上游：[ubuntu/app-center#1923](https://github.com/ubuntu/app-center/issues/1923)、[packagekit.dart#35](https://github.com/canonical/packagekit.dart/pull/35)）。本包 0.6.0-beta.8 起 `.deb` 的 synopsis/description 只使用英文，避免该显示问题；应用内界面仍为中文。
 - 如果报告安全问题或误报，请在本仓库开 Issue，请不要在 issue 里贴凭据或完整私有日志。
 
 详细的完整说明、provider 表与历史验证记录见 `README-完整版.md` 与 `docs/`。

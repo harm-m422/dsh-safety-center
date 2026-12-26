@@ -1,4 +1,41 @@
 # DSH 安全中心 0.4.3 · 完整说明（README 整合版）
+> **0.6.0-beta.10（2026-12-26）测试版增量**：所有按钮 tooltip 清零（新版 12 个静态 + pill/manual 动态，经典版 3 个静态 + theme/lang/pill 动态）；
+> `?` 帮助、列表行 metadata、状态 badge 的非按钮 tooltip 保留。`docs/RELEASE-0.6.0-beta.10.md`。
+
+> **0.6.0-beta.9（2026-12-26）测试版增量**：防护页 6 个开关的长说明从 tooltip 移入技术手册；
+> 开关点击改为先做 DOM 乐观切换 + 300ms 延迟重绘，让开/关过渡动画完整播放。`docs/RELEASE-0.6.0-beta.9.md`。
+
+> **0.6.0-beta.8（2026-12-26）测试版增量**：`.deb` 的 synopsis/description 改为英文，避开 Ubuntu Snap Store / App Center 的
+> PackageKit locale 问题（非 ASCII 变成 `?`）；应用内界面仍中文。`docs/RELEASE-0.6.0-beta.8.md`。
+
+> **0.6.0-beta.7（2026-12-26）测试版增量**：零发现首页不再用大号绿色“当前状态良好”，改为
+> 绿色对勾 + “无需操作 / No action needed”（参考 Windows Security / Google Security Checkup / 1Password Watchtower 的表达）。
+> `docs/RELEASE-0.6.0-beta.7.md`。
+
+> **0.6.0-beta.6（2026-12-26）测试版增量**：首页主按钮自适应 — 有可修复项“一键修复（n）”、
+> 仅有需要关注项“一键忽略”、无发现“一键自检”（经典版/新版同步）；`docs/RELEASE-0.6.0-beta.6.md`。
+
+> **0.6.0-beta.5（2026-12-26）测试版增量**：新版 UI 增加插件页/插件市场；默认 UI 改为新版；
+> 新版默认液态玻璃 + 2px 模糊；修复 live 体检完成后检查项仍显示“待检查”；新内容沿用动画多、文字少/说明进 tooltip 的设计语言。
+> `docs/RELEASE-0.6.0-beta.5.md`。
+
+> **0.6.0-beta.4（2026-12-26）测试版增量**：新版 Liquid Glass UI 接本机实时数据 — DSH 运行状态、
+> findings、providers、备份、更新与自动保存；接入体检/忽略/恢复/BOM 修复/更新设置/自动保存操作。
+> `docs/RELEASE-0.6.0-beta.4.md`。
+
+> **0.6.0-beta.3（2026-12-26）测试版增量**：修复新版 UI 的大尺寸自定义背景在 Electron/Chromium 下不生效 —
+> Chromium 对 CSS 自定义属性约 2M 字符的长度上限让 `--wall-image` 被静默丢弃；改为直接设 `.wall` inline `background-image`。
+> `docs/RELEASE-0.6.0-beta.3.md`。
+
+> **0.6.0-beta.2（2026-12-26）测试版增量**：新增「经典版 / Liquid Glass 新版」双界面切换（两套 UI 的设置页都有），
+> 偏好写入 `$DSH_HOME/safety/ui.json`；新版 UI 从 DSH 工作区 redesign/safety-apple 收入 `preview/apple/`。
+> 新版目前是静态设计预览（示例数据、无插件页）；`docs/RELEASE-0.6.0-beta.2.md`。本轮仅构建 Linux 测试包。
+
+
+> **0.6.0-beta.1（2026-12-26）测试版增量**：新增用户插件 SDK（`$DSH_HOME/safety/plugins/`，JS/CLI 两类，只读扫描）、
+> 「插件」页与插件市场（远程索引优先、随包索引回退；随包示例 `skills-poison-scan` / `workspace-missing-paths`）。
+> 文档：`docs/PLUGIN-SDK.md`、`docs/PLUGIN-MARKET.md`、`docs/RELEASE-0.6.0-beta.1.md`。本轮仅构建 Linux 测试包。
+
 
 > **0.5.0-beta.1（2026-12-18；Windows 资产 2026-12-19）测试版增量**：新增 Windows Setup/Portable、
 > Linux AppImage/deb、自动更新（GitHub Releases + SHA-256，Windows 交给 Setup，AppImage 自替换）、

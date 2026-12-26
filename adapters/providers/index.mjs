@@ -1,13 +1,15 @@
 /** 发现并加载 adapters/providers/ 下所有 provider 适配器。 */
 import { readdir } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { getUserAdapters } from '../lib/plugins.mjs'
 
 const DIR = dirname(fileURLToPath(import.meta.url))
+const RESOURCES_ROOT = resolve(DIR, '..', '..')
 const SKIP = new Set(['contract.mjs', '_TEMPLATE.mjs', 'index.mjs'])
 let cache = null
 
-export async function loadProviders() {
+async function loadBuiltinProviders() {
   if (cache) return cache
   const files = (await readdir(DIR)).filter((f) => f.endsWith('.mjs') && !SKIP.has(f) && !f.startsWith('_')).sort()
   const mods = []
@@ -24,6 +26,21 @@ export async function loadProviders() {
   return mods
 }
 
+/** 内置 provider + 用户插件（$DSH_HOME/safety/plugins）。用户插件每次重新读取，安装/卸载立即生效。 */
+export async function loadProviders({ home, profile } = {}) {
+  const builtins = await loadBuiltinProviders()
+  if (!home) return builtins
+  try {
+    const r = await getUserAdapters({ home, profile, resourcesRoot: RESOURCES_ROOT })
+    const extra = Array.isArray(r) ? r : (r && Array.isArray(r.adapters) ? r.adapters : [])
+    const seen = new Set(builtins.map((m) => m.id))
+    return [...builtins, ...extra.filter((m) => m && m.id && !seen.has(m.id))]
+  } catch (error) {
+    console.error('[providers] user plugins failed:', error?.message ?? error)
+    return builtins
+  }
+}
+
 function withTimeout(promise, ms) {
   let timer
   const t = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('timeout after ' + ms + 'ms')), ms) })
@@ -32,7 +49,7 @@ function withTimeout(promise, ms) {
 
 /** 同时跑所有 provider 的 scan；单个失败/超时不影响其它。 */
 export async function scanAll({ home, profile, timeoutMs = 45000 } = {}) {
-  const mods = await loadProviders()
+  const mods = await loadProviders({ home, profile })
   return Promise.all(mods.map(async (m) => {
     const started = Date.now()
     const base = { id: m.id, title: m.title || m.id, packageName: m.packageName || m.id, caps: m.caps || [], cmd: m.cmd || m.packageName || m.id }
@@ -59,7 +76,7 @@ export async function scanAll({ home, profile, timeoutMs = 45000 } = {}) {
 }
 
 export async function planAll({ home, profile, timeoutMs = 20000 } = {}) {
-  const mods = await loadProviders()
+  const mods = await loadProviders({ home, profile })
   const withPlan = mods.filter((m) => typeof m.plan === 'function')
   return Promise.all(withPlan.map(async (m) => {
     try {

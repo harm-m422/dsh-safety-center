@@ -1,0 +1,12 @@
+{
+  "id": "skills-poison-scan",
+  "name": "Skills 投毒扫描",
+  "version": "0.1.0",
+  "description": "扫描工作区/用户技能，检测提示词注入、隐藏字符、危险命令等（调用内置 skills/scan-skills.mjs）。",
+  "author": "DSH Safety Center Contributors",
+  "license": "MIT",
+  "type": "js",
+  "entry": "index.mjs",
+  "caps": ["skills-scan"],
+  "risk": "medium"
+}

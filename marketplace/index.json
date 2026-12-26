@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-26",
+  "plugins": [
+    {
+      "id": "skills-poison-scan",
+      "name": "Skills 投毒扫描",
+      "version": "0.1.0",
+      "description": "扫描工作区/用户技能，检测提示词注入、隐藏字符、危险命令等（调用内置 skills/scan-skills.mjs）。",
+      "author": "DSH Safety Center Contributors",
+      "license": "MIT",
+      "homepage": "https://github.com/harm-m422/dsh-safety-center",
+      "tags": ["skills", "security", "scan"],
+      "risk": "medium",
+      "type": "js",
+      "bundled": "plugins/skills-poison-scan"
+    },
+    {
+      "id": "workspace-missing-paths",
+      "name": "工作区目录体检",
+      "version": "0.1.0",
+      "description": "读取 storages/workspace.json，检查 DSH 工作区目录是否可达，列出已删除、被移动或无权访问的路径。",
+      "author": "DSH Safety Center Contributors",
+      "license": "MIT",
+      "homepage": "https://github.com/harm-m422/dsh-safety-center",
+      "tags": ["workspace", "paths", "health"],
+      "risk": "low",
+      "type": "js",
+      "bundled": "plugins/workspace-missing-paths"
+    }
+  ]
+}

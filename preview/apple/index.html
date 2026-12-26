@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh" data-bg="midnight" data-glass="liquid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>DSH 安全中心 · 预览</title>
+<script>
+/* 界面版本切换：新版（Liquid Glass）↔ 经典版。应用内以 /api/ui/version 为准；静态预览用 localStorage。 */
+(async function () {
+  try {
+    var serverPref = null
+    try {
+      var r = await fetch('/api/ui/version', { cache: 'no-store' })
+      if (r.ok) { var d = await r.json(); if (d && d.version) serverPref = d.version }
+    } catch (e) {}
+    if (serverPref === 'apple') { localStorage.setItem('safety-ui-version', 'apple'); return }
+    if (serverPref === 'classic') localStorage.setItem('safety-ui-version', 'classic')
+    if (serverPref === null && localStorage.getItem('safety-ui-version') !== 'classic') return
+    var target = localStorage.getItem('safety-ui-url-classic') || '../av/'
+    location.replace(target.replace(/#.*$/, '') + location.hash)
+  } catch (e) {}
+})()
+</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.2l7.6 2.9v5.7c0 4.8-3.3 8.6-7.6 10.5-4.3-1.9-7.6-5.7-7.6-10.5V5.1z' fill='%230a84ff'/%3E%3Cpath d='M8.4 12.1l2.5 2.5 4.7-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="wall" aria-hidden="true">
+  <span class="grain"></span>
+</div>
+
+<div class="app">
+  <aside class="rail glass" aria-label="DSH Safety Center">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2.2l7.6 2.9v5.7c0 4.8-3.3 8.6-7.6 10.5-4.3-1.9-7.6-5.7-7.6-10.5V5.1z"/><path d="M8.4 12.1l2.5 2.5 4.7-5"/></svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name" data-i18n="app"></span>
+        <span class="brand-sub" data-i18n="preview.badge"></span>
+      </span>
+    </div>
+    <nav class="nav" id="nav" role="tablist"></nav>
+    <div class="rail-foot">
+      <button class="dsh-card" id="dsh-pill" type="button">
+        <span class="dsh-dot" aria-hidden="true"></span>
+        <span class="dsh-copy">
+          <span class="dsh-label" data-i18n="hero.openDsh"></span>
+          <span class="dsh-text" id="dsh-pill-text"></span>
+        </span>
+        <svg class="dsh-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>
+      </button>
+      <button class="rail-note" id="btn-manual" type="button" data-i18n="foot.right"></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="page-head">
+      <div class="head-copy">
+        <div class="eyebrow" data-i18n="app"></div>
+        <h1 id="view-title"></h1>
+        <p id="view-sub"></p>
+      </div>
+    </header>
+    <section class="view" id="view" role="tabpanel"></section>
+  </main>
+</div>
+
+<nav class="tabbar glass" id="tabbar" role="tablist" aria-label="Sections"></nav>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="modal-mask" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h2 id="modal-title"></h2>
+      <button class="orb sm" id="modal-x" type="button" aria-label="close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<script>
+window.__errors = [];
+window.addEventListener('error', function (e) {
+  window.__errors.push(String((e && e.message) || 'error') + ' @ ' + String((e && e.filename) || '') + ':' + String((e && e.lineno) || ''));
+});
+window.addEventListener('unhandledrejection', function (e) {
+  window.__errors.push('unhandledrejection: ' + String((e && e.reason) || ''));
+});
+</script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

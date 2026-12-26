@@ -1,0 +1,13 @@
+{
+  "id": "js-example",
+  "name": "JS 示例插件",
+  "version": "0.1.0",
+  "description": "最小 JS 插件示例：读取插件目录下可选的 note.txt，或返回一条 info finding。复制后请改 id/name/version。",
+  "author": "DSH Safety Center Contributors",
+  "homepage": "https://github.com/harm-m422/dsh-safety-center",
+  "license": "MIT",
+  "type": "js",
+  "caps": ["sample", "scan"],
+  "risk": "low",
+  "entry": "index.mjs"
+}

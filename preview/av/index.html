@@ -4,6 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DSH 安全中心 · 独立版预览</title>
+<script>
+/* 界面版本切换：经典版 ↔ Liquid Glass 新版。应用内以 /api/ui/version 为准；静态预览用 localStorage。 */
+(async function () {
+  try {
+    var q = new URLSearchParams(location.search)
+    if (q.get('ui') === 'classic') {
+      localStorage.setItem('safety-ui-version', 'classic')
+      fetch('/api/ui/version?confirm=1', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ version: 'classic' }) }).catch(function () {})
+      return
+    }
+    var serverPref = null
+    try {
+      var r = await fetch('/api/ui/version', { cache: 'no-store' })
+      if (r.ok) { var d = await r.json(); if (d && d.version) serverPref = d.version }
+    } catch (e) {}
+    if (serverPref === 'classic') { localStorage.setItem('safety-ui-version', 'classic'); return }
+    if (serverPref === 'apple') localStorage.setItem('safety-ui-version', 'apple')
+    if (serverPref === null && localStorage.getItem('safety-ui-version') !== 'apple') return
+    var target = localStorage.getItem('safety-ui-url-apple')
+    if (!target) target = location.pathname.indexOf('/av/') >= 0 ? '../apple/' : '/apple/'
+    location.replace(target.replace(/#.*$/, '') + location.hash)
+  } catch (e) {}
+})()
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>

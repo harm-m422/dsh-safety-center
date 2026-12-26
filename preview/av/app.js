@@ -34,12 +34,18 @@ const I18N = {
     'home.riskPrefix': '发现',
     'home.riskSuffix': '项可修复风险',
     'home.riskOther': '另有 {w} 项需关注',
-    'home.ok': '当前状态良好',
+    'home.ok': '无需操作',
     'home.reviewSuffix': '项需要关注',
     'home.sub': '上次体检 {time} · 只读扫描，未改动文件',
     'home.fixAll': '一键修复（{n}）',
     'home.scanNow': '立即体检',
     'home.fixAll.none': '一键修复',
+    'home.ignoreAll': '一键忽略',
+    'home.ignoreAllDoing': '忽略中…',
+    'home.selfCheck': '一键自检',
+    'home.ignoredAll': '已忽略 {n} 项',
+    'home.ignoreFail': '忽略失败：{error}',
+    'home.ignoreNone': '没有可忽略项',
     'home.viewAll': '查看全部 →',
     'home.todo': '待处理风险',
     'home.todo.empty': '没有待处理的风险。',
@@ -243,6 +249,11 @@ const I18N = {
     'set.theme.v': '跟随系统 / 浅色 / 深色',
     'set.copy': '复制路径',
     'set.copied': '已复制：{path}',
+    'ui.title': '界面版本',
+    'ui.sub': '经典版是真实数据界面；新版是 Liquid Glass 设计预览（示例数据、无插件页）。切换后会刷新界面。',
+    'ui.classic': '经典版',
+    'ui.new': '新版 · Liquid Glass',
+    'ui.current': '当前：{v}',
 
     'up.title': '自动更新',
     'up.sub': '从 GitHub Releases 检查新版本；下载后校验 SHA-256，再替换程序。',
@@ -308,6 +319,60 @@ const I18N = {
     'as.never': '从未保存',
     'as.started': '自动保存完成',
 
+    'nav.plugins': '插件',
+    'pl.title': '插件',
+    'pl.sub': '用户插件与插件市场。插件运行在本机，只读体检；安装前请确认来源可信。',
+    'pl.installed': '已安装插件',
+    'pl.empty': '还没有安装用户插件。',
+    'pl.dir': '插件目录',
+    'pl.copyDir': '复制路径',
+    'pl.reload': '重新加载',
+    'pl.reloaded': '插件已重新加载',
+    'pl.type.js': 'JS 插件',
+    'pl.type.cli': 'CLI 插件',
+    'pl.enabled': '已启用',
+    'pl.disabled': '已禁用',
+    'pl.invalid': '无效',
+    'pl.enable': '启用',
+    'pl.disable': '禁用',
+    'pl.uninstall': '卸载',
+    'pl.findings': '{n} 条发现',
+    'pl.market': '插件市场',
+    'pl.market.sub': '安装社区 / 示例插件。优先读远程市场，失败时回退到随包市场。',
+    'pl.market.refresh': '刷新市场',
+    'pl.market.loading': '正在加载市场…',
+    'pl.market.error': '市场加载失败：{error}',
+    'pl.market.source.remote': '远程市场',
+    'pl.market.source.bundled': '随包市场',
+    'pl.market.source.none': '不可用',
+    'pl.market.unreachable': '远程市场不可达，当前显示随包市场。',
+    'pl.market.none': '市场里还没有插件。',
+    'pl.market.install': '安装',
+    'pl.market.installed': '已安装',
+    'pl.market.risk.low': '低风险',
+    'pl.market.risk.medium': '中风险',
+    'pl.market.risk.high': '高风险',
+    'pl.installTitle': '安装插件：{name}？',
+    'pl.installBody': '插件会在本机运行代码 / 命令，可读取 DSH 配置并生成体检发现。只安装你信任的来源。',
+    'pl.installConfirm': '我已确认安装该插件',
+    'pl.installDone': '已安装：{id}',
+    'pl.installBusy': '安装中…',
+    'pl.uninstallTitle': '卸载插件：{name}？',
+    'pl.uninstallBody': '将移动到插件回收目录（safety/plugins-trash），不会物理删除。',
+    'pl.uninstallDone': '已卸载：{id}',
+    'pl.toggleDone': '{state}：{name}',
+    'pl.error': '插件操作失败：{error}',
+    'pl.liveOnly': '需要通过本地服务打开（live 模式）才能使用插件功能。',
+    'pl.validErrors': '清单错误：{errors}',
+    'pl.from.bundled': '来自随包市场',
+    'pl.from.market': '来自远程市场',
+    'pl.from.local': '本地插件',
+    'pl.hint': '也可以手动把插件目录放到「插件目录」里（<id>/plugin.json），然后点“重新加载”。',
+    'pl.internal': '内置体检（provider）在「工具箱」里查看。',
+    'pl.installedCount': '已安装 {n} 个',
+    'pl.marketHint': '插件会在本机运行代码；远程文件会校验 sha256，JS 插件在服务进程内执行。',
+    'pl.fetchError': '读取插件失败：{error}',
+
     'toast.recheck': '体检完成 · 未改动任何文件',
     'toast.scanDone': '体检完成 · 没有改动任何文件',
     'toast.cancel': '已取消，未改动任何文件',
@@ -343,12 +408,18 @@ const I18N = {
     'home.riskPrefix': 'Found',
     'home.riskSuffix': 'fixable risks',
     'home.riskOther': '{w} more to review',
-    'home.ok': 'All clear',
+    'home.ok': 'No action needed',
     'home.reviewSuffix': 'items need attention',
     'home.sub': 'last scan {time} · read-only, nothing changed',
     'home.fixAll': 'Fix all ({n})',
     'home.scanNow': 'Scan now',
     'home.fixAll.none': 'Fix all',
+    'home.ignoreAll': 'Ignore all',
+    'home.ignoreAllDoing': 'Ignoring…',
+    'home.selfCheck': 'Self-check',
+    'home.ignoredAll': 'Ignored {n} item(s)',
+    'home.ignoreFail': 'Ignore failed: {error}',
+    'home.ignoreNone': 'Nothing to ignore',
     'home.viewAll': 'View all →',
     'home.todo': 'Risks to review',
     'home.todo.empty': 'Nothing to review.',
@@ -552,6 +623,11 @@ const I18N = {
     'set.theme.v': 'follow system / light / dark',
     'set.copy': 'Copy path',
     'set.copied': 'Copied: {path}',
+    'ui.title': 'Interface version',
+    'ui.sub': 'Classic is the live-data interface; the new UI is a Liquid Glass design preview (sample data, no Plugins page). Switching reloads the interface.',
+    'ui.classic': 'Classic',
+    'ui.new': 'New · Liquid Glass',
+    'ui.current': 'Current: {v}',
 
     'up.title': 'Auto update',
     'up.sub': 'Check GitHub Releases for a newer build; verify SHA-256 before replacing the app.',
@@ -617,6 +693,60 @@ const I18N = {
     'as.never': 'Never saved',
     'as.started': 'Auto-save finished',
 
+    'nav.plugins': 'Plugins',
+    'pl.title': 'Plugins',
+    'pl.sub': 'User plugins and the plugin marketplace. Plugins run locally and scan read-only; only install sources you trust.',
+    'pl.installed': 'Installed plugins',
+    'pl.empty': 'No user plugins installed yet.',
+    'pl.dir': 'Plugin directory',
+    'pl.copyDir': 'Copy path',
+    'pl.reload': 'Reload',
+    'pl.reloaded': 'Plugins reloaded',
+    'pl.type.js': 'JS plugin',
+    'pl.type.cli': 'CLI plugin',
+    'pl.enabled': 'Enabled',
+    'pl.disabled': 'Disabled',
+    'pl.invalid': 'Invalid',
+    'pl.enable': 'Enable',
+    'pl.disable': 'Disable',
+    'pl.uninstall': 'Uninstall',
+    'pl.findings': '{n} finding(s)',
+    'pl.market': 'Plugin marketplace',
+    'pl.market.sub': 'Install community / example plugins. Remote market first, bundled market as fallback.',
+    'pl.market.refresh': 'Refresh market',
+    'pl.market.loading': 'Loading market…',
+    'pl.market.error': 'Market failed: {error}',
+    'pl.market.source.remote': 'Remote market',
+    'pl.market.source.bundled': 'Bundled market',
+    'pl.market.source.none': 'Unavailable',
+    'pl.market.unreachable': 'Remote market unreachable; showing the bundled market.',
+    'pl.market.none': 'The marketplace is empty.',
+    'pl.market.install': 'Install',
+    'pl.market.installed': 'Installed',
+    'pl.market.risk.low': 'Low risk',
+    'pl.market.risk.medium': 'Medium risk',
+    'pl.market.risk.high': 'High risk',
+    'pl.installTitle': 'Install plugin: {name}?',
+    'pl.installBody': 'The plugin runs code / commands locally and can read DSH configuration to produce findings. Only install sources you trust.',
+    'pl.installConfirm': 'I confirm installing this plugin',
+    'pl.installDone': 'Installed: {id}',
+    'pl.installBusy': 'Installing…',
+    'pl.uninstallTitle': 'Uninstall plugin: {name}?',
+    'pl.uninstallBody': 'It will be moved to the plugin trash (safety/plugins-trash), not deleted.',
+    'pl.uninstallDone': 'Uninstalled: {id}',
+    'pl.toggleDone': '{state}: {name}',
+    'pl.error': 'Plugin operation failed: {error}',
+    'pl.liveOnly': 'Open through the local service (live mode) to use plugins.',
+    'pl.validErrors': 'Manifest error: {errors}',
+    'pl.from.bundled': 'from bundled market',
+    'pl.from.market': 'from remote market',
+    'pl.from.local': 'local plugin',
+    'pl.hint': 'You can also drop a plugin directory into the plugin directory (<id>/plugin.json) and click Reload.',
+    'pl.internal': 'Built-in providers are listed under Toolbox.',
+    'pl.installedCount': '{n} installed',
+    'pl.marketHint': 'Plugins run code locally; remote files are sha256-verified, JS plugins run in the server process.',
+    'pl.fetchError': 'Failed to read plugins: {error}',
+
     'toast.recheck': 'Scan finished · nothing changed',
     'toast.scanDone': 'Scan finished · nothing changed',
     'toast.cancel': 'Cancelled, nothing changed',
@@ -649,6 +779,7 @@ const state = {
   live: null,
   dshRunning: false,
   dshLaunching: false,
+  ignoringAll: false,
   heroBoostUntil: 0,
   checkedAt: new Date(),
   scan: { running: false, done: false, progress: 0, checks: [] },
@@ -665,6 +796,10 @@ const state = {
   updateDownloading: false,
   autosave: null,
   autosaveBusy: false,
+  plugins: null,
+  market: null,
+  marketLoading: false,
+  pluginsBusy: false,
   plans: {
     wsbom: { id: 'plan-7c3e-ws', fileKey: 'plan.file', path: '~/.dsh/storages/workspace.json' },
     profbom: { id: 'plan-b2a1-profile', fileKey: 'plan.file2', path: '~/.dsh/profiles/web/package.json' },
@@ -726,12 +861,9 @@ function dshStatusText() {
 function translateStatic() {
   $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n) })
   $('#btn-lang').textContent = state.lang === 'zh' ? 'EN' : '中'
-  $('#btn-theme').dataset.tip = t('tool.theme')
-  $('#btn-lang').dataset.tip = t('tool.lang')
   const p = $('#dsh-pill')
   $('#dsh-pill-text').textContent = dshStatusText()
   p.className = 'pill ' + (state.dshRunning === true ? 'on' : 'off')
-  p.dataset.tip = t('dsh.tip')
 }
 
 /* ── 导航 ───────────────────────────────────────────── */
@@ -741,6 +873,7 @@ const TABS = [
   ['fix', 'fix', 'nav.fix'],
   ['protect', 'protect', 'nav.protect'],
   ['recover', 'recover', 'nav.recover'],
+  ['plugins', 'box', 'nav.plugins'],
   ['toolbox', 'toolbox', 'nav.toolbox'],
   ['settings', 'gear', 'nav.settings'],
 ]
@@ -752,6 +885,7 @@ function renderNav() {
     fix: c.fixable ? `<span class="nb ${c.e ? 'bad' : 'warn'}">${c.fixable}</span>` : null,
     protect: null,
     recover: state.backups.length ? `<span class="nb">${state.backups.length}</span>` : null,
+    plugins: state.plugins && state.plugins.installed && state.plugins.installed.length ? `<span class="nb ok">${state.plugins.installed.length}</span>` : null,
     toolbox: `<span class="nb ${state.providers.filter((p) => p.status === 'ok').length ? 'ok' : ''}">${state.providers.filter((p) => p.status === 'ok').length}/${state.providers.length}</span>`,
     settings: null,
   }
@@ -773,7 +907,7 @@ function riskRow(f) {
     acts = `<span class="hint">${esc(t('f.btn.none'))}</span>`
   }
   if (canIgnore) {
-    acts += `<button class="btn small ghost" data-act="ignore-finding" data-key="${esc(f.key)}" data-tip="${esc(t('f.btn.ignore.tip'))}">${esc(t('f.btn.ignore'))}</button>`
+    acts += `<button class="btn small ghost" data-act="ignore-finding" data-key="${esc(f.key)}">${esc(t('f.btn.ignore'))}</button>`
   }
   const title = f.title || t('f.' + f.id + '.title')
   const ev = f.ev || t('f.' + f.id + '.ev')
@@ -827,8 +961,12 @@ function renderHome() {
         <div class="hero-title">${title}</div>
         <div class="hero-sub">${esc(t('home.sub', { time: fmtTime(state.checkedAt) }))}${c.fixable > 0 && other > 0 ? ' · ' + esc(t('home.riskOther', { w: other })) : ''}</div>
         <div class="hero-actions">
-          <button class="btn primary big" data-act="fix-all">${esc(c.fixable > 0 ? t('home.fixAll', { n: c.fixable }) : t('home.fixAll.none'))}</button>
-          <button class="btn big" data-act="go-scan">${esc(t('home.scanNow'))}</button>
+          ${c.fixable > 0
+            ? `<button class="btn primary big" data-act="fix-all">${esc(t('home.fixAll', { n: c.fixable }))}</button>`
+            : c.total > 0
+              ? `<button class="btn primary big" data-act="ignore-all" ${state.ignoringAll ? 'disabled' : ''}>${state.ignoringAll ? `<span class="spinner"></span> ${esc(t('home.ignoreAllDoing'))}` : esc(t('home.ignoreAll'))}</button>`
+              : `<button class="btn primary big" data-act="go-scan">${esc(t('home.selfCheck'))}</button>`}
+          ${c.total > 0 ? `<button class="btn big" data-act="go-scan">${esc(t('home.scanNow'))}</button>` : ''}
           <button class="btn ghost" data-tab-jump="scan">${esc(t('home.viewAll'))}</button>
         </div>
       </div>
@@ -1000,7 +1138,7 @@ function renderProtect() {
             <div class="sr-t">${esc(t('prot.' + p.id))} ${p.locked ? `<span class="badge dim">${esc(t('prot.locked'))}</span>` : ''}</div>
             <div class="sr-d">${esc(t('prot.' + p.id + '.d'))}</div>
           </div>
-          <button class="switch ${p.on ? 'on' : ''}" role="switch" aria-checked="${p.on}" data-toggle="${p.id}" ${p.locked ? 'disabled' : ''} data-tip="${esc(t('prot.' + p.id + '.tip'))}" aria-label="${esc(t('prot.' + p.id))}"><span class="knob"></span></button>
+          <button class="switch ${p.on ? 'on' : ''}" role="switch" aria-checked="${p.on}" data-toggle="${p.id}" ${p.locked ? 'disabled' : ''} aria-label="${esc(t('prot.' + p.id))}"><span class="knob"></span></button>
         </div>`).join('')}
     </div>
     ${autosaveCardHtml()}
@@ -1067,6 +1205,71 @@ function renderRecover() {
 }
 
 /* ── 工具箱 ─────────────────────────────────────────── */
+/* ── 插件 ───────────────────────────────────────────── */
+function renderPlugins() {
+  if (!state.live) return `<div class="card"><div class="card-head"><div class="card-title">${esc(t('pl.title'))}</div></div><div class="hint">${esc(t('pl.liveOnly'))}</div></div>`
+  const installed = (state.plugins && state.plugins.installed) || []
+  const dir = (state.plugins && state.plugins.dir) || '~/.dsh/safety/plugins/'
+  const market = state.market
+  const entries = (market && market.entries) || []
+  const installedIds = new Set(installed.map((p) => p.id))
+  const findingsCount = (id) => state.findings.filter((f) => f.source === id).length
+  const typeLabel = (type) => t('pl.type.' + (type === 'js' ? 'js' : 'cli'))
+  const riskLabel = (risk) => t('pl.market.risk.' + (['low', 'medium', 'high'].includes(risk) ? risk : 'medium'))
+  const fromLabel = (p) => p.installedFrom === 'bundled' ? t('pl.from.bundled') : p.installedFrom === 'market' ? t('pl.from.market') : t('pl.from.local')
+  const installedHtml = installed.length === 0 ? `<div class="empty">${esc(t('pl.empty'))}</div>` : installed.map((p) => `
+    <div class="provider">
+      <span class="pi">${ICONS.plate}</span>
+      <div style="min-width:0;flex:1 1 auto">
+        <div class="pn">${esc(p.name || p.id)} <span class="chip">v${esc(p.version || '?')}</span> <span class="badge ${p.enabled ? 'ok' : 'dim'}">${esc(p.enabled ? t('pl.enabled') : t('pl.disabled'))}</span> <span class="badge dim">${esc(typeLabel(p.type))}</span> ${p.valid ? '' : `<span class="badge bad">${esc(t('pl.invalid'))}</span>`}</div>
+        <div class="pm">${esc(p.description || '')}</div>
+        <div style="margin-top:4px"><span class="hint">${esc(fromLabel(p))}</span>${p.author ? ` · <span class="hint">${esc(p.author)}</span>` : ''}${p.valid ? ` · <span class="hint">${esc(t('pl.findings', { n: findingsCount(p.id) }))}</span>` : ''}</div>
+        ${p.valid ? '' : `<div class="hint" style="color:var(--bad)">${esc(t('pl.validErrors', { errors: (p.errors || []).join('; ') }))}</div>`}
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+        <button class="btn small" data-act="plugin-toggle" data-id="${esc(p.id)}" data-enable="${p.enabled ? '0' : '1'}">${esc(p.enabled ? t('pl.disable') : t('pl.enable'))}</button>
+        <button class="btn small danger" data-act="plugin-uninstall" data-id="${esc(p.id)}">${esc(t('pl.uninstall'))}</button>
+      </div>
+    </div>`).join('')
+  const marketHtml = state.marketLoading && !market
+    ? `<div class="hint">${esc(t('pl.market.loading'))}</div>`
+    : entries.length === 0
+      ? `<div class="empty">${esc((market && market.error) ? t('pl.market.error', { error: market.error }) : t('pl.market.none'))}</div>`
+      : entries.map((e) => `
+    <div class="provider">
+      <span class="pi">${ICONS.plate}</span>
+      <div style="min-width:0;flex:1 1 auto">
+        <div class="pn">${esc(e.name || e.id)} <span class="chip">v${esc(e.version || '?')}</span> <span class="badge ${e.risk === 'high' ? 'bad' : e.risk === 'low' ? 'ok' : 'warn'}">${esc(riskLabel(e.risk))}</span> ${e.type ? `<span class="badge dim">${esc(typeLabel(e.type))}</span>` : ''}</div>
+        <div class="pm">${esc(e.description || '')}</div>
+        <div style="margin-top:4px">${(e.tags || []).map((tag) => `<span class="chip">${esc(tag)}</span>`).join('')}${e.author ? ` <span class="hint">${esc(e.author)}</span>` : ''}</div>
+      </div>
+      <div style="flex:0 0 auto">${installedIds.has(e.id) ? `<span class="badge ok">${esc(t('pl.market.installed'))}</span>` : `<button class="btn small primary" data-act="market-install" data-id="${esc(e.id)}">${esc(t('pl.market.install'))}</button>`}</div>
+    </div>`).join('')
+  const sourceLabel = market && market.source ? t('pl.market.source.' + market.source) : t('pl.market.source.none')
+  return `
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">${esc(t('pl.installed'))} <span class="badge dim">${esc(t('pl.installedCount', { n: installed.length }))}</span></div>
+        <div class="row" style="gap:6px"><button class="btn small" data-act="plugins-reload">${esc(t('pl.reload'))}</button></div>
+      </div>
+      <div class="hint" style="margin-bottom:8px">${esc(t('pl.sub'))}</div>
+      <div class="row" style="margin-bottom:8px"><span class="hint">${esc(t('pl.dir'))}:</span> <span class="mono">${esc(dir)}</span> <button class="btn small ghost" data-act="copy-path" data-path="${esc(dir)}">${esc(t('pl.copyDir'))}</button></div>
+      ${installedHtml}
+      <div class="hint" style="margin-top:8px">${esc(t('pl.hint'))} ${esc(t('pl.internal'))}</div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">${esc(t('pl.market'))} <span class="badge ${market && market.source === 'remote' ? 'ok' : 'dim'}">${esc(sourceLabel)}</span></div>
+        <div class="row" style="gap:6px"><button class="btn small" data-act="market-refresh">${esc(t('pl.market.refresh'))}</button></div>
+      </div>
+      <div class="hint" style="margin-bottom:8px">${esc(t('pl.market.sub'))}</div>
+      ${market && market.source === 'bundled' && market.error ? `<div class="risk-note">${esc(t('pl.market.unreachable'))}</div>` : ''}
+      ${market && market.source === 'none' && market.error ? `<div class="risk-note">${esc(t('pl.market.error', { error: market.error }))}</div>` : ''}
+      <div class="hint" style="margin-bottom:8px">${esc(t('pl.marketHint'))}</div>
+      ${marketHtml}
+    </div>`
+}
+
 function renderToolbox() {
   const stCls = { ok: 'ok', missing: 'dim', drift: 'warn', error: 'bad' }
   const okCount = state.providers.filter((p) => p.status === 'ok').length
@@ -1121,7 +1324,7 @@ function updateCardHtml() {
       <div class="hint" style="margin-bottom:8px">${esc(t('up.sub'))}</div>
       <div class="switch-row">
         <div class="sr-main"><div class="sr-t">${esc(t('up.autoCheck'))}</div><div class="sr-d">${esc(t('up.autoCheck.d'))}</div></div>
-        <button class="switch ${cfg.autoCheck ? 'on' : ''}" role="switch" aria-checked="${!!cfg.autoCheck}" data-act="up-toggle-auto" data-tip="${esc(t('up.autoCheck.d'))}"><span class="knob"></span></button>
+        <button class="switch ${cfg.autoCheck ? 'on' : ''}" role="switch" aria-checked="${!!cfg.autoCheck}" data-act="up-toggle-auto"><span class="knob"></span></button>
       </div>
       <div class="switch-row">
         <div class="sr-main"><div class="sr-t">${esc(t('up.allowPre'))}</div><div class="sr-d">${esc(t('up.allowPre.d'))}</div></div>
@@ -1202,14 +1405,23 @@ function renderSettings() {
       <div class="kv"><b>${esc(t('set.dataDir'))}</b><span class="mono">~/.dsh/safety/</span><button class="btn small right" data-act="copy-path" data-path="~/.dsh/safety/">${esc(t('set.copy'))}</button></div>
       <div class="kv"><b>${esc(t('set.backupDir'))}</b><span class="mono">~/.dsh/guard/backups/</span><button class="btn small right" data-act="copy-path" data-path="~/.dsh/guard/backups/">${esc(t('set.copy'))}</button></div>
       <div class="kv"><b>${esc(t('set.keep'))}</b><span>${esc(t('set.keep.v'))}</span></div>
-      <div class="kv"><b>${esc(t('set.version'))}</b><span>${esc(t('set.version.v', { v: (state.update && state.update.current) || '0.5.0-beta.1' }))}</span></div>
+      <div class="kv"><b>${esc(t('set.version'))}</b><span>${esc(t('set.version.v', { v: (state.update && state.update.current) || '0.6.0-beta.10' }))}</span></div>
       <div class="kv"><b>${esc(t('set.lang'))}</b><span>${esc(t('set.lang.v'))}</span><button class="btn small right" data-act="lang">${state.lang === 'zh' ? 'EN' : '中文'}</button></div>
       <div class="kv"><b>${esc(t('set.theme'))}</b><span>${esc(t('set.theme.v'))}</span><button class="btn small right" data-act="theme">${state.theme === 'light' ? (state.lang === 'zh' ? '深色' : 'dark') : (state.lang === 'zh' ? '浅色' : 'light')}</button></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">${esc(t('ui.title'))}</div></div>
+      <div class="hint" style="margin-bottom:8px">${esc(t('ui.sub'))}</div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn small primary" data-act="ui-version" data-v="classic">${esc(t('ui.classic'))}</button>
+        <button class="btn small" data-act="ui-version" data-v="apple">${esc(t('ui.new'))}</button>
+        <span class="hint">${esc(t('ui.current', { v: t('ui.classic') }))}</span>
+      </div>
     </div>
     ${updateCardHtml()}`
 }
 
-const VIEWS = { home: renderHome, scan: renderScan, fix: renderFix, protect: renderProtect, recover: renderRecover, toolbox: renderToolbox, settings: renderSettings }
+const VIEWS = { home: renderHome, scan: renderScan, fix: renderFix, protect: renderProtect, recover: renderRecover, plugins: renderPlugins, toolbox: renderToolbox, settings: renderSettings }
 function render() {
   document.documentElement.dataset.theme = state.theme
   document.documentElement.dataset.lang = state.lang
@@ -1505,6 +1717,41 @@ function applyLive(d) {
   render()
 }
 
+async function ignoreAllFindings () {
+  if (state.ignoringAll) return
+  if (!state.live) {
+    const before = state.findings.filter((f) => !f.fixable)
+    if (before.length === 0) return
+    state.findings = state.findings.filter((f) => f.fixable)
+    state.ignored.unshift(...before.map((f) => ({
+      key: f.key || f.id, title: f.title || t('f.' + f.id + '.title'), detail: f.ev || '', source: f.source || '', at: new Date().toISOString(),
+    })))
+    render(); toast('ok', t('home.ignoredAll', { n: before.length })); return
+  }
+  const keys = [...new Set(state.findings.filter((f) => !f.fixable).map((f) => f.key).filter(Boolean))]
+  if (keys.length === 0) { toast('info', t('home.ignoreNone')); return }
+  state.ignoringAll = true; render()
+  let lastError = ''
+  let ignored = 0
+  for (const key of keys) {
+    try {
+      const res = await fetch('/api/findings/ignore?confirm=1', {
+        method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ key }),
+      })
+      const r = await res.json().catch(() => ({}))
+      if (res.ok && r.ok) ignored += 1
+      else lastError = (r && r.error) || 'ignore failed'
+    } catch { lastError = 'ignore failed' }
+  }
+  state.ignoringAll = false
+  await refreshLive()
+  if (ignored === keys.length) toast('ok', t('home.ignoredAll', { n: ignored }))
+  else if (ignored > 0) toast('warn', t('home.ignoredAll', { n: ignored }) + ' · ' + t('home.ignoreFail', { error: lastError }))
+  else toast('bad', t('home.ignoreFail', { error: lastError || 'ignore failed' }))
+  render()
+}
+
 async function ignoreFinding(key) {
   if (!state.live || !key) return
   try {
@@ -1662,7 +1909,7 @@ async function postJson(url, body) {
 }
 
 async function refreshFeatures() {
-  const [u, a] = await Promise.all([fetchUpdate(), fetchAutosave()])
+  const [u, a] = await Promise.all([fetchUpdate(), fetchAutosave(), fetchPlugins()])
   render()
   if (u && u.ok && u.settings && u.settings.autoCheck) {
     const checkedAt = u.result && u.result.checkedAt ? new Date(u.result.checkedAt).getTime() : 0
@@ -1773,6 +2020,125 @@ function cycleAutosave(field, values) {
   saveAutosave({ [field]: next })
 }
 
+/* ── 插件 的交互 ─────────────────────────────────────── */
+async function fetchPlugins() {
+  try {
+    const res = await fetch('/api/plugins', { credentials: 'same-origin' })
+    const data = await res.json()
+    if (data && data.ok) state.plugins = data
+    return data || { ok: false, error: 'empty response' }
+  } catch (error) { return { ok: false, error: String(error && error.message ? error.message : error) } }
+}
+
+async function loadMarket({ refresh = false } = {}) {
+  if (state.marketLoading) return
+  state.marketLoading = true
+  if (state.tab === 'plugins') render()
+  try {
+    const res = await fetch('/api/plugins/market' + (refresh ? '?refresh=1' : ''), { credentials: 'same-origin' })
+    state.market = await res.json()
+  } catch (error) {
+    state.market = { ok: false, source: 'none', entries: [], error: String(error && error.message ? error.message : error) }
+  }
+  state.marketLoading = false
+  if (state.tab === 'plugins') render()
+}
+
+async function afterPluginChange() {
+  await fetchPlugins()
+  await refreshLive()
+  if (state.tab === 'plugins') render()
+}
+
+function findPlugin(id) {
+  return ((state.plugins && state.plugins.installed) || []).find((p) => p.id === id)
+}
+function findMarketEntry(id) {
+  return ((state.market && state.market.entries) || []).find((e) => e.id === id)
+}
+
+function openPluginInstall(id) {
+  const e = findMarketEntry(id)
+  if (!e) return
+  const body = `<p style="margin:4px 0 10px">${esc(e.description || '')}</p>
+    <div class="kv"><b>${esc(t('pl.title'))}</b><span>${esc(e.name || e.id)} v${esc(e.version || '')}</span></div>
+    <div class="kv"><b>${esc(t('pl.dir'))}</b><span class="mono">${esc(e.id)}</span></div>
+    <div class="kv"><b>${esc(t('pl.market'))}</b><span>${esc(e.type === 'js' ? t('pl.type.js') : t('pl.type.cli'))} · ${esc(t('pl.market.risk.' + (e.risk || 'medium')))}</span></div>
+    <div class="risk-note">${esc(t('pl.installBody'))}</div>
+    <label class="confirm-line"><input type="checkbox" id="plugin-check"><span>${esc(t('pl.installConfirm'))}</span></label>`
+  const foot = `<button class="btn" id="plugin-cancel">${esc(t('plan.cancel'))}</button><button class="btn primary" id="plugin-ok" disabled>${esc(t('pl.market.install'))}</button>`
+  openModal(t('pl.installTitle', { name: e.name || e.id }), body, foot)
+  const check = $('#plugin-check'), ok = $('#plugin-ok')
+  check.addEventListener('change', () => { ok.disabled = !check.checked })
+  $('#plugin-cancel').addEventListener('click', () => closeModal())
+  ok.addEventListener('click', async () => {
+    ok.disabled = true
+    ok.textContent = t('pl.installBusy')
+    const r = await postJson('/api/plugins/install?confirm=1', { id })
+    closeModal()
+    if (r && r.ok) { await afterPluginChange(); toast('ok', t('pl.installDone', { id })) }
+    else toast('bad', t('pl.error', { error: (r && r.error) || 'install failed' }))
+  })
+}
+
+function openPluginUninstall(id) {
+  const p = findPlugin(id)
+  if (!p) return
+  const body = `<p style="margin:4px 0 0">${esc(t('pl.uninstallBody'))}</p><div class="diff" style="margin-top:10px"><div class="drow"><span class="mono">${esc(id)}</span></div></div>`
+  const foot = `<button class="btn" id="un-cancel">${esc(t('plan.cancel'))}</button><button class="btn danger" id="un-ok">${esc(t('pl.uninstall'))}</button>`
+  openModal(t('pl.uninstallTitle', { name: p.name || p.id }), body, foot)
+  $('#un-cancel').addEventListener('click', () => closeModal())
+  $('#un-ok').addEventListener('click', async () => {
+    const r = await postJson('/api/plugins/uninstall?confirm=1', { id })
+    closeModal()
+    if (r && r.ok) { await afterPluginChange(); toast('ok', t('pl.uninstallDone', { id })) }
+    else toast('bad', t('pl.error', { error: (r && r.error) || 'uninstall failed' }))
+  })
+}
+
+async function pluginToggle(id, enable) {
+  const r = await postJson('/api/plugins/toggle?confirm=1', { id, enabled: enable })
+  if (!r || !r.ok) { toast('bad', t('pl.error', { error: (r && r.error) || 'toggle failed' })); return }
+  await afterPluginChange()
+  const p = findPlugin(id)
+  toast('ok', t('pl.toggleDone', { state: enable ? t('pl.enabled') : t('pl.disabled'), name: (p && (p.name || p.id)) || id }))
+}
+
+async function pluginReload() {
+  const r = await postJson('/api/plugins/reload?confirm=1', {})
+  if (!r || !r.ok) { toast('bad', t('pl.error', { error: (r && r.error) || 'reload failed' })); return }
+  await afterPluginChange()
+  toast('ok', t('pl.reloaded'))
+}
+
+async function uiProbeAppMode () {
+  try {
+    const r = await fetch('/api/health', { credentials: 'same-origin', cache: 'no-store' })
+    if (!r.ok) return false
+    const d = await r.json()
+    return !!(d && d.service === 'dsh-safety-center')
+  } catch { return false }
+}
+
+async function switchUiVersion (v) {
+  if (v !== 'apple') return
+  try {
+    let target = localStorage.getItem('safety-ui-url-apple')
+    if (!target) {
+      if (location.protocol === 'file:') target = '../apple/index.html'
+      else if (location.pathname.indexOf('/av/') >= 0) target = (await uiProbeAppMode()) ? '../apple/' : '../'
+      else target = '/apple/'
+    }
+    localStorage.setItem('safety-ui-version', 'apple')
+    localStorage.setItem('safety-ui-url-apple', target)
+    localStorage.setItem('safety-ui-url-classic', location.pathname + location.search)
+    try {
+      await fetch('/api/ui/version?confirm=1', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ version: 'apple' }) })
+    } catch { /* 静态预览没有 API：仍按 localStorage 切换 */ }
+    location.href = target.replace(/#.*$/, '') + '#settings'
+  } catch { /* ignore */ }
+}
+
 async function initLive() {
   const ok = await refreshLive()
   if (ok) {
@@ -1800,16 +2166,29 @@ function bind() {
 
   $('#nav').addEventListener('click', (e) => {
     const tab = e.target.closest('[data-tab]')
-    if (tab) { state.tab = tab.dataset.tab; render() }
+    if (tab) {
+      state.tab = tab.dataset.tab
+      try { history.replaceState(null, '', '#' + state.tab) } catch { /* ignore */ }
+      render()
+      if (state.tab === 'plugins') {
+        if (!state.plugins) fetchPlugins().then(() => { if (state.tab === 'plugins') render() })
+        if (!state.market && !state.marketLoading) loadMarket()
+      }
+    }
+  })
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.replace(/^#/, '')
+    if (VIEWS[id] && state.tab !== id) { state.tab = id; render() }
   })
   $('#view').addEventListener('click', (e) => {
     const jump = e.target.closest('[data-tab-jump]')
-    if (jump) { state.tab = jump.dataset.tabJump; render(); return }
+    if (jump) { state.tab = jump.dataset.tabJump; try { history.replaceState(null, '', '#' + state.tab) } catch { /* ignore */ }; render(); return }
     const act = e.target.closest('[data-act]')
     if (!act) return
     const a = act.dataset.act
     if (a === 'go-scan' || a === 'scan-again') return startScan()
     if (a === 'fix-all') return openFixAll()
+    if (a === 'ignore-all') return ignoreAllFindings()
     if (a === 'preview-plan') return openPreviewPlan(act.dataset.plan)
     if (a === 'launch-dsh') return launchDsh()
     if (a === 'ignore-finding') return ignoreFinding(act.dataset.key)
@@ -1826,6 +2205,7 @@ function bind() {
     if (a === 'toggle-dsh') { state.dshRunning = !state.dshRunning; render(); return }
     if (a === 'lang') { state.lang = state.lang === 'zh' ? 'en' : 'zh'; localStorage.setItem('safety-lang', state.lang); render(); return }
     if (a === 'theme') { state.theme = state.theme === 'light' ? 'dark' : 'light'; localStorage.setItem('safety-theme', state.theme); render(); return }
+    if (a === 'ui-version') return switchUiVersion(act.dataset.v)
     if (a === 'up-check') return checkUpdateNow()
     if (a === 'up-toggle-auto') return saveUpdateSetting({ autoCheck: !(state.update && state.update.settings && state.update.settings.autoCheck) })
     if (a === 'up-toggle-pre') return saveUpdateSetting({ allowPrerelease: !(state.update && state.update.settings && state.update.settings.allowPrerelease) })
@@ -1838,6 +2218,11 @@ function bind() {
     if (a === 'as-interval') return cycleAutosave('intervalMinutes', [5, 10, 30, 60])
     if (a === 'as-keep') return cycleAutosave('keep', [2, 3, 5, 10])
     if (a === 'as-run') return runAutosaveNow()
+    if (a === 'plugins-reload') return pluginReload()
+    if (a === 'plugin-toggle') return pluginToggle(act.dataset.id, act.dataset.enable === '1')
+    if (a === 'plugin-uninstall') return openPluginUninstall(act.dataset.id)
+    if (a === 'market-install') return openPluginInstall(act.dataset.id)
+    if (a === 'market-refresh') return loadMarket({ refresh: true })
     if (a === 'copy-cmd') {
       const cmd = act.dataset.cmd
       try { navigator.clipboard.writeText(cmd).then(() => toast('ok', t('tool.copied', { cmd })), () => toast('warn', t('tool.copyFail'))) } catch { toast('warn', t('tool.copyFail')) }
@@ -1864,6 +2249,10 @@ function bind() {
   })
 }
 
+try {
+  const bootTab = location.hash.replace(/^#/, '')
+  if (VIEWS[bootTab]) state.tab = bootTab
+} catch { /* ignore */ }
 render()
 bind()
 initLive()

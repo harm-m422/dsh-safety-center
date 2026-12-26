@@ -28,11 +28,16 @@ import { runProcess, launchDetached } from './lib/cli.mjs'
 import { loadSettings, saveSettings } from './lib/settings.mjs'
 import { runAutosave, listSnapshots, getAutosaveStatus, createScheduler } from './lib/autosave.mjs'
 import * as updater from './lib/updates.mjs'
+import { listInstalledPlugins, pluginDir, readPluginState } from './lib/plugins.mjs'
+import { getMarketIndex, installFromMarket, uninstallPlugin, setPluginEnabled } from './lib/market.mjs'
+import { readUiVersion, writeUiVersion } from './lib/ui-version.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const STATIC = resolve(here, '..', 'preview', 'av')
+const STATIC_APPLE = resolve(here, '..', 'preview', 'apple')
+const RESOURCES_ROOT = resolve(here, '..')
 const VERSION = (() => {
-  try { return readFileSync(resolve(here, '..', 'VERSION'), 'utf8').trim() || '0.5.0-beta.1' } catch { return '0.5.0-beta.1' }
+  try { return readFileSync(resolve(here, '..', 'VERSION'), 'utf8').trim() || '0.6.0-beta.10' } catch { return '0.6.0-beta.10' }
 })()
 
 const argv = process.argv.slice(2)
@@ -108,7 +113,44 @@ const IGNORED_FILE = process.env.SAFETY_IGNORED_FILE
   ? resolve(expandHome(process.env.SAFETY_IGNORED_FILE))
   : join(HOME, 'safety', 'ignored.json')
 
-/* ── 自动更新 / 自动保存工作（v0.5.0-beta.1） ───────────── */
+/* ── 自动更新 / 自动保存工作（v0.6.0-beta.10） ───────────── */
+/* ── 用户插件 / 插件市场 ─────────────────────────────── */
+async function pluginListing () {
+  try {
+    const r = await listInstalledPlugins({ home: HOME, profile: PROFILE, resourcesRoot: RESOURCES_ROOT })
+    return {
+      ok: r && r.ok === true,
+      dir: pluginDir(HOME),
+      state: readPluginState(HOME),
+      installed: r && r.ok ? (r.plugins || []) : [],
+      error: r && r.ok ? null : ((r && r.error) || '无法读取插件目录'),
+    }
+  } catch (error) {
+    return { ok: false, dir: pluginDir(HOME), state: { version: 1, disabled: [] }, installed: [], error: String(error?.message ?? error).slice(0, 200) }
+  }
+}
+
+async function marketListing (refresh = false) {
+  try {
+    const idx = await getMarketIndex({ resourcesRoot: RESOURCES_ROOT, refresh })
+    const listing = await pluginListing()
+    return { ...idx, installed: listing.installed.map((p) => p.id) }
+  } catch (error) {
+    return { ok: false, source: 'none', entries: [], updatedAt: null, error: String(error?.message ?? error).slice(0, 200), installed: [] }
+  }
+}
+
+async function pluginInstall (id) {
+  if (typeof id !== 'string' || id === '') return { ok: false, error: '缺少插件 id' }
+  const idx = await getMarketIndex({ resourcesRoot: RESOURCES_ROOT })
+  if (!idx.ok) return { ok: false, error: idx.error || '无法读取插件市场' }
+  const entry = (idx.entries || []).find((e) => e.id === id)
+  if (!entry) return { ok: false, error: '市场里找不到插件：' + id }
+  const r = await installFromMarket({ home: HOME, entry, resourcesRoot: RESOURCES_ROOT })
+  if (r && r.ok) invalidateState()
+  return r
+}
+
 const UPDATE_DIR = join(HOME, 'safety', 'updates')
 const UPDATE_CHECK_FILE = join(UPDATE_DIR, 'check.json')
 const UPDATE_DOWNLOADED_FILE = join(UPDATE_DIR, 'downloaded.json')
@@ -485,10 +527,36 @@ async function state ({ fresh = false } = {}) {
 }
 
 async function serveStatic (req, res, path) {
-  const rel = path === '/' ? 'index.html' : path.replace(/^\/+/, '')
+  const url = new URL(req.url || '/', 'http://local')
+  const params = url.searchParams
+  // 根路径默认加载 classic；用户在设置里选了苹果版时直接 302，避免加载旧界面再闪一下
+  const classicEntry = path === '/' || path === '/index.html' || path === '/av/' || path === '/av/index.html'
+  if (classicEntry && params.get('ui') !== 'classic' && readUiVersion(HOME) === 'apple') {
+    const q = new URLSearchParams(params)
+    q.delete('ui')
+    const qs = q.toString()
+    res.writeHead(302, { location: '/apple/' + (qs ? '?' + qs : ''), 'cache-control': 'no-store' })
+    return res.end()
+  }
+  if (path === '/apple' || path === '/av') {
+    res.writeHead(302, { location: path + '/' + (url.search || ''), 'cache-control': 'no-store' })
+    return res.end()
+  }
+  // 两套界面：/av/ 与 / 是 classic，/apple/ 是 Liquid Glass 新版
+  let base = STATIC
+  let rel
+  if (path.startsWith('/apple/')) {
+    base = STATIC_APPLE
+    rel = path.slice('/apple/'.length) || 'index.html'
+  } else if (path.startsWith('/av/')) {
+    base = STATIC
+    rel = path.slice('/av/'.length) || 'index.html'
+  } else {
+    rel = path === '/' ? 'index.html' : path.replace(/^\/+/, '')
+  }
   if (rel.includes('..')) return send(res, 400, { ok: false, error: 'bad path' })
-  const file = resolve(STATIC, rel)
-  if (!file.startsWith(STATIC)) return send(res, 400, { ok: false, error: 'bad path' })
+  const file = resolve(base, rel)
+  if (!file.startsWith(base)) return send(res, 400, { ok: false, error: 'bad path' })
   try {
     const data = await readFile(file)
     res.writeHead(200, { 'content-type': MIME[extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' })
@@ -510,7 +578,19 @@ const server = http.createServer(async (req, res) => {
         port: typeof addr === 'object' && addr ? addr.port : PORT,
         node: process.version, electron: process.versions.electron || null,
         dshRunning: await detectDshRunning(),
+        uiVersion: readUiVersion(HOME),
       })
+    }
+    if (url.pathname === '/api/ui/version' && method === 'GET') {
+      return send(res, 200, { ok: true, version: readUiVersion(HOME) })
+    }
+    if (url.pathname === '/api/ui/version' && method === 'POST') {
+      if (url.searchParams.get('confirm') !== '1') return send(res, 400, { ok: false, error: '需要 &confirm=1' })
+      const body = await readJsonBody(req)
+      const version = body && body.version
+      if (version !== 'classic' && version !== 'apple') return send(res, 400, { ok: false, error: 'version 必须是 classic 或 apple' })
+      writeUiVersion(HOME, version)
+      return send(res, 200, { ok: true, version })
     }
     if (url.pathname === '/api/state' && method === 'GET') return send(res, 200, await state({ fresh: url.searchParams.get('fresh') === '1' }))
     if (url.pathname === '/api/scan' && method === 'POST') return send(res, 200, await state({ fresh: true }))
@@ -565,6 +645,38 @@ const server = http.createServer(async (req, res) => {
         invalidateState()
       }
       return send(res, 200, { ok: true, ignored: next.length })
+    }
+    if (url.pathname === '/api/plugins' && method === 'GET') {
+      return send(res, 200, await pluginListing())
+    }
+    if (url.pathname === '/api/plugins/market' && method === 'GET') {
+      return send(res, 200, await marketListing(url.searchParams.get('refresh') === '1'))
+    }
+    if (url.pathname === '/api/plugins/install' && method === 'POST') {
+      if (url.searchParams.get('confirm') !== '1') return send(res, 400, { ok: false, error: '需要 &confirm=1' })
+      const body = await readJsonBody(req)
+      const r = await pluginInstall(body && body.id)
+      if (r && r.ok) invalidateState()
+      return send(res, 200, r)
+    }
+    if (url.pathname === '/api/plugins/uninstall' && method === 'POST') {
+      if (url.searchParams.get('confirm') !== '1') return send(res, 400, { ok: false, error: '需要 &confirm=1' })
+      const body = await readJsonBody(req)
+      const r = await uninstallPlugin({ home: HOME, id: body && body.id })
+      if (r && r.ok) invalidateState()
+      return send(res, 200, r)
+    }
+    if (url.pathname === '/api/plugins/toggle' && method === 'POST') {
+      if (url.searchParams.get('confirm') !== '1') return send(res, 400, { ok: false, error: '需要 &confirm=1' })
+      const body = await readJsonBody(req)
+      const r = await setPluginEnabled({ home: HOME, id: body && body.id, enabled: body && body.enabled === true })
+      if (r && r.ok) invalidateState()
+      return send(res, 200, r)
+    }
+    if (url.pathname === '/api/plugins/reload' && method === 'POST') {
+      if (url.searchParams.get('confirm') !== '1') return send(res, 400, { ok: false, error: '需要 &confirm=1' })
+      invalidateState()
+      return send(res, 200, { ok: true, ...(await pluginListing()) })
     }
     if (url.pathname === '/api/update' && method === 'GET') {
       return send(res, 200, await updateStatus())
