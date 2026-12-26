@@ -22,6 +22,7 @@
   - 新版 `preview/apple/app.js` 与经典 `preview/av/app.js`：`<button ... data-tip>` 计数 0；无 `dataset.tip` 动态赋值；无 button `title`；打包资源内同样计数 0。
   - 新版 mock 冒烟 58/58（防护页 8 个开关 tooltip 数为 0）；
   - 单元测试 42/42（Linux 记录）。
+- Windows 构建：打包资源启动本地服务回报 `0.6.0-beta.10`，10/10 provider 为 `ok`，默认界面为新版（`uiVersion=apple`）。
 
 ## 安装
 
