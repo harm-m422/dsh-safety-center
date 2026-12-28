@@ -1,12 +1,14 @@
-DSH Safety Center 0.6.0-beta.10 (Linux x64 test build)
-Build: 2026-12-26
-Platform: Linux x64 (AppImage + deb)
+DSH Safety Center 0.6.1-beta.1 (Linux x64 + Windows x64 test build)
+Build: 2026-12-29
+Platform: Linux x64 (AppImage + deb); Windows x64 (Setup + Portable, cross-built with Wine)
 Electron: 45.7.0
-Node.js: 24.23.0 (Electron embedded)
+Node.js: 24.23.0 (Electron embedded); Windows bundled node.exe 24.22.3
 electron-builder: 26.18.0
 Signing: unsigned (no GPG/Authenticode signature)
-Installer: DSH-Safety-Center-0.6.0-beta.10-x86_64.AppImage
-Debian package: DSH-Safety-Center-0.6.0-beta.10-amd64.deb
-New: user plugins (SDK + plugin tab) + plugin marketplace + classic/Liquid Glass UI switch, large background image fix, Liquid Glass UI live data + plugins page, default new UI, 2px glass, adaptive home action (fix/ignore/self-check), No action needed zero state + auto-update + auto-save work mode
-Auto-update: GitHub Releases + SHA256SUMS.txt verification (AppImage only)
+Installer: DSH-Safety-Center-0.6.1-beta.1-x86_64.AppImage
+Debian package: DSH-Safety-Center-0.6.1-beta.1-amd64.deb
+Windows Setup: DSH-Safety-Center-Setup-0.6.1-beta.1.exe
+Windows Portable: DSH-Safety-Center-Portable-0.6.1-beta.1.exe
+New: HIG liquid-glass label readability (adaptive contrast), dark-window .38 black veil, upgraded Liquid Glass UI (light default, window-cat default background, 2px glass, ring/slider transitions), version rollback, user plugins (SDK + plugin tab) + plugin marketplace + classic/Liquid Glass UI switch, large background image fix, Liquid Glass UI live data + plugins page, default new UI, adaptive home action (fix/ignore/self-check), No action needed zero state + auto-update + auto-save work mode + host detection (unpacked app.asar / custom install root / Windows registry)
+Auto-update: GitHub Releases + SHA256SUMS.txt verification (Linux AppImage auto-replace; Windows Setup installer, user confirms UAC)
 Verify with: sha256sum -c SHA256SUMS.txt

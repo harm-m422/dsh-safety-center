@@ -294,6 +294,113 @@ export async function checkForUpdate ({
   }
 }
 
+/**
+ * 查找可回退到的上一版本。
+ *
+ * 与 checkForUpdate 相反：选当前版本以下、同一 major.minor 内最高的、带当前
+ * 平台安装包和 SHA256SUMS.txt 的 release。这样 0.6.1-beta.1 的回退目标是（优先 0.6.1-beta，否则 0.6.0-beta.11）
+ * 0.6.0-beta.11，不会因为中间某个 release 缺资产而跳到 0.5.x。
+ *
+ * @returns {Promise<object>} { ok, current, hasRollback, latest, checkedAt, error? }
+ */
+export async function checkForRollback ({
+  current,
+  feedUrl,
+  platform = process.platform,
+  fetchImpl = globalThis.fetch,
+  timeoutMs = 15000,
+} = {}) {
+  const checkedAt = new Date().toISOString()
+  try {
+    const currentParsed = parseVersion(current)
+    if (!currentParsed) throw new Error(`当前版本号无法解析: ${current}`)
+    if (typeof fetchImpl !== 'function') throw new Error('fetch 不可用')
+
+    const url = feedUrl || process.env.SAFETY_UPDATE_FEED || DEFAULT_UPDATE_FEED
+    const res = await fetchImpl(url, {
+      headers: {
+        Accept: GITHUB_ACCEPT,
+        'User-Agent': USER_AGENT,
+      },
+      signal: timeoutSignal(timeoutMs, 15000),
+    })
+    if (!res || !res.ok) {
+      throw new Error(`更新源返回 HTTP ${res && res.status != null ? res.status : '错误'}`)
+    }
+    if (typeof res.json !== 'function') throw new Error('更新源响应不是 JSON')
+
+    let data
+    try {
+      data = await res.json()
+    } catch (err) {
+      throw new Error(`更新源返回的 JSON 无法解析: ${err && err.message ? err.message : err}`)
+    }
+    const releases = Array.isArray(data)
+      ? data
+      : data && Array.isArray(data.releases)
+        ? data.releases
+        : null
+    if (!releases) throw new Error('更新源返回格式不正确：需要 releases 数组')
+
+    let best = null
+    for (const release of releases) {
+      if (!release || typeof release !== 'object') continue
+      if (release.draft === true) continue
+      const parsed =
+        parseVersion(release.tag_name) ||
+        parseVersion(release.name)
+      if (!parsed) continue
+      if (compareVersions(parsed, currentParsed) >= 0) continue
+      if (parsed.major !== currentParsed.major || parsed.minor !== currentParsed.minor) continue
+      const assets = normalizeAssets(release.assets)
+      if (!selectAsset(assets, platform)) continue
+      if (!assets.some((a) => a.name.toLowerCase() === 'sha256sums.txt')) continue
+      if (!best || compareVersions(parsed, best.parsed) > 0) {
+        best = { release, parsed }
+      }
+    }
+
+    if (!best) {
+      return { ok: true, current, hasRollback: false, latest: null, checkedAt }
+    }
+
+    const release = best.release
+    const assets = normalizeAssets(release.assets)
+    const asset = selectAsset(assets, platform)
+    const checksum = assets.find((a) => a.name.toLowerCase() === 'sha256sums.txt')
+
+    const latest = {
+      version: formatVersion(best.parsed),
+      tag: typeof release.tag_name === 'string' ? release.tag_name : '',
+      name: typeof release.name === 'string' ? release.name : '',
+      prerelease: release.prerelease === true,
+      notes:
+        typeof release.body === 'string'
+          ? release.body.trim().slice(0, MAX_NOTES_LENGTH)
+          : '',
+      htmlUrl: typeof release.html_url === 'string' ? release.html_url : '',
+      publishedAt:
+        typeof release.published_at === 'string' ? release.published_at : null,
+      asset: asset
+        ? {
+            name: asset.name,
+            url: assetUrl(asset),
+            size: typeof asset.size === 'number' ? asset.size : null,
+          }
+        : null,
+      checksumUrl: checksum ? assetUrl(checksum) : null,
+    }
+
+    return { ok: true, current, hasRollback: true, latest, checkedAt }
+  } catch (err) {
+    return {
+      ok: false,
+      error: err && err.message ? err.message : String(err),
+      checkedAt,
+    }
+  }
+}
+
 /* ------------------------------------------------------------------ *
  * 下载安装包
  * ------------------------------------------------------------------ */

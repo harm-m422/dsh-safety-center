@@ -7,8 +7,9 @@
  *   - DSH 桌面版 Electron（provider CLI 需要它才能读 app.asar 里的 install anchor）
  *   - 宿主版本 / install anchor
  */
+import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, resolve, win32 as pathWin32 } from 'node:path'
 import { homedir } from 'node:os'
 
 function safeExists (p) {
@@ -17,6 +18,78 @@ function safeExists (p) {
 
 function readJson (p) {
   try { return JSON.parse(readFileSync(p, 'utf8')) } catch { return null }
+}
+
+const WINDOWS_UNINSTALL_KEYS = [
+  'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall',
+  'HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall',
+  'HKLM\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall',
+]
+let windowsUninstallCache = null
+
+function cleanRegistryPath (value) {
+  return String(value || '').trim().replace(/^"+|"+$/g, '').trim()
+}
+
+/**
+ * Parse `reg query ...\Uninstall /s /f "DeepSeek Harness" /d` output.
+ * Returns install-root candidates derived from InstallLocation / DisplayIcon /
+ * UninstallString / QuietUninstallString. Exported for unit tests; it does not
+ * touch the registry itself.
+ */
+export function parseWindowsUninstallOutput (text) {
+  const roots = new Set()
+  if (typeof text !== 'string' || !text) return []
+  for (const line of text.split(/\r?\n/)) {
+    const m = /^\s+(DisplayIcon|InstallLocation|UninstallString|QuietUninstallString)\s+REG_[A-Z_]+\s+(.*)$/i.exec(line)
+    if (!m) continue
+    const kind = m[1].toLowerCase()
+    const value = m[2].trim()
+    if (!value) continue
+    if (kind === 'installlocation') {
+      const root = cleanRegistryPath(value)
+      if (root) roots.add(root)
+      continue
+    }
+    let exe = ''
+    const quoted = /"([^"]+\.(?:exe|com|bat|cmd|ico))"/i.exec(value)
+    if (quoted) exe = quoted[1]
+    else {
+      const unquoted = /^(.*?\.(?:exe|com|bat|cmd|ico))\b/i.exec(value)
+      if (unquoted) exe = unquoted[1]
+    }
+    exe = cleanRegistryPath(exe.replace(/,\s*-?\d+$/, ''))
+    if (!exe || !/[\\/]/.test(exe)) continue
+    const base = pathWin32.basename(exe).toLowerCase()
+    if (base === 'msiexec.exe' || base === 'msiexec') continue
+    roots.add(pathWin32.dirname(exe))
+  }
+  return [...roots]
+}
+
+/** Windows 卸载注册表 → DSH 安装根候选（非 Windows 返回空）。 */
+function windowsUninstallRoots () {
+  if (process.platform !== 'win32') return []
+  if (windowsUninstallCache) return windowsUninstallCache
+  const roots = new Set()
+  for (const key of WINDOWS_UNINSTALL_KEYS) {
+    try {
+      const stdout = execFileSync('reg.exe', ['query', key, '/s', '/f', 'DeepSeek Harness', '/d'], {
+        encoding: 'utf8',
+        windowsHide: true,
+        timeout: 4000,
+        maxBuffer: 4 * 1024 * 1024,
+      })
+      for (const root of parseWindowsUninstallOutput(stdout)) roots.add(root)
+    } catch { /* key absent / no matching value / timeout */ }
+  }
+  windowsUninstallCache = [...roots]
+  return windowsUninstallCache
+}
+
+/** 测试用：清掉 Windows 卸载项缓存。 */
+export function resetWindowsUninstallCache () {
+  windowsUninstallCache = null
 }
 
 /** 没有 --home / DSH_HOME 时的默认 DSH_HOME。 */
@@ -52,9 +125,24 @@ export function detectProfile (home = defaultHome()) {
 function desktopRootCandidates () {
   const out = new Set()
   const add = (p) => { if (p) out.add(resolve(p)) }
-  add(process.env.DSH_DESKTOP_DIR)
-  add(process.env.DSH_DESKTOP_ROOT)
-  add(process.env.DSH_INSTALL_DIR)
+  const addAncestors = (p, depth = 10) => {
+    if (!p) return
+    let dir = resolve(p)
+    for (let i = 0; i < depth && dir; i++) {
+      add(dir)
+      const parent = dirname(dir)
+      if (parent === dir) break
+      dir = parent
+    }
+  }
+
+  // DSH_DESKTOP_DIR/DSH_DESKTOP_ROOT 可能指向 app 根；DSH_INSTALL_DIR 在不同
+  // 入口下可能是 @deepseek-ai/dsh 包目录甚至 resources/app 内部。把每一级
+  // 祖先都交给 detectDesktop 的 resources 校验，而不是只认路径本身。
+  addAncestors(process.env.DSH_DESKTOP_DIR)
+  addAncestors(process.env.DSH_DESKTOP_ROOT)
+  addAncestors(process.env.DSH_INSTALL_DIR)
+  if (process.env.DSH_LAUNCH_EXE) addAncestors(dirname(process.env.DSH_LAUNCH_EXE))
 
   // 从当前 node/electron 可执行文件一路向上找 resources/app.asar
   let dir = dirname(process.execPath)
@@ -72,6 +160,9 @@ function desktopRootCandidates () {
   if (process.env.HOME && process.platform !== 'win32') {
     add(join(process.env.HOME, '.local', 'share', 'deepseek-harness'))
   }
+  // 独立启动的安全中心不继承 DSH 会话环境；DSH 装在非标准目录时，用
+  // Windows 卸载注册表里的 DisplayIcon / InstallLocation 反推安装根。
+  for (const root of windowsUninstallRoots()) addAncestors(root, 4)
   return [...out]
 }
 
@@ -98,6 +189,8 @@ function findExecutable (dir, preferredNames) {
  *   { appRoot, resources, electron, node, version, anchor }
  * 找不到返回 null。读取 app.asar 的判断只看 archive 文件本身，因此
  * 普通 node 也能识别（真正读取 asar 内的 package.json 交给 Electron-as-Node 子进程）。
+ * dsh-purge 等工具把 app.asar 解包为 resources/app 后，也接受该形态，并返回
+ * 可被普通 node 读取的 anchor（resources/app/dsh/package.json）。
  */
 export function detectDesktop () {
   for (const root of desktopRootCandidates()) {
@@ -106,7 +199,13 @@ export function detectDesktop () {
       root,
     ]
     for (const resources of candidates) {
-      if (!safeExists(join(resources, 'app.asar'))) continue
+      const asar = join(resources, 'app.asar')
+      const unpackedApp = join(resources, 'app')
+      const hasAsar = safeExists(asar)
+      const hasUnpacked = safeExists(join(unpackedApp, 'package.json'))
+      // dsh-purge 会把 app.asar 解包成 resources/app 并移走归档；
+      // 这两种形态都可能是当前 DSH 的安装方式。
+      if (!hasAsar && !hasUnpacked) continue
       const appRoot = dirname(resources)
       const electron = findExecutable(appRoot, [
         'DeepSeek Harness.exe',
@@ -148,7 +247,9 @@ export function detectDesktop () {
         electron: electron || null,
         node: node || null,
         version: version || null,
-        anchor: join(resources, 'app.asar', 'dsh', 'package.json'),
+        anchor: hasAsar
+          ? join(asar, 'dsh', 'package.json')
+          : join(unpackedApp, 'dsh', 'package.json'),
       }
     }
   }
@@ -204,7 +305,9 @@ export function detectHostInfo () {
     push(join(base, 'node_modules', '@deepseek-ai', 'dsh', 'package.json'), null, 'env:DSH_INSTALL_DIR', true)
     push(join(base, 'node_modules', '@deepseek-ai', 'dsh-base', 'package.json'), null, 'env:DSH_INSTALL_DIR', true)
     push(join(base, 'resources', 'app.asar', 'dsh', 'package.json'), null, 'env:DSH_INSTALL_DIR', true)
+    push(join(base, 'resources', 'app', 'dsh', 'package.json'), null, 'env:DSH_INSTALL_DIR', true)
     push(join(base, 'app.asar', 'dsh', 'package.json'), null, 'env:DSH_INSTALL_DIR', true)
+    push(join(base, 'app', 'dsh', 'package.json'), null, 'env:DSH_INSTALL_DIR', true)
   }
   if (desktop && desktop.anchor) push(desktop.anchor, desktop.version, 'dsh-desktop')
 

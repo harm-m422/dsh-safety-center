@@ -279,6 +279,14 @@ const I18N = {
     'up.verified': 'SHA-256 已校验',
     'up.installTitle': '安装更新并重启？',
     'up.installConfirm': '将先自动保存工作（如果已开启自动保存工作模式），然后替换程序并重启。',
+    'up.rollback': '回退',
+    'up.rollbackTo': '回退到 v{version}',
+    'up.rollbackTitle': '回退版本',
+    'up.rollbackConfirm': '将回退到 v{version}；当前版本会被旧版安装包覆盖。',
+    'up.rollbackCheck': '我确认回退到旧版本',
+    'up.rollbackBusy': '正在回退…',
+    'up.rollbackStarted': '已启动 v{version} 回退安装程序',
+    'up.rollbackNone': '没有可回退的上一版本',
     'up.installCheck': '我已确认安装更新并重启',
     'up.scheduled': '更新已安排，应用即将重启',
     'up.release': '打开发布页',
@@ -653,6 +661,14 @@ const I18N = {
     'up.verified': 'SHA-256 verified',
     'up.installTitle': 'Install update and restart?',
     'up.installConfirm': 'This saves your work first (if auto-save work mode is on), then replaces the app and restarts.',
+    'up.rollback': 'Roll back',
+    'up.rollbackTo': 'Roll back to v{version}',
+    'up.rollbackTitle': 'Roll back',
+    'up.rollbackConfirm': 'This will roll back to v{version}; the previous installer will replace the current version.',
+    'up.rollbackCheck': 'I confirm rolling back to the older version',
+    'up.rollbackBusy': 'Rolling back…',
+    'up.rollbackStarted': 'Started the v{version} rollback installer',
+    'up.rollbackNone': 'No previous version is available to roll back to',
     'up.installCheck': 'I confirm installing the update and restarting',
     'up.scheduled': 'Update scheduled; the app will restart',
     'up.release': 'Open release page',
@@ -794,6 +810,7 @@ const state = {
   update: null,
   updateChecking: false,
   updateDownloading: false,
+  updateRollbackBusy: false,
   autosave: null,
   autosaveBusy: false,
   plugins: null,
@@ -1304,8 +1321,11 @@ function updateCardHtml() {
   const latest = result && result.latest
   const hasUpdate = result && result.hasUpdate === true && latest
   const downloaded = u.downloaded
+  const rollback = u.rollback && u.rollback.hasRollback === true && u.rollback.latest ? u.rollback.latest : null
+  const canRollback = !!rollback || /-/.test(String(u.current || ''))
   const busy = state.updateChecking
   const downloading = state.updateDownloading
+  const rollingBack = state.updateRollbackBusy
   const sizeMb = latest && latest.asset && latest.asset.size ? (latest.asset.size / 1048576).toFixed(1) : '?'
   const status = !result
     ? t('up.never')
@@ -1336,6 +1356,7 @@ function updateCardHtml() {
       </div>
       <div class="row" style="margin-top:10px">
         <button class="btn small" data-act="up-check" ${busy ? 'disabled' : ''}>${esc(busy ? t('up.checking') : t('up.check'))}</button>
+        ${canRollback ? `<button class="btn small ghost" data-act="up-rollback" ${rollingBack ? 'disabled' : ''}>${esc(rollingBack ? t('up.rollbackBusy') : (rollback ? t('up.rollbackTo', { version: rollback.version }) : t('up.rollback')))}</button>` : ''}
         ${hasUpdate && !downloaded ? `<button class="btn small primary" data-act="up-download" ${downloading ? 'disabled' : ''}>${esc(downloading ? t('up.downloading') : t('up.download'))}</button>` : ''}
         ${downloaded ? `<button class="btn small primary" data-act="up-install">${esc(t('up.install'))}</button>` : ''}
         <button class="btn small ghost" data-act="up-release">${esc(t('up.release'))}</button>
@@ -1405,7 +1426,7 @@ function renderSettings() {
       <div class="kv"><b>${esc(t('set.dataDir'))}</b><span class="mono">~/.dsh/safety/</span><button class="btn small right" data-act="copy-path" data-path="~/.dsh/safety/">${esc(t('set.copy'))}</button></div>
       <div class="kv"><b>${esc(t('set.backupDir'))}</b><span class="mono">~/.dsh/guard/backups/</span><button class="btn small right" data-act="copy-path" data-path="~/.dsh/guard/backups/">${esc(t('set.copy'))}</button></div>
       <div class="kv"><b>${esc(t('set.keep'))}</b><span>${esc(t('set.keep.v'))}</span></div>
-      <div class="kv"><b>${esc(t('set.version'))}</b><span>${esc(t('set.version.v', { v: (state.update && state.update.current) || '0.6.0-beta.10' }))}</span></div>
+      <div class="kv"><b>${esc(t('set.version'))}</b><span>${esc(t('set.version.v', { v: (state.update && state.update.current) || '0.6.1-beta.1' }))}</span></div>
       <div class="kv"><b>${esc(t('set.lang'))}</b><span>${esc(t('set.lang.v'))}</span><button class="btn small right" data-act="lang">${state.lang === 'zh' ? 'EN' : '中文'}</button></div>
       <div class="kv"><b>${esc(t('set.theme'))}</b><span>${esc(t('set.theme.v'))}</span><button class="btn small right" data-act="theme">${state.theme === 'light' ? (state.lang === 'zh' ? '深色' : 'dark') : (state.lang === 'zh' ? '浅色' : 'light')}</button></div>
     </div>
@@ -1967,6 +1988,48 @@ async function downloadUpdate() {
   render()
 }
 
+async function openRollbackFlow() {
+  if (state.updateRollbackBusy) return
+  let rollback = state.update && state.update.rollback
+  if (!rollback || rollback.checkedAt == null || rollback.ok !== true) {
+    state.updateRollbackBusy = true; render()
+    const r = await fetchUpdate({ check: true })
+    state.updateRollbackBusy = false
+    if (!r || r.ok !== true) {
+      toast('bad', t('up.error', { error: (r && r.error) || 'check failed' }))
+      render()
+      return
+    }
+    rollback = r.rollback
+  }
+  if (rollback && rollback.ok === true && rollback.hasRollback === true && rollback.latest) {
+    openRollbackInstall(rollback.latest.version)
+  } else {
+    toast('warn', t('up.rollbackNone'))
+  }
+  render()
+}
+
+function openRollbackInstall(version) {
+  const title = t('up.rollbackTitle')
+  const body = `<p style="margin:4px 0 0">${esc(t('up.rollbackConfirm', { version }))}</p>
+    <label class="confirm-line"><input type="checkbox" id="rb-check"><span>${esc(t('up.rollbackCheck'))}</span></label>`
+  const foot = `<button class="btn" id="rb-cancel">${esc(t('plan.cancel'))}</button><button class="btn danger" id="rb-ok" disabled>${esc(t('up.rollbackTo', { version }))}</button>`
+  openModal(title, body, foot)
+  const check = $('#rb-check'), ok = $('#rb-ok')
+  check.addEventListener('change', () => { ok.disabled = !check.checked })
+  $('#rb-cancel').addEventListener('click', () => { closeModal() })
+  ok.addEventListener('click', async () => {
+    closeModal()
+    state.updateRollbackBusy = true; render()
+    const r = await postJson('/api/update/rollback?confirm=1', {})
+    state.updateRollbackBusy = false
+    if (r && r.ok) toast('ok', t('up.rollbackStarted', { version: r.version || version }))
+    else toast('bad', t('up.error', { error: (r && r.error) || 'rollback failed' }))
+    render()
+  })
+}
+
 async function installUpdate() {
   const r = await postJson('/api/update/install?confirm=1', {})
   if (r && r.ok) { toast('info', t('up.scheduled')); if (!r.scheduled) toast('info', (r && r.message) || '') }
@@ -2212,6 +2275,7 @@ function bind() {
     if (a === 'up-toggle-download') return saveUpdateSetting({ autoDownload: !(state.update && state.update.settings && state.update.settings.autoDownload) })
     if (a === 'up-download') return downloadUpdate()
     if (a === 'up-install') return openUpdateInstall()
+    if (a === 'up-rollback') return openRollbackFlow()
     if (a === 'up-release') return copyReleasePage()
     if (a === 'as-toggle') return saveAutosave({ enabled: !(state.autosave && state.autosave.settings && state.autosave.settings.enabled) })
     if (a === 'as-include') return saveAutosave({ includeWorkspaceFiles: !(state.autosave && state.autosave.settings && state.autosave.settings.includeWorkspaceFiles) })

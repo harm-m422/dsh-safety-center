@@ -39,6 +39,14 @@ Object.assign(I18N.zh, {
   'rec.deleteOk': '已移到回收站：{id}',
   'ignored.ignored': '已忽略',
   'up.installConfirm': '更新会重启应用。',
+  'up.rollback': '回退',
+  'up.rollbackTo': '回退到 v{version}',
+  'up.rollbackTitle': '回退版本',
+  'up.rollbackConfirm': '将回退到 v{version}；当前版本会被旧版安装包覆盖。',
+  'up.rollbackCheck': '我确认回退到旧版本',
+  'up.rollbackBusy': '正在回退…',
+  'up.rollbackStarted': '已启动 v{version} 回退安装程序',
+  'up.rollbackNone': '没有可回退的上一版本',
   'rec.deleteBody': '快照会移到回收站，之后可以恢复。',
   'set.version.v': '{v}',
   'fix.list': '可修复项目',
@@ -103,6 +111,7 @@ Object.assign(I18N.zh, {
   'bg.title': '背景',
   'bg.choose': '更换',
   'bg.done': '完成',
+  'bg.window': '窗边',
   'bg.midnight': '深空',
   'bg.dusk': '暮色',
   'bg.paper': '暖纸',
@@ -115,14 +124,14 @@ Object.assign(I18N.zh, {
   'bg.sheet.note': '图片只保存在当前浏览器里；太大的图片可能只在本次打开期间生效。',
   'bg.readFail': '这张图片读不出来，换一张试试。',
   'bg.large': '图片较大，只在本次打开期间生效（刷新后重置）。',
-  'bg.manual': '背景存在浏览器里（localStorage 的 safety-hig-bg）：内置预设深空 / 暮色 / 暖纸 / 薄荷，各带深、浅两套色；也可以上传自己的图片（data URL），只存本机浏览器，不上传。背景层是 fixed + cover，窗口或手机怎么变都铺满。程序接口：window.safetyBackground（get / setPreset / setImage / reset）。',
+  'bg.manual': '背景存在浏览器里（localStorage 的 safety-hig-bg）：内置预设窗边（默认图片）/ 深空 / 暮色 / 暖纸 / 薄荷，深空等预设各带深、浅两套色；也可以上传自己的图片（data URL），只存本机浏览器，不上传。背景层是 fixed + cover，窗口或手机怎么变都铺满。程序接口：window.safetyBackground（get / setPreset / setImage / reset）。',
   'glass.title': '玻璃效果',
   'glass.material': '材质',
   'glass.liquid': '液态玻璃',
   'glass.blur': '高斯模糊',
   'glass.off': '关闭',
   'glass.blurLevel': '模糊',
-  'glass.manual': '玻璃材质默认是液态玻璃：透出背景，加饱和/亮度、顶部镜面高光、高亮描边和内缘反光；切到高斯模糊则只有均匀模糊；关闭后玻璃面板变成不透明纯色。模糊强度 0–60px，作用到面板、侧栏、按钮、弹窗、toast、修复操作条；设置存 localStorage 的 safety-hig-glass。程序接口 window.safetyGlass（get / setMode / setBlur / reset）。?glass=liquid|blur|off&blur=24 可深链。',
+  'glass.manual': '玻璃材质默认是液态玻璃，模糊默认 2px：透出背景，加饱和/亮度/对比校正、顶部镜面高光、高亮描边和内缘反光；浅色模式不加白色填充，改用清透玻璃，并用细颗粒减轻大半径模糊的色带。切到高斯模糊则只有均匀模糊；关闭后玻璃面板变成不透明纯色。模糊强度 0–60px，作用到面板、侧栏、按钮、弹窗、toast、修复操作条；滑块是填充轨道 + 圆形拇指，键盘/点击变化带过渡，拖动时 1:1 跟手。设置存 localStorage 的 safety-hig-glass。程序接口 window.safetyGlass（get / setMode / setBlur / reset）。?glass=liquid|blur|off&blur=24 可深链。',
 
   'nav.plugins': '插件',
   'pl.sub': '用户插件与插件市场。插件运行在本机，只读体检；只安装可信来源。',
@@ -195,6 +204,14 @@ Object.assign(I18N.en, {
   'rec.deleteOk': 'Moved to trash: {id}',
   'ignored.ignored': 'Ignored',
   'up.installConfirm': 'The app will restart after the update.',
+  'up.rollback': 'Roll back',
+  'up.rollbackTo': 'Roll back to v{version}',
+  'up.rollbackTitle': 'Roll back',
+  'up.rollbackConfirm': 'This will roll back to v{version}; the previous installer will replace the current version.',
+  'up.rollbackCheck': 'I confirm rolling back to the older version',
+  'up.rollbackBusy': 'Rolling back…',
+  'up.rollbackStarted': 'Started the v{version} rollback installer',
+  'up.rollbackNone': 'No previous version is available to roll back to',
   'rec.deleteBody': 'The snapshot moves to the trash and can be recovered later.',
   'set.version.v': '{v}',
   'fix.list': 'Repairable items',
@@ -259,6 +276,7 @@ Object.assign(I18N.en, {
   'bg.title': 'Background',
   'bg.choose': 'Change',
   'bg.done': 'Done',
+  'bg.window': 'Window',
   'bg.midnight': 'Midnight',
   'bg.dusk': 'Dusk',
   'bg.paper': 'Warm paper',
@@ -271,14 +289,14 @@ Object.assign(I18N.en, {
   'bg.sheet.note': 'Images stay in this browser only; very large images may last for this session.',
   'bg.readFail': 'That image could not be read. Try another one.',
   'bg.large': 'Large image: applied for this session only (reset on refresh).',
-  'bg.manual': 'The background is stored in this browser (localStorage key safety-hig-bg). Built-in presets: Midnight / Dusk / Warm paper / Mint, each with a dark and light variant. You can also upload your own image (data URL); it stays in this browser and is never uploaded. The layer is fixed + cover, so it fills the window or phone at any size. Programmatic API: window.safetyBackground (get / setPreset / setImage / reset).',
+  'bg.manual': 'The background is stored in this browser (localStorage key safety-hig-bg). Built-in presets: Window (default image) / Midnight / Dusk / Warm paper / Mint; the gradient presets have dark and light variants. You can also upload your own image (data URL); it stays in this browser and is never uploaded. The layer is fixed + cover, so it fills the window or phone at any size. Programmatic API: window.safetyBackground (get / setPreset / setImage / reset).',
   'glass.title': 'Glass',
   'glass.material': 'Material',
   'glass.liquid': 'Liquid Glass',
   'glass.blur': 'Gaussian blur',
   'glass.off': 'Off',
   'glass.blurLevel': 'Blur',
-  'glass.manual': 'The default material is Liquid Glass: it lets the background through and adds saturation/brightness, a top specular highlight, a bright rim and inner edge light. Gaussian blur gives flat blur only. Off makes glass panels opaque. Blur 0–60 px applies to panels, sidebar, buttons, modal, toast and the fix action bar; stored in localStorage key safety-hig-glass. Programmatic API: window.safetyGlass (get / setMode / setBlur / reset). Deep link: ?glass=liquid|blur|off&blur=24.',
+  'glass.manual': 'The default material is Liquid Glass with a 2 px default blur: it lets the background through and adds saturation, brightness/contrast correction, a top specular highlight, a bright rim and inner edge light. In light mode there is no white fill: clear glass is used, with fine grain to reduce banding at large blur radii. Gaussian blur gives flat blur only. Off makes glass panels opaque. Blur 0–60 px applies to panels, sidebar, buttons, modal, toast and the fix action bar. The slider is a filled rail plus a round thumb; keyboard/click changes are animated and dragging tracks 1:1. Stored in localStorage key safety-hig-glass. Programmatic API: window.safetyGlass (get / setMode / setBlur / reset). Deep link: ?glass=liquid|blur|off&blur=24.',
   'nav.plugins': 'Plugins',
   'pl.sub': 'User plugins and marketplace. Plugins run locally and scan read-only; install only trusted sources.',
   'pl.installed': 'Installed plugins',
@@ -357,8 +375,8 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v) } catch { /* 预览页 */ } },
 }
 
-const BG_PRESETS = ['midnight', 'dusk', 'paper', 'mint']
-const DEFAULT_BG = { type: 'preset', preset: 'midnight' }
+const BG_PRESETS = ['window', 'midnight', 'dusk', 'paper', 'mint']
+const DEFAULT_BG = { type: 'preset', preset: 'window' }
 function readBg() {
   try {
     const raw = store.get('safety-hig-bg', '')
@@ -388,7 +406,7 @@ function readGlass() {
 
 const state = {
   lang: store.get('safety-hig-lang', 'zh') === 'en' ? 'en' : 'zh',
-  theme: store.get('safety-hig-theme', 'dark') === 'light' ? 'light' : 'dark',
+  theme: store.get('safety-hig-theme', 'light') === 'dark' ? 'dark' : 'light',
   bg: readBg(),
   glass: readGlass(),
   tab: 'home',
@@ -415,6 +433,7 @@ const state = {
   ignored: [],
   updateChecking: false,
   updateDownloading: false,
+  updateRollbackBusy: false,
   update: {
     current: '0.5.0-beta.1',
     settings: { autoCheck: true, allowPrerelease: false, autoDownload: true },
@@ -961,8 +980,11 @@ function updateCardHtml() {
   const latest = result && result.latest
   const hasUpdate = !!(result && result.hasUpdate === true && latest)
   const downloaded = u.downloaded
+  const rollback = u.rollback && u.rollback.hasRollback === true && u.rollback.latest ? u.rollback.latest : null
+  const canRollback = state.live && (!!rollback || /-/.test(String(u.current || '')))
   const busy = state.updateChecking
   const downloading = state.updateDownloading
+  const rollingBack = state.updateRollbackBusy
   const sizeMb = latest && latest.asset && latest.asset.size ? (latest.asset.size / 1048576).toFixed(1) : '?'
   const status = !result
     ? t('up.never')
@@ -995,6 +1017,7 @@ function updateCardHtml() {
         </div>
         <div class="g-actions">
           <button class="btn sm" data-act="up-check" ${busy ? 'disabled' : ''}>${esc(busy ? t('up.checking') : t('up.check'))}</button>
+          ${canRollback ? `<button class="btn sm ghost" data-act="up-rollback" ${rollingBack ? 'disabled' : ''}>${esc(rollingBack ? t('up.rollbackBusy') : (rollback ? t('up.rollbackTo', { version: rollback.version }) : t('up.rollback')))}</button>` : ''}
           ${hasUpdate && !downloaded ? `<button class="btn sm primary" data-act="up-download" ${downloading ? 'disabled' : ''}>${esc(downloading ? t('up.downloading') : t('up.download'))}</button>` : ''}
           ${downloaded ? `<button class="btn sm primary" data-act="up-install">${esc(t('up.install'))}</button>` : ''}
           <button class="btn sm ghost" data-act="up-release">${esc(t('up.release'))}</button>
@@ -1251,7 +1274,7 @@ function renderSettings() {
       <div class="grow">
         <span class="g-ico blue">${ICONS.blur}</span>
         <div class="g-main"><div class="g-t">${esc(t('glass.blurLevel'))}</div></div>
-        <div class="g-side"><input class="range" id="glass-blur" type="range" min="0" max="60" step="1" value="${state.glass.blur}" ${state.glass.mode === 'off' ? 'disabled' : ''} aria-label="${esc(t('glass.blurLevel'))}"><span class="range-val" id="glass-blur-val">${state.glass.blur} px</span></div>
+        <div class="g-side"><div class="range-shell ${state.glass.mode === 'off' ? 'disabled' : ''}" style="--fill:${(state.glass.blur / 60).toFixed(3)}"><div class="range-rail" aria-hidden="true"><div class="range-fill"></div></div><div class="range-knob" aria-hidden="true"></div><input class="range" id="glass-blur" type="range" min="0" max="60" step="1" value="${state.glass.blur}" ${state.glass.mode === 'off' ? 'disabled' : ''} aria-label="${esc(t('glass.blurLevel'))}"></div><span class="range-val" id="glass-blur-val">${state.glass.blur} px</span></div>
       </div>
     </section>
 
@@ -1399,6 +1422,104 @@ function flushRenderHold () {
   render(opts)
 }
 
+/* ── 小型液态玻璃控件：按底图明暗切换外观（HIG Liquid Glass color） ── */
+let adaptiveBg = { src: '', img: null, ready: false, failed: false }
+let adaptiveSample = { key: '', data: null, cw: 0, ch: 0 }
+
+function adaptiveBackgroundSrc() {
+  const bg = state.bg || DEFAULT_BG
+  if (bg.type === 'image' && bg.image) return bg.image
+  if (bg.type === 'preset' && bg.preset === 'window') return 'assets/default-bg.jpg'
+  return ''
+}
+
+function adaptiveVeil() {
+  try {
+    const c = getComputedStyle(document.querySelector('.wall'), '::before').backgroundColor
+    const m = String(c).match(/rgba?\(([^)]+)\)/)
+    if (!m) return { alpha: 0, lum: 0 }
+    const p = m[1].split(',').map((x) => parseFloat(x))
+    if (p.length < 3) return { alpha: 0, lum: 0 }
+    return {
+      alpha: p.length === 4 ? Math.max(0, Math.min(1, p[3])) : 1,
+      lum: (0.2126 * p[0] + 0.7152 * p[1] + 0.0722 * p[2]) / 255,
+    }
+  } catch { return { alpha: 0, lum: 0 } }
+}
+
+function updateAdaptiveSegments() {
+  const controls = [...document.querySelectorAll('#view .seg, #view .btn:not(.primary):not(.danger), #view .seal-leg, #view .eyebrow, #tabbar .tb-item:not(.active), .rail .nav-item:not(.active), .rail .rail-note, .rail .brand-name, .rail .brand-sub, .rail .dsh-card, .rail .dsh-label, .rail .dsh-text')]
+  if (!controls.length) return
+  const src = adaptiveBackgroundSrc()
+  if (!src) {
+    for (const control of controls) control.removeAttribute('data-contrast')
+    adaptiveSample.key = ''
+    return
+  }
+  if (adaptiveBg.src !== src) {
+    const img = new Image()
+    adaptiveBg = { src, img, ready: false, failed: false }
+    img.onload = () => { adaptiveBg.ready = true; adaptiveSample.key = ''; scheduleAdaptiveSegments() }
+    img.onerror = () => { adaptiveBg.failed = true }
+    img.src = src
+  }
+  if (!adaptiveBg.ready || adaptiveBg.failed) return
+
+  const img = adaptiveBg.img
+  const veil = adaptiveVeil()
+  const vw = Math.max(1, window.innerWidth)
+  const vh = Math.max(1, window.innerHeight)
+  const key = src + '|' + vw + 'x' + vh
+  let data, cw, ch
+  if (adaptiveSample.key !== key || !adaptiveSample.data) {
+    cw = 160
+    ch = Math.max(20, Math.round(cw * vh / vw))
+    const scale = Math.max(vw / img.naturalWidth, vh / img.naturalHeight)
+    const srcW = vw / scale
+    const srcH = vh / scale
+    const sx = (img.naturalWidth - srcW) / 2
+    const sy = (img.naturalHeight - srcH) / 2
+    const canvas = document.createElement('canvas')
+    canvas.width = cw
+    canvas.height = ch
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })
+    if (!ctx) return
+    ctx.drawImage(img, sx, sy, srcW, srcH, 0, 0, cw, ch)
+    data = ctx.getImageData(0, 0, cw, ch).data
+    adaptiveSample = { key, data, cw, ch }
+  } else {
+    data = adaptiveSample.data
+    cw = adaptiveSample.cw
+    ch = adaptiveSample.ch
+  }
+
+  for (const control of controls) {
+    const r = control.getBoundingClientRect()
+    if (!r.width || !r.height) continue
+    let total = 0
+    let n = 0
+    for (let i = 0; i < 5; i++) {
+      for (let j = 0; j < 3; j++) {
+        const px = Math.min(cw - 1, Math.max(0, Math.round((r.left + r.width * (i + 0.5) / 5) / vw * cw)))
+        const py = Math.min(ch - 1, Math.max(0, Math.round((r.top + r.height * (j + 0.5) / 3) / vh * ch)))
+        const k = (py * cw + px) * 4
+        total += (0.2126 * data[k] + 0.7152 * data[k + 1] + 0.0722 * data[k + 2]) / 255
+        n++
+      }
+    }
+    const lum = (total / n) * (1 - veil.alpha) + veil.lum * veil.alpha
+    control.dataset.contrast = lum < 0.52 ? 'dark' : 'light'
+  }
+}
+
+function scheduleAdaptiveSegments() {
+  if (scheduleAdaptiveSegments.ra) cancelAnimationFrame(scheduleAdaptiveSegments.ra)
+  scheduleAdaptiveSegments.ra = requestAnimationFrame(() => {
+    scheduleAdaptiveSegments.ra = 0
+    try { updateAdaptiveSegments() } catch { /* keep theme fallback */ }
+  })
+}
+
 function render(opts) {
   if (renderHoldUntil > Date.now()) {
     if (opts) renderHoldOpts = opts
@@ -1420,6 +1541,10 @@ function render(opts) {
   subEl.textContent = subText
   subEl.hidden = !subText
   const view = $('#view')
+  // 纪录当前可见环从哪来（计算样式可拿到正在进行的动画中间值），供开关导致的变化做过渡
+  const oldRing = state.tab === 'home'
+    ? [...view.querySelectorAll('.seal .arc')].map((a) => parseFloat(getComputedStyle(a).strokeDashoffset))
+    : []
   view.innerHTML = (VIEWS[state.tab] || renderHome)()
   if (opts && opts.enter) {
     view.classList.remove('enter')
@@ -1434,8 +1559,24 @@ function render(opts) {
     if (entering || !homeAnimatedOnce) {
       homeAnimatedOnce = true
       seal.classList.add('play')
+    } else {
+      const arcs = [...view.querySelectorAll('.seal .arc')]
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (!reduce && oldRing.length === arcs.length) {
+        arcs.forEach((arc, i) => {
+          const from = oldRing[i]
+          const to = parseFloat(arc.getAttribute('stroke-dashoffset'))
+          if (Number.isFinite(from) && Number.isFinite(to) && Math.abs(from - to) > .05 && arc.animate) {
+            arc.animate(
+              [{ strokeDashoffset: from + 'px' }, { strokeDashoffset: to + 'px' }],
+              { duration: 700, easing: 'cubic-bezier(.22, .8, .2, 1)' },
+            )
+          }
+        })
+      }
     }
   }
+  scheduleAdaptiveSegments()
 }
 
 /* ── 体检动画 ───────────────────────────────────────── */
@@ -1800,6 +1941,51 @@ function openUpdateInstall () {
     const r = await postJson('/api/update/install?confirm=1', {})
     if (r && r.ok) { toast('info', t('up.scheduled')); if (r.scheduled === false) toast('info', (r && r.message) || '') }
     else toast('bad', t('up.error', { error: (r && r.error) || 'install failed' }))
+  })
+}
+
+/* ── 回退上一版本确认 ──────────────────────────────── */
+async function openRollbackFlow() {
+  if (state.updateRollbackBusy) return
+  if (!state.live) { toast('info', t('up.rollbackNone')); return }
+  let rollback = state.update.rollback
+  if (!rollback || rollback.checkedAt == null || rollback.ok !== true) {
+    state.updateRollbackBusy = true; render()
+    const r = await fetchUpdate({ check: true })
+    state.updateRollbackBusy = false
+    if (!r || r.ok !== true) {
+      toast('bad', t('up.error', { error: (r && r.error) || 'check failed' }))
+      render()
+      return
+    }
+    rollback = r.rollback
+  }
+  if (rollback && rollback.ok === true && rollback.hasRollback === true && rollback.latest) {
+    openRollbackInstall(rollback.latest.version)
+  } else {
+    toast('warn', t('up.rollbackNone'))
+  }
+  render()
+}
+
+function openRollbackInstall(version) {
+  const body = `<p style="margin:4px 0 8px">${esc(t('up.rollbackConfirm', { version }))}</p>
+    ${confirmLine('rb-check', t('up.rollbackCheck'))}`
+  const foot = `<button class="btn" id="rb-cancel">${esc(t('plan.cancel'))}</button><button class="btn danger" id="rb-ok" disabled>${esc(t('up.rollbackTo', { version }))}</button>`
+  openModal(t('up.rollbackTitle'), body, foot)
+  modalRefresh = () => openRollbackInstall(version)
+  const check = $('#rb-check'), ok = $('#rb-ok')
+  check.addEventListener('change', () => { ok.disabled = !check.checked })
+  $('#rb-cancel').addEventListener('click', closeModal)
+  ok.addEventListener('click', async () => {
+    closeModal()
+    if (!state.live) { toast('info', t('up.rollbackTitle')); return }
+    state.updateRollbackBusy = true; render()
+    const r = await postJson('/api/update/rollback?confirm=1', {})
+    state.updateRollbackBusy = false
+    if (r && r.ok) toast('ok', t('up.rollbackStarted', { version: r.version || version }))
+    else toast('bad', t('up.error', { error: (r && r.error) || 'rollback failed' }))
+    render()
   })
 }
 
@@ -2416,6 +2602,7 @@ function bind() {
     if (a === 'up-toggle-download') return setUpdateSetting({ autoDownload: !state.update.settings.autoDownload })
     if (a === 'up-download') return downloadUpdate()
     if (a === 'up-install') return openUpdateInstall()
+    if (a === 'up-rollback') return openRollbackFlow()
     if (a === 'up-release') return copyReleasePage()
     if (a === 'open-manual') return openManual()
     if (a === 'bg-open') return openBgPicker()
@@ -2441,8 +2628,24 @@ function bind() {
       state.glass.blur = n
       applyGlass(); persistGlass()
       const label = $('#glass-blur-val'); if (label) label.textContent = n + ' px'
+      const shell = e.target.closest('.range-shell'); if (shell) shell.style.setProperty('--fill', (n / 60).toFixed(3))
     }
   })
+
+  let rangeDrag = null
+  $('#view').addEventListener('pointerdown', (e) => {
+    const input = e.target && e.target.closest ? e.target.closest('#glass-blur') : null
+    if (!input || input.disabled) return
+    rangeDrag = { shell: input.closest('.range-shell'), x: e.clientX, y: e.clientY }
+  })
+  window.addEventListener('pointermove', (e) => {
+    if (!rangeDrag || !rangeDrag.shell) return
+    if (Math.abs(e.clientX - rangeDrag.x) + Math.abs(e.clientY - rangeDrag.y) > 3) rangeDrag.shell.classList.add('dragging')
+  })
+  const endRangeDrag = () => { if (rangeDrag && rangeDrag.shell) rangeDrag.shell.classList.remove('dragging'); rangeDrag = null }
+  window.addEventListener('pointerup', endRangeDrag)
+  window.addEventListener('pointercancel', endRangeDrag)
+  window.addEventListener('blur', endRangeDrag)
 
   $('#view').addEventListener('change', (e) => {
     const sel = e.target.closest('[data-sel]')
@@ -2474,6 +2677,8 @@ const qblur = params.get('blur')
 if (qblur !== null && qblur !== '' && Number.isFinite(Number(qblur))) state.glass.blur = Math.max(0, Math.min(60, Number(qblur)))
 const hashTab = location.hash.slice(1)
 if (VIEWS[hashTab]) state.tab = hashTab
+window.addEventListener('resize', scheduleAdaptiveSegments)
+window.addEventListener('scroll', scheduleAdaptiveSegments, { passive: true })
 window.addEventListener('hashchange', () => {
   const id = location.hash.slice(1) || 'home'
   if (VIEWS[id] && id !== state.tab) { state.tab = id; render({ enter: true }) }
@@ -2499,11 +2704,13 @@ window.safetyGlass = {
     state.glass.blur = n; persistGlass(); applyGlass()
     const el = $('#glass-blur'); if (el) el.value = n
     const val = $('#glass-blur-val'); if (val) val.textContent = n + ' px'
+    const shell = el && el.closest('.range-shell'); if (shell) shell.style.setProperty('--fill', (n / 60).toFixed(3))
     return true
   },
   reset() { state.glass = { ...DEFAULT_GLASS }; persistGlass(); applyGlass(); render(); return true },
 }
 
+document.querySelectorAll('.nav, .tabbar').forEach((el) => el.addEventListener('scroll', scheduleAdaptiveSegments, { passive: true }))
 render()
 bind()
 initLive()

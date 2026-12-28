@@ -20,8 +20,8 @@ python3 -m http.server 8899 --bind 127.0.0.1
 
 也可以直接双击 `index.html`（纯静态，`file://` 可用；剪贴板接口在 `file://` 下可能降级）。
 
-- 深色/浅色：右上角 ◐ 按钮，或 `?theme=dark` / `?theme=light`
-- 中文/English：右上角 EN 按钮，或 `?lang=zh` / `?lang=en`
+- 默认浅色；设置 → 外观 的主题分段，或 `?theme=dark` / `?theme=light`
+- 中文/English：设置 → 外观 的语言分段，或 `?lang=zh` / `?lang=en`
 - 深链：`#home` `#scan` `#fix` `#protect` `#recover` `#toolbox` `#settings`
 - 例：`http://127.0.0.1:8899/?theme=light&lang=en#recover`
 
@@ -78,21 +78,48 @@ python3 -m http.server 8899 --bind 127.0.0.1
 
 原来的四个自动漂移亮光去掉了。背景现在是用户可选的，固定层 + `background-size: cover`，窗口/手机怎么变都铺满：
 
-- **内置预设**：深空 / 暮色 / 暖纸 / 薄荷；每个预设都带深、浅两套色，跟随主题变
+- **内置预设**：窗边（默认图片）/ 深空 / 暮色 / 暖纸 / 薄荷；深空等渐变预设各带深、浅两套色，跟随主题变
 - **自定义图片**：设置 → 外观 → 背景 → 更换，选本地图片（JPG/PNG/WebP）；也可以点「自定义图片」卡片
 - 图片存在当前浏览器 `localStorage` 的 `safety-hig-bg` 里，不上传；太大的图片存不下时只在本次打开期间生效并提示
-- 默认是「深空」；`?bg=paper` 等可深链
+- 默认是「窗边」；`?bg=paper` 等可深链
 - 程序接口：`window.safetyBackground`（`get()` / `setPreset('dusk')` / `setImage(dataUrl)` / `reset()`；`presets` 是可选预设列表）
 - 背景选择器本身也是玻璃 sheet（`.modal.picker`）；选完立即生效，不用刷新
 
 ## 玻璃效果
 
-默认材质换成 **液态玻璃**：在模糊之上加饱和/亮度、顶部镜面高光、高亮描边和内缘反光，不再是单纯高斯模糊。设置 → 玻璃效果里可以改：
+默认材质是 **液态玻璃**，默认模糊 **2px**：在模糊之上加饱和/亮度/对比校正、顶部镜面高光、高亮描边和内缘反光。设置 → 玻璃效果里可以改：
 
 - **材质**：液态玻璃 / 高斯模糊 / 关闭
-- **模糊**：滑杆 0–60px，实时生效；面板、侧栏、按钮、弹窗、toast、修复操作条会一起变
+- **模糊**：0–60px，实时生效；面板、侧栏、按钮、弹窗、toast、修复操作条会一起变
+- **浅色模式**：不加白色填充（`--glass` 约 5% 白、`--wall-veil` 透明），改用清透玻璃；按 Apple HIG Materials 的 regular/clear 思路做亮度/对比校正，并加 5% `feTurbulence` 细颗粒消除大半径模糊的色带
+- **滑块**：填充轨道 + 22px 白色圆形拇指 + 数值胶囊；键盘/点击变化有 0.22s 过渡，拖动 1:1 跟手，键盘可达，禁用态清晰（对照 Apple HIG Sliders；Material 3 / Fluent 2 的填充轨道 + 圆形句柄）
 - 设置存 `localStorage` 的 `safety-hig-glass`；`?glass=liquid|blur|off&blur=24` 可深链
 - 程序接口：`window.safetyGlass`（`get()` / `setMode('blur')` / `setBlur(24)` / `reset()`）
+
+### 调研参考
+
+- Apple HIG [Materials](https://developer.apple.com/design/human-interface-guidelines/materials)：regular 变体做 blur + luminosity 校正，clear 变体优先透出背景；亮背景可加暗化。本次按“直接透视、不加白色遮罩”的要求选了 clear 方向，没有加暗化层。
+- [Glassmorphism 配方](https://skillhub.360.com/skills/iart-ai/web-animation-skills/glassmorphism)：frost（blur + saturate）、真实透明度（~0.08–0.18）、亮边、深度、细颗粒防色带、reduced-motion/transparency 回退；SVG 折射耗性能。
+- Apple HIG [Sliders](https://developer.apple.com/design/human-interface-guidelines/sliders)：填充轨道、即时反馈、精确数值、必要时加刻度/标签。
+- 真折射（`backdrop-filter: url(#feDisplacementMap)`）目前在浏览器/标准化上仍不一致，见 [svgwg#1142](https://github.com/w3c/svgwg/issues/1142)；这里没有把面板押在它上面。
+
+## 回退到上一版本
+
+- 自动更新卡里，当前是预发布版（如 `0.6.1-beta.1`）时始终有「回退」入口；已检查到可回退版本时按钮直接显示目标版本。
+- 回退目标 = 当前版本之下、**同一 major.minor** 内最高且带当前平台安装包 + `SHA256SUMS.txt` 的 Release（`0.6.1-beta.1` → `0.6.1-beta`，如果上一版未上传则退到 `0.6.0-beta.11`），不会跳到 0.5.x。
+- 点击后先检查目标，再弹确认框；确认后服务端下载旧安装包、校验 SHA-256、运行安装器（Windows）或调度 AppImage 替换（Linux）。
+- 需要旧版本仍在 GitHub Releases 上，并且有对应平台资产；回退前按设置里的自动保存规则做一次快照。
+- 程序接口：`POST /api/update/rollback?confirm=1`（同源 + confirm）。
+
+## 液态玻璃颜色 / 小控件自适应
+
+按 HIG「Liquid Glass colors」处理玻璃上的控件文字：
+
+- 分段控件（材质 / 主题 / 语言 / 界面版本）不再用固定的 `systemGray3` 式灰字；选中态是白色胶囊 + 深色字。
+- 小型控件按**底图实际亮度**自适应：暗处（窗边图的头发、阴影）切成深色玻璃轨 + 白色标签；亮处（天空）切成浅色材质 + 深色标签。采样的是 `safety-hig-bg` 对应图片（`window` / 自定义图）在当前视口、控件矩形下的平均亮度；渐变预设仍走主题默认。
+- 普通按钮、非激活标签栏文字同样按底图明暗切换，避免浅色主题的深色字压在深色头发上看不见；主操作按钮保持品牌蓝/白字，激活 tab 保持 accent 色。
+- 采样覆盖 `.seg`、`.btn:not(.primary):not(.danger)`、`.tb-item:not(.active)`、侧栏 `.nav-item:not(.active)` / `.rail-note` / DSH 卡片、`.seal-leg`、`.eyebrow`；面板本身不因此改变透明度。
+- 逻辑在 `app.js` 的 `updateAdaptiveSegments()` / `scheduleAdaptiveSegments()`；窗口 resize、页面/侧栏/标签栏滚动、背景变化、图片加载后都会重算。
 
 ## 弹窗
 
@@ -105,17 +132,18 @@ python3 -m http.server 8899 --bind 127.0.0.1
 
 ## 主页圆环动效
 
-首次打开主页，或从其他页签返回主页时，三层活动环从 0 播放到当前值（1.1s，第二/三层延迟 80/160ms）；停在主页内因开关、语言、主题等导致的局部重绘不会重播；`prefers-reduced-motion` 下直接到终点。
+首次打开主页，或从其他页签返回主页时，三层活动环从 0 播放到当前值（1.1s，第二/三层延迟 80/160ms）；停在主页内因开关变化时，环用 700ms 过渡从旧值走到新值（关掉开关时也能看到退回去），语言/主题等不改变数值的重绘不会重播；`prefers-reduced-motion` 下直接到终点。
 
 ## 验证
 
 - `node --check i18n.js app.js` 通过
-- WebDriver（Firefox 160 headless，`verify.py`）跑真实点击流程：**58 项断言全部通过**
-  - 忽略 → 已忽略弹窗 → 恢复；一键修复 → 勾选 → 执行 → 撤销；体检 6 项动画（进度条为线性，rAF 平滑假进度）+ 失败路径（?scanFail=1）；更新检查/下载/安装确认；自动保存；备份删除/撤销；DSH 启动/停止；主题/语言；窄屏切底部标签栏
+- WebDriver（Firefox 160 headless，`verify.py`）跑真实点击流程：**65 项断言全部通过**
+  - 忽略 → 已忽略弹窗 → 恢复；一键修复 → 勾选 → 执行 → 撤销；体检 6 项动画（进度条为线性，rAF 平滑假进度）+ 失败路径（?scanFail=1）；主页圆环返回重播与开关退回过渡；更新检查/下载/安装确认；自动保存；备份删除/撤销；DSH 启动/停止；主题/语言；窄屏切底部标签栏
   - 技术手册：点侧栏小字打开、原文/省略内容 10 项关键字齐全、8 个章节、可关闭
-  - 背景：选择器 4 预设 + 自定义 + 完成；选预设生效并持久化；接口 setImage/reset 可用；背景层 fixed + cover 覆盖窗口
-  - 玻璃：默认液态玻璃 2px；切高斯模糊持久化；滑杆改 40px 实时生效；关闭后无模糊；接口可切换
-- 截图在 `shots/`：深色/浅色首页、7 个页签、英文设置、修复弹窗、体检完成、390 宽手机版
+  - 背景：选择器 5 预设 + 自定义 + 完成；选预设生效并持久化；接口 setImage/reset 可用；背景层 fixed + cover 覆盖窗口；自定义背景的浅色遮罩为透明
+  - 玻璃：默认液态玻璃 2px；切高斯模糊持久化；滑杆改 40px 实时生效且 `--fill` 同步、滑块有过渡；关闭后无模糊；接口可切换
+  - 浅色：`--glass` 白色填充 ≤ 0.1、`--wall-veil` 透明、面板仍走 blur
+- 截图在 `shots/`：深色/浅色首页、8 个页签、英文设置、玻璃滑块、修复弹窗、体检完成、390 宽手机版
 
 ## 边界
 

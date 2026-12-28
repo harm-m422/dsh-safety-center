@@ -19,6 +19,7 @@ import {
   parseVersion,
   compareVersions,
   checkForUpdate,
+  checkForRollback,
   downloadUpdate,
   buildAppImageHelper,
   applyUpdate,
@@ -350,6 +351,62 @@ test('checkForUpdate: 资产选择与元数据（AppImage / Setup / Portable / �
       assert.equal(other.ok, true)
       assert.equal(other.hasUpdate, true)
       assert.equal(other.latest.asset, null)
+    }
+  )
+})
+
+test('checkForRollback: 选同一 major.minor 下最高、带安装包和校验的旧版本', async () => {
+  const baseAssets = (version) => [
+    { name: `DSH-Safety-Center-Setup-${version}.exe`, browser_download_url: `https://example.test/Setup-${version}.exe`, size: 123 },
+    { name: 'SHA256SUMS.txt', browser_download_url: 'https://example.test/SHA256SUMS.txt', size: 10 },
+  ]
+  await withServer(
+    (req, res) => {
+      if (req.url === '/feed-rollback') {
+        res.writeHead(200, { 'content-type': 'application/json' })
+        res.end(JSON.stringify([
+          makeRelease({ version: '0.6.2-beta', prerelease: true, assets: baseAssets('0.6.2-beta') }),
+          makeRelease({ version: '0.6.1-beta', prerelease: true, assets: baseAssets('0.6.1-beta') }),
+          makeRelease({ version: '0.6.0-beta.12', prerelease: true, assets: [] }),
+          makeRelease({ version: '0.6.0-beta.11', prerelease: true, assets: baseAssets('0.6.0-beta.11') }),
+          makeRelease({ version: '0.6.0-beta.10', prerelease: true, assets: baseAssets('0.6.0-beta.10') }),
+          makeRelease({ version: '0.5.0', assets: baseAssets('0.5.0') }),
+          makeRelease({ version: '0.6.0-beta.13', prerelease: true, assets: baseAssets('0.6.0-beta.13'), draft: true }),
+        ]))
+        return
+      }
+      if (req.url === '/feed-no-rollback') {
+        res.writeHead(200, { 'content-type': 'application/json' })
+        res.end(JSON.stringify([
+          makeRelease({ version: '0.6.1-beta.1', prerelease: true, assets: baseAssets('0.6.1-beta.1') }),
+          makeRelease({ version: '0.5.0', assets: baseAssets('0.5.0') }),
+        ]))
+        return
+      }
+      res.writeHead(404)
+      res.end('not found')
+    },
+    async (base) => {
+      const rollback = await checkForRollback({
+        current: '0.6.1-beta.1',
+        feedUrl: `${base}/feed-rollback`,
+        platform: 'win32',
+      })
+      assert.equal(rollback.ok, true)
+      assert.equal(rollback.hasRollback, true)
+      assert.equal(rollback.latest.version, '0.6.1-beta')
+      assert.equal(rollback.latest.asset.name, 'DSH-Safety-Center-Setup-0.6.1-beta.exe')
+      assert.match(rollback.latest.checksumUrl, /SHA256SUMS\.txt$/)
+
+      // Only a different minor version is lower: do not jump to 0.5.0.
+      const none = await checkForRollback({
+        current: '0.6.1-beta.1',
+        feedUrl: `${base}/feed-no-rollback`,
+        platform: 'win32',
+      })
+      assert.equal(none.ok, true)
+      assert.equal(none.hasRollback, false)
+      assert.equal(none.latest, null)
     }
   )
 })

@@ -37,7 +37,7 @@ const STATIC = resolve(here, '..', 'preview', 'av')
 const STATIC_APPLE = resolve(here, '..', 'preview', 'apple')
 const RESOURCES_ROOT = resolve(here, '..')
 const VERSION = (() => {
-  try { return readFileSync(resolve(here, '..', 'VERSION'), 'utf8').trim() || '0.6.0-beta.10' } catch { return '0.6.0-beta.10' }
+  try { return readFileSync(resolve(here, '..', 'VERSION'), 'utf8').trim() || '0.6.1-beta.1' } catch { return '0.6.1-beta.1' }
 })()
 
 const argv = process.argv.slice(2)
@@ -55,7 +55,7 @@ const PORT = Number.isInteger(rawPort) && rawPort >= 0 && rawPort <= 65535 ? raw
 
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-  '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8',
+  '.png': 'image/png', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json; charset=utf-8', '.md': 'text/plain; charset=utf-8',
 }
 
 function send (res, status, body, type = 'application/json; charset=utf-8') {
@@ -113,7 +113,7 @@ const IGNORED_FILE = process.env.SAFETY_IGNORED_FILE
   ? resolve(expandHome(process.env.SAFETY_IGNORED_FILE))
   : join(HOME, 'safety', 'ignored.json')
 
-/* ── 自动更新 / 自动保存工作（v0.6.0-beta.10） ───────────── */
+/* ── 自动更新 / 自动保存工作（v0.6.1-beta.1） ───────────── */
 /* ── 用户插件 / 插件市场 ─────────────────────────────── */
 async function pluginListing () {
   try {
@@ -173,6 +173,7 @@ async function updateStatus () {
   const settings = await loadSettings(HOME)
   const cache = await readJsonFile(UPDATE_CHECK_FILE, null)
   const result = cache && cache.result ? cache.result : null
+  const rollback = cache && cache.rollback ? cache.rollback : null
   let downloaded = await readJsonFile(UPDATE_DOWNLOADED_FILE, null)
   if (downloaded && (!downloaded.path || !existsSync(downloaded.path))) downloaded = null
   return {
@@ -184,6 +185,7 @@ async function updateStatus () {
     packaged: !!process.env.APPIMAGE,
     settings: settings.updates,
     result,
+    rollback,
     downloaded,
   }
 }
@@ -197,7 +199,18 @@ async function runUpdateCheck () {
     arch: process.arch,
     allowPrerelease: updateAllowPrerelease(settings),
   })
-  await writeJsonFile(UPDATE_CHECK_FILE, { result, at: new Date().toISOString() })
+  let rollback = null
+  try {
+    rollback = await updater.checkForRollback({
+      current: VERSION,
+      feedUrl: UPDATE_FEED_DEFAULT,
+      platform: process.platform,
+      arch: process.arch,
+    })
+  } catch (error) {
+    rollback = { ok: false, error: String(error?.message ?? error), checkedAt: new Date().toISOString() }
+  }
+  await writeJsonFile(UPDATE_CHECK_FILE, { result, rollback, at: new Date().toISOString() })
   return result
 }
 
@@ -247,6 +260,63 @@ async function runUpdateInstall () {
     setTimeout(() => { try { process.kill(process.ppid, 'SIGTERM') } catch { /* ignore */ } }, 900)
   }
   return { ok: true, scheduled: true, autosave }
+}
+
+async function runUpdateRollback () {
+  if (process.platform === 'linux' && !process.env.APPIMAGE) {
+    return { ok: false, error: '当前不是 AppImage 运行，无法自动回退；请从发布页下载旧版安装包' }
+  }
+  let cache = await readJsonFile(UPDATE_CHECK_FILE, null)
+  let rollback = cache && cache.rollback ? cache.rollback : null
+  if (!rollback || rollback.ok !== true || rollback.hasRollback !== true || !rollback.latest) {
+    rollback = await updater.checkForRollback({
+      current: VERSION,
+      feedUrl: UPDATE_FEED_DEFAULT,
+      platform: process.platform,
+      arch: process.arch,
+    })
+    await writeJsonFile(UPDATE_CHECK_FILE, { ...(cache || {}), rollback, at: new Date().toISOString() })
+  }
+  if (!rollback || rollback.ok !== true) {
+    return { ok: false, error: (rollback && rollback.error) || '检查可回退版本失败' }
+  }
+  if (rollback.hasRollback !== true || !rollback.latest) {
+    return { ok: false, error: '没有可回退的上一版本' }
+  }
+  const target = rollback.latest
+  if (!target.asset) return { ok: false, error: '当前平台没有可用的旧版安装包' }
+  if (!target.checksumUrl) return { ok: false, error: '旧版发布缺少 SHA256SUMS.txt，拒绝安装未校验的安装包' }
+
+  const destDir = join(UPDATE_DIR, 'rollback-' + target.version)
+  const dl = await updater.downloadUpdate({
+    asset: target.asset,
+    checksumUrl: target.checksumUrl,
+    version: target.version,
+    destDir,
+  })
+  if (!dl || dl.ok !== true) return { ok: false, error: (dl && dl.error) || '旧版安装包下载失败' }
+
+  const settings = await loadSettings(HOME)
+  let autosave = null
+  if (settings?.autosave?.enabled) {
+    try {
+      autosave = await runAutosave({ home: HOME, profile: PROFILE, reason: 'before-rollback', version: VERSION, settings })
+    } catch (error) {
+      autosave = { ok: false, error: String(error?.message ?? error) }
+    }
+  }
+  const r = await updater.applyUpdate({
+    file: dl.path,
+    assetName: dl.name,
+    platform: process.platform,
+    env: process.env,
+    parentPid: process.ppid,
+  })
+  if (!r || r.ok !== true) return { ok: false, error: (r && r.error) || '回退失败' }
+  if (process.platform === 'linux' && process.env.APPIMAGE) {
+    setTimeout(() => { try { process.kill(process.ppid, 'SIGTERM') } catch { /* ignore */ } }, 900)
+  }
+  return { ok: true, scheduled: true, version: target.version, autosave }
 }
 
 async function autosaveStatus (result) {
@@ -703,6 +773,10 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/api/update/install' && method === 'POST') {
       if (url.searchParams.get('confirm') !== '1') return send(res, 400, { ok: false, error: '需要 &confirm=1' })
       return send(res, 200, await runUpdateInstall())
+    }
+    if (url.pathname === '/api/update/rollback' && method === 'POST') {
+      if (url.searchParams.get('confirm') !== '1') return send(res, 400, { ok: false, error: '需要 &confirm=1' })
+      return send(res, 200, await runUpdateRollback())
     }
     if (url.pathname === '/api/autosave' && method === 'GET') {
       return send(res, 200, await autosaveStatus())

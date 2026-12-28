@@ -1,4 +1,12 @@
 # DSH 安全中心 0.4.3 · 完整说明（README 整合版）
+> **0.6.1-beta.1（2026-12-29）测试版**：采用升级后的 Liquid Glass UI；默认浅色、默认背景为「窗边」图片、
+> 玻璃默认 2px；新增版本回退（更新页回退到上一版，下载旧包并校验 SHA-256）；按 HIG 修复液态玻璃上的文字可读性；`docs/RELEASE-0.6.1-beta.1.md`。
+
+> **0.6.0-beta.11（2026-12-29）测试版增量**：修复宿主探测在 Windows 非标准安装路径
+> （如 `D:\DSH`）和 dsh-purge 解包 `resources/app`（无 `app.asar`）状态下失败的问题；
+> 新增 Windows 卸载注册表/环境变量祖先目录探测，`dsh-compat-guardian` 恢复扫描。
+> `docs/RELEASE-0.6.0-beta.11.md`。
+
 > **0.6.0-beta.10（2026-12-26）测试版增量**：所有按钮 tooltip 清零（新版 12 个静态 + pill/manual 动态，经典版 3 个静态 + theme/lang/pill 动态）；
 > `?` 帮助、列表行 metadata、状态 badge 的非按钮 tooltip 保留。`docs/RELEASE-0.6.0-beta.10.md`。
 
