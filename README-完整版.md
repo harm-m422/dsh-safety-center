@@ -7,8 +7,8 @@
 > 新增 Windows 卸载注册表/环境变量祖先目录探测，`dsh-compat-guardian` 恢复扫描。
 > `docs/RELEASE-0.6.0-beta.11.md`。
 
-> **0.6.0-beta.10（2026-12-26）测试版增量**：所有按钮 tooltip 清零（新版 12 个静态 + pill/manual 动态，经典版 3 个静态 + theme/lang/pill 动态）；
-> `?` 帮助、列表行 metadata、状态 badge 的非按钮 tooltip 保留。`docs/RELEASE-0.6.0-beta.10.md`。
+> **0.6.0-beta.10（2026-12-26；Windows 资产 2026-12-27）测试版增量**：所有按钮 tooltip 清零（新版 12 个静态 + pill/manual 动态，经典版 3 个静态 + theme/lang/pill 动态）；
+> `?` 帮助、列表行 metadata、状态 badge 的非按钮 tooltip 保留。Windows 安装版（展示 0.6.0.1-beta；内部 0.6.0-beta.10；安装目录含 `PLUGIN-SDK.md`）与 Linux 测试包均已发布。`docs/RELEASE-0.6.0-beta.10.md`。
 
 > **0.6.0-beta.9（2026-12-26）测试版增量**：防护页 6 个开关的长说明从 tooltip 移入技术手册；
 > 开关点击改为先做 DOM 乐观切换 + 300ms 延迟重绘，让开/关过渡动画完整播放。`docs/RELEASE-0.6.0-beta.9.md`。
@@ -48,9 +48,9 @@
 > **0.5.0-beta.1（2026-12-18；Windows 资产 2026-12-19）测试版增量**：新增 Windows Setup/Portable、
 > Linux AppImage/deb、自动更新（GitHub Releases + SHA-256，Windows 交给 Setup，AppImage 自替换）、
 > 自动保存工作模式（增量硬链接快照 + 磁盘保护）。本文件其余部分为 0.4.3 Windows 版说明；
-> 新版行为以根目录 `README.md` 与 `docs/RELEASE-0.5.0-beta.1.md` 为准。
+> 新版行为以根目录 `README.md` 与最新 `docs/RELEASE-0.6.0-beta.10.md` 为准。
 >
-> **旧版 0.4.3 已下架**（2026-12-19）：本文中 0.4.3 的下载与安装说明仅作历史参考，请以根目录 `README.md` 的 v0.5.0-beta.1 发布页为准。
+> **旧版 0.4.3 已下架**（2026-12-19）：本文中 0.4.3 的下载与安装说明仅作历史参考，请以根目录 `README.md` 的最新发布页为准。
 
 
 > 整合日期：2026-12-16  

@@ -4,8 +4,8 @@
 
 > 非官方工具，不是 DeepSeek 官方产品。
 >
-> 公开测试版 `0.5.0-beta.1` 同时提供 Windows 与 Linux 安装包（自动更新、自动保存工作模式）。
-> 仓库中新增 **`0.6.1-beta.1`（未发布）**：采用升级后的 Liquid Glass UI（**默认浅色、窗边猫咪图片默认背景、2px 液态玻璃**、圆环/滑块过渡），新增**版本回退**，并按 HIG 修复液态玻璃上的**文字可读性**；保留插件市场、实时数据、宿主探测修复；仍为未签名构建。
+> 当前公开测试版 **`0.6.1-beta.1`** 同时提供 Windows 与 Linux 安装包：采用升级后的 Liquid Glass UI（**默认浅色、窗边猫咪图片默认背景、2px 液态玻璃**、圆环/滑块过渡），新增**版本回退**，并按 HIG 修复液态玻璃上的**文字可读性**；保留用户插件 SDK 与插件市场、实时数据、宿主探测修复、自动更新与自动保存工作模式。
+> 仍为未签名构建。
 
 ![DSH 安全中心界面](docs/images/home-full-bleed.png)
 
@@ -35,51 +35,41 @@
 
 ## 下载
 
-当前 `v0.5.0-beta.1`（Windows + Linux 测试版，预发布）：
+当前 `v0.6.1-beta.1`（Windows + Linux 测试版，预发布）：
 
-**[https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.5.0-beta.1](https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.5.0-beta.1)**
+**[https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.6.1-beta.1](https://github.com/harm-m422/dsh-safety-center/releases/tag/v0.6.1-beta.1)**
+
+没有梯子或 GitHub 下载慢时，可访问[介绍与下载页](https://hongmomo.us.ci/dsh-safety-center-intro.html)（官网页面会先自动测速，在官网直链与 GitHub 之间选择更快的源）。
 
 Windows：
 
 | 文件 | 说明 |
 |---|---|
-| `DSH-Safety-Center-Setup-0.5.0-beta.1.exe` | NSIS 安装版；按所有用户安装到 `C:\Program Files\DSH-Safety-Center`，需要 UAC 管理员权限 |
-| `DSH-Safety-Center-Portable-0.5.0-beta.1.exe` | 便携版；不写安装目录，不要求管理员 |
+| `DSH-Safety-Center-Setup-0.6.1-beta.1.exe` | NSIS 安装版；按所有用户安装到 `C:\Program Files\DSH-Safety-Center`，需要 UAC 管理员权限 |
+| `DSH-Safety-Center-Portable-0.6.1-beta.1.exe` | 便携版；不写安装目录，不要求管理员 |
 
 Linux：
 
 | 文件 | 说明 |
 |---|---|
-| `DSH-Safety-Center-0.5.0-beta.1-x86_64.AppImage` | AppImage；`chmod +x` 后直接运行；可自动更新 |
-| `DSH-Safety-Center-0.5.0-beta.1-amd64.deb` | Debian/Ubuntu 安装包；`sudo dpkg -i …`（缺依赖时 `sudo apt install -f`） |
+| `DSH-Safety-Center-0.6.1-beta.1-x86_64.AppImage` | AppImage；`chmod +x` 后直接运行；可自动更新 |
+| `DSH-Safety-Center-0.6.1-beta.1-amd64.deb` | Debian/Ubuntu 安装包；`sudo dpkg -i …`（缺依赖时 `sudo apt install -f`） |
 
-发布附件包含 `SHA256SUMS.txt` 校验文件；说明文档见本仓库 `README.md`、`SECURITY.md`、`THIRD-PARTY-NOTICES.md` 与 `docs/RELEASE-0.5.0-beta.1.md`。
-
-旧版 Windows 0.4.3 正式版已下架，不再提供下载；Windows 请使用上面的 0.5.0-beta.1 Setup 或便携版测试包。
-
-> `0.6.1-beta.1`（HIG 文字可读性 + 升级 UI 默认值 + 回退上一版本）尚未上传 Releases；本轮构建了 Linux（AppImage / deb）与 Windows（Setup / Portable）测试包
-> 以及源码包。已发布的 0.5.0-beta.1 安装包继续可用。
-
-安装前请用发布页的 `SHA256SUMS.txt` 核对哈希。**这是未签名构建**：
-
-- Windows SmartScreen 会提示“Windows 已保护你的电脑”，确认来源后走“更多信息 → 仍要运行”；
-- Linux 上直接运行 AppImage / 安装 deb 即可，但缺少代码签名，部分安全软件可能告警；
-- 安装、升级、卸载 Windows 版需要管理员权限；应用本体以当前用户权限运行；
-- 被拦截时只对安装包/程序目录添加窄范围受信任应用或排除项，**不要长期关闭整个实时防护**。
+发布附件包含上述 4 个安装包和 `SHA256SUMS.txt`；说明文档见本仓库 `README.md`、`SECURITY.md`、`THIRD-PARTY-NOTICES.md` 与 `docs/RELEASE-0.6.1-beta.1.md`。
 
 ## Windows 安装
 
-1. 下载 `DSH-Safety-Center-Setup-0.5.0-beta.1.exe`，先用发布页的 `SHA256SUMS.txt` 核对 SHA-256；
+1. 下载 `DSH-Safety-Center-Setup-0.6.1-beta.1.exe`，先用发布页的 `SHA256SUMS.txt` 核对 SHA-256；
 2. SmartScreen 提示“Windows 已保护你的电脑”时，确认来源和哈希后走“更多信息 → 仍要运行”；
 3. 安装器会请求 UAC 管理员权限，默认按所有用户安装到 `C:\Program Files\DSH-Safety-Center`；
 4. 应用本体以当前用户权限（`asInvoker`）运行，安装、升级、卸载才需要管理员权限；
-5. 不想安装时可直接运行 `DSH-Safety-Center-Portable-0.5.0-beta.1.exe`。
+5. 安装目录内会包含 `PLUGIN-SDK.md`，说明如何编写用户插件；完整示例和插件市场文档在仓库 `docs/` 与 `examples/plugins/`。
 
 Windows 上自动更新（设置 → 自动更新）会下载并校验 Setup，然后启动安装器；之后由 NSIS 接管升级，UAC/安装目录选择仍需要你确认。
 
 ## 运行要求
 
-- Windows x64 或 Linux x64（0.5.0-beta.1 / 0.6.1-beta.1 测试版）；
+- Windows x64 或 Linux x64（0.6.1-beta.1 测试版）；
 - 真实扫描需要本机已安装 DSH（Windows 桌面版 / 本仓库验证的 Linux CLI/桌面环境）；
 - Windows 发布版自带 `node.exe` 兜底；Linux 使用 Electron 自带的 Node 模式（也可设 `DSH_SAFETY_SERVER_NODE`）；
 - 自动更新与 Windows 版一样需要能访问 GitHub（或通过 `SAFETY_UPDATE_FEED` 指到镜像/测试 feed，仅测试用）。
@@ -88,11 +78,11 @@ Windows 上自动更新（设置 → 自动更新）会下载并校验 Setup，�
 
 ```bash
 # AppImage（推荐测试）
-chmod +x DSH-Safety-Center-0.5.0-beta.1-x86_64.AppImage
-./DSH-Safety-Center-0.5.0-beta.1-x86_64.AppImage
+chmod +x DSH-Safety-Center-0.6.1-beta.1-x86_64.AppImage
+./DSH-Safety-Center-0.6.1-beta.1-x86_64.AppImage
 
 # deb
-sudo dpkg -i DSH-Safety-Center-0.5.0-beta.1-amd64.deb
+sudo dpkg -i DSH-Safety-Center-0.6.1-beta.1-amd64.deb
 # 如缺依赖：
 sudo apt install -f
 ```

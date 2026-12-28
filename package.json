@@ -100,6 +100,10 @@
       {
         "from": "THIRD-PARTY-NOTICES.md",
         "to": "THIRD-PARTY-NOTICES.md"
+      },
+      {
+        "from": "docs/PLUGIN-SDK.md",
+        "to": "PLUGIN-SDK.md"
       }
     ],
     "win": {

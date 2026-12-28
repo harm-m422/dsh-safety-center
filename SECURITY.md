@@ -2,7 +2,7 @@
 
 ## 未签名构建
 
-本安装包 / 便携程序是**未签名（unsigned）**构建。没有可信代码签名，就无法让 Windows SmartScreen
+本安装包是**未签名（unsigned）**构建。没有可信代码签名，就无法让 Windows SmartScreen
 或所有第三方安全软件自动放行；首次运行出现提示是预期现象。
 
 ## 管理员权限
@@ -22,8 +22,8 @@ UAC 可能显示“未知发布者”，因为安装包没有代码签名。
 Windows 校验示例：
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\DSH-Safety-Center-Setup-0.5.0-beta.1.exe
-certutil -hashfile .\DSH-Safety-Center-Setup-0.5.0-beta.1.exe SHA256
+Get-FileHash -Algorithm SHA256 .\DSH-Safety-Center-Setup-0.6.1-beta.1.exe
+certutil -hashfile .\DSH-Safety-Center-Setup-0.6.1-beta.1.exe SHA256
 ```
 
 ## 被安全软件拦截时
@@ -52,7 +52,7 @@ certutil -hashfile .\DSH-Safety-Center-Setup-0.5.0-beta.1.exe SHA256
 
 ---
 
-## 0.5.0-beta.1 测试版（Windows / Linux）
+## 0.6.0-beta.10 测试版（Windows / Linux）
 
 - Windows Setup 是**未签名**构建，安装/升级/卸载需要 UAC 管理员权限；应用本体以当前用户权限运行。
 - Windows 自动更新：从 GitHub Releases 下载 Setup，核对发布附件 `SHA256SUMS.txt` 的 SHA-256 后启动安装器；
@@ -66,7 +66,7 @@ certutil -hashfile .\DSH-Safety-Center-Setup-0.5.0-beta.1.exe SHA256
 
 ---
 
-## 用户插件与插件市场（0.6.0-beta.1 测试版）
+## 用户插件与插件市场（0.6.0-beta.10 测试版）
 
 - 用户插件放在 `$DSH_HOME/safety/plugins/<id>/`，只读扫描；JS 插件在安全中心服务进程内执行任意代码，
   CLI 插件运行外部命令（`execFile`，无 shell）。**只安装你信任的插件**；插件等价于本机代码执行权限。
